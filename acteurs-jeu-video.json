@@ -1,0 +1,121 @@
+[
+  {
+    "label": "Launcher · Steam",
+    "kind": "Plateforme de distribution numérique",
+    "search_terms": null,
+    "image": "assets/game-logos/Steam.webp",
+    "alt": "Launcher · Steam"
+  },
+  {
+    "label": "Studio · Ubisoft",
+    "kind": "Développeur / éditeur",
+    "search_terms": "Ubisoft éditeur développeur Assassin’s Creed Far Cry",
+    "image": "assets/game-logos/Ubisoft.svg",
+    "alt": "Studio · Ubisoft"
+  },
+  {
+    "label": "Studio · Electronic Arts",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/EA.webp",
+    "alt": "Studio · Electronic Arts"
+  },
+  {
+    "label": "Studio · SEGA",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/SEGA.webp",
+    "alt": "Studio · SEGA"
+  },
+  {
+    "label": "Studio · Paradox Interactive",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Paradox.webp",
+    "alt": "Studio · Paradox Interactive"
+  },
+  {
+    "label": "Studio · Maxis",
+    "kind": "Développeur",
+    "search_terms": "Maxis développeur The Sims SimCity Electronic Arts",
+    "image": "assets/game-logos/Maxis.svg",
+    "alt": "Studio · Maxis"
+  },
+  {
+    "label": "Studio · Rockstar Games",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Rockstar.png",
+    "alt": "Studio · Rockstar Games"
+  },
+  {
+    "label": "Studio · CD Projekt Red",
+    "kind": "Développeur",
+    "search_terms": null,
+    "image": "assets/game-logos/CD Projekt.jpg",
+    "alt": "Studio · CD Projekt Red"
+  },
+  {
+    "label": "Studio · Warhorse Studios",
+    "kind": "Développeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Warhorse.jpg",
+    "alt": "Studio · Warhorse Studios"
+  },
+  {
+    "label": "Studio · Pearl Abyss",
+    "kind": "Développeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Pearl Abyss.jpg",
+    "alt": "Studio · Pearl Abyss"
+  },
+  {
+    "label": "Studio · Bandai Namco",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Bandai Namco.webp",
+    "alt": "Studio · Bandai Namco"
+  },
+  {
+    "label": "Studio · FromSoftware",
+    "kind": "Développeur",
+    "search_terms": null,
+    "image": "assets/game-logos/From Software.webp",
+    "alt": "Studio · FromSoftware"
+  },
+  {
+    "label": "Studio · Nintendo",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Nintendo.webp",
+    "alt": "Studio · Nintendo"
+  },
+  {
+    "label": "Studio · Bethesda",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Bethesda.webp",
+    "alt": "Studio · Bethesda"
+  },
+  {
+    "label": "Studio · Square Enix",
+    "kind": "Développeur / éditeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Square Enix.jpg",
+    "alt": "Studio · Square Enix"
+  },
+  {
+    "label": "Studio · Rebel Wolves",
+    "kind": "Développeur",
+    "search_terms": null,
+    "image": "assets/game-logos/Rebel Wolves.jpg",
+    "alt": "Studio · Rebel Wolves"
+  },
+  {
+    "label": "Launcher · GOG",
+    "kind": "Plateforme de distribution numérique",
+    "search_terms": null,
+    "image": "assets/game-logos/GOG.webp",
+    "alt": "Launcher · GOG"
+  }
+]
