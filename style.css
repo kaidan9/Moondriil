@@ -1476,3 +1476,359 @@ main{max-width:1280px;padding:0 30px}
  .gta-projects-premium .gta-project-card,.home-library-button,.home-library-chips button{transition:none}
  .gta-projects-premium .gta-project-card:hover,.home-library-button:hover{transform:none}
 }
+
+/* ============================================================
+   MOONDRIIL — NEON ART DIRECTION / ACCUEIL + PROJETS
+   Chaque projet reçoit une identité lumineuse et un décor propre.
+   ============================================================ */
+:root{
+  --neon-pink:#ff70bd;
+  --neon-violet:#a982ff;
+  --neon-cyan:#65dcff;
+  --neon-lime:#b8f078;
+  --neon-orange:#ff9e54;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(107,62,157,.12),transparent 30%),
+    radial-gradient(ellipse at 92% 52%,rgba(193,66,139,.08),transparent 34%),
+    #09070e;
+}
+.ambient{
+  background:
+    radial-gradient(ellipse at 13% 14%,rgba(116,75,182,.18),transparent 31%),
+    radial-gradient(ellipse at 88% 30%,rgba(255,87,165,.10),transparent 29%),
+    radial-gradient(ellipse at 50% 100%,rgba(59,89,158,.08),transparent 38%),
+    linear-gradient(180deg,#0b0711 0%,#100a18 58%,#08070d 100%);
+}
+.topbar{
+  border-bottom-color:rgba(207,151,255,.2);
+  box-shadow:0 10px 38px rgba(0,0,0,.26),0 1px 18px rgba(177,111,255,.055);
+}
+.topbar nav.top-nav a.active{
+  background:linear-gradient(110deg,rgba(244,111,190,.12),rgba(150,115,255,.12));
+  box-shadow:inset 0 0 0 1px rgba(220,159,255,.16),0 0 18px rgba(180,111,255,.08);
+}
+.topbar nav.top-nav .support-link{
+  border-color:rgba(255,128,191,.48);
+  box-shadow:0 0 18px rgba(255,83,166,.11),inset 0 0 14px rgba(255,83,166,.055);
+}
+
+/* Hero GTA VI : cadre lumineux, halos cinématiques et détails HUD. */
+.gta-feature-premium{
+  border:1px solid rgba(255,125,190,.25);
+  border-top:0;
+  box-shadow:0 28px 90px rgba(0,0,0,.4),0 0 34px rgba(205,105,202,.09);
+  isolation:isolate;
+}
+.gta-feature-premium .gta-feature-art{
+  filter:saturate(1.13) contrast(1.08);
+}
+.gta-feature-premium .gta-feature-overlay{
+  background:
+    linear-gradient(90deg,rgba(8,5,14,.98) 0%,rgba(13,7,18,.91) 28%,rgba(18,8,21,.58) 52%,rgba(13,7,17,.08) 84%),
+    linear-gradient(0deg,rgba(8,5,13,.92) 0%,transparent 34%,rgba(9,5,14,.2) 100%),
+    linear-gradient(125deg,rgba(255,88,174,.10),transparent 42%,rgba(103,173,255,.08));
+}
+.gta-feature-premium:after{
+  inset:13px;
+  border:1px solid rgba(255,178,218,.25);
+  box-shadow:inset 0 0 24px rgba(237,119,204,.045),0 0 22px rgba(216,104,224,.08);
+}
+.gta-feature-premium .gta-eyebrow{
+  color:#ffc5e0;
+  text-shadow:0 0 18px rgba(255,112,189,.4);
+}
+.gta-feature-premium .gta-live{
+  border:1px solid rgba(255,129,190,.5);
+  box-shadow:0 0 22px rgba(255,91,170,.15),inset 0 0 13px rgba(255,111,187,.09);
+  color:#ffd5e8;
+}
+.gta-feature-premium .gta-wordmark em{
+  text-shadow:0 0 18px rgba(255,119,185,.36),0 0 44px rgba(255,95,160,.18);
+}
+.gta-feature-premium .gta-primary{
+  border:1px solid rgba(255,224,242,.5);
+  box-shadow:0 0 25px rgba(255,105,186,.24),0 12px 32px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.7);
+}
+.gta-feature-premium .gta-primary:hover{
+  box-shadow:0 0 34px rgba(255,105,186,.36),0 16px 36px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.8);
+}
+.gta-feature-premium .gta-feature-note{
+  border-color:rgba(246,153,206,.38);
+  text-shadow:0 0 12px rgba(255,120,190,.2);
+}
+
+/* En-tête projets : respiration éditoriale + repère lumineux. */
+.gta-projects-premium{
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(156,93,255,.13),transparent 29%),
+    radial-gradient(ellipse at 97% 58%,rgba(255,90,163,.10),transparent 31%),
+    linear-gradient(180deg,#0e0915 0%,#130d1d 46%,#0a080f 100%);
+}
+.gta-projects-premium .gta-projects-heading{
+  max-width:1160px;
+  margin-bottom:34px;
+  padding:0 0 19px;
+  border-bottom:1px solid rgba(202,160,230,.16);
+  position:relative;
+}
+.gta-projects-premium .gta-projects-heading:after{
+  content:"";position:absolute;left:0;bottom:-1px;width:118px;height:1px;
+  background:linear-gradient(90deg,#ff80c2,#9b83ff,transparent);
+  box-shadow:0 0 12px rgba(235,112,207,.65);
+}
+.gta-projects-premium .gta-projects-heading .eyebrow{
+  color:#e4c4ff;text-shadow:0 0 16px rgba(190,130,255,.34);
+}
+.gta-projects-premium .gta-projects-heading h2 em{
+  background:linear-gradient(90deg,#ffadd4 0%,#cf9bff 52%,#82ddff 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  text-shadow:none;
+}
+
+/* Cartes : base vitrée, bordure néon masquée et décor thématique. */
+.gta-projects-premium .gta-project-card{
+  --card-neon:190,135,255;
+  --card-neon-2:255,118,193;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(var(--card-neon),.42);
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 88% 18%,rgba(var(--card-neon),.16),transparent 39%),
+    linear-gradient(145deg,rgba(30,22,42,.96),rgba(12,10,19,.98) 72%);
+  box-shadow:
+    0 18px 48px rgba(0,0,0,.34),
+    0 0 0 1px rgba(var(--card-neon),.12),
+    0 0 24px rgba(var(--card-neon),.11),
+    inset 0 1px rgba(255,255,255,.07);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease;
+}
+.gta-projects-premium .gta-project-card:before{
+  content:"";
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  padding:1px;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(var(--card-neon),.9),rgba(var(--card-neon),.08) 29%,transparent 57%,rgba(var(--card-neon-2),.72));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:.88;
+}
+.gta-projects-premium .gta-project-card:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  width:auto;height:auto;right:auto;top:auto;border-radius:inherit;filter:none;
+  opacity:.82;
+  background:
+    radial-gradient(circle at 85% 22%,rgba(var(--card-neon),.23),transparent 25%),
+    linear-gradient(120deg,rgba(var(--card-neon),.055),transparent 44%);
+}
+.gta-projects-premium .gta-project-card:hover{
+  transform:translateY(-6px);
+  filter:saturate(1.12);
+  border-color:rgba(var(--card-neon),.76);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.43),
+    0 0 0 1px rgba(var(--card-neon),.2),
+    0 0 34px rgba(var(--card-neon),.23),
+    inset 0 1px rgba(255,255,255,.1);
+}
+.gta-projects-premium .gta-project-card .project-card-head,
+.gta-projects-premium .gta-project-card .project-card-copy,
+.gta-projects-premium .gta-project-card .project-visit{
+  position:relative;z-index:2;
+}
+.gta-projects-premium .project-card-head{
+  border-color:rgba(var(--card-neon),.2);
+}
+.gta-projects-premium .project-logo-wrap{
+  border-color:rgba(var(--card-neon),.5);
+  background:rgba(7,6,14,.62);
+  box-shadow:0 0 0 3px rgba(var(--card-neon),.055),0 0 24px rgba(var(--card-neon),.16),inset 0 1px rgba(255,255,255,.12);
+}
+.gta-projects-premium .project-index,
+.gta-projects-premium .project-kicker{
+  color:rgba(244,231,255,.8);
+}
+.gta-projects-premium .project-mini-label{
+  color:rgba(220,205,235,.52);
+}
+.gta-projects-premium .gta-project-card h3{
+  text-shadow:0 2px 22px rgba(var(--card-neon),.13);
+}
+.gta-projects-premium .gta-project-card .project-status,
+.gta-projects-premium .gta-project-card .project-caution{
+  position:relative;z-index:2;
+  border-left-color:rgba(var(--card-neon),.9);
+  background:linear-gradient(105deg,rgba(var(--card-neon),.12),rgba(255,255,255,.025));
+  box-shadow:inset 0 0 18px rgba(var(--card-neon),.045);
+  backdrop-filter:blur(5px);
+}
+.gta-projects-premium .gta-project-card .project-status b,
+.gta-projects-premium .gta-project-card .project-caution b{
+  color:rgba(255,242,252,.96);
+}
+.gta-projects-premium .project-visit{
+  border-color:rgba(var(--card-neon),.42);
+  background:linear-gradient(105deg,rgba(var(--card-neon),.10),rgba(255,255,255,.025));
+  box-shadow:inset 0 0 16px rgba(var(--card-neon),.04),0 0 14px rgba(var(--card-neon),.06);
+  backdrop-filter:blur(8px);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.gta-projects-premium .project-visit:hover{
+  transform:translateY(-2px);
+  border-color:rgba(var(--card-neon),.82);
+  background:linear-gradient(105deg,rgba(var(--card-neon),.2),rgba(255,255,255,.045));
+  box-shadow:0 0 22px rgba(var(--card-neon),.19),inset 0 0 18px rgba(var(--card-neon),.08);
+}
+.gta-projects-premium .project-visit>b{
+  color:rgb(var(--card-neon));
+  background:rgba(var(--card-neon),.13);
+  box-shadow:0 0 14px rgba(var(--card-neon),.16);
+}
+
+/* CyberLeek — ambiance réseau / terminal vert acide. */
+.gta-projects-premium .cyberleek-card{
+  --card-neon:179,239,111;
+  --card-neon-2:80,230,167;
+  background:
+    radial-gradient(ellipse at 91% 13%,rgba(167,240,94,.22),transparent 34%),
+    radial-gradient(ellipse at 3% 95%,rgba(43,188,128,.13),transparent 38%),
+    repeating-linear-gradient(0deg,rgba(150,235,104,.025) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,#17221c 0%,#101a18 48%,#0b1115 100%);
+}
+.gta-projects-premium .cyberleek-card:after{
+  background:
+    radial-gradient(circle at 82% 25%,transparent 0 46px,rgba(183,239,111,.18) 47px 48px,transparent 49px 70px,rgba(90,222,158,.13) 71px 72px,transparent 73px),
+    repeating-linear-gradient(90deg,transparent 0 21px,rgba(176,238,116,.065) 22px 23px,transparent 24px 43px),
+    repeating-linear-gradient(0deg,transparent 0 24px,rgba(176,238,116,.04) 25px 26px,transparent 27px 48px),
+    radial-gradient(ellipse at 90% 15%,rgba(164,237,96,.18),transparent 42%);
+  mask-image:linear-gradient(90deg,transparent 8%,#000 66%);
+}
+.gta-projects-premium .cyberleek-card h3 em{color:#c6f58a}
+.gta-projects-premium .cyberleek-card .project-visit small{color:#c5e99b}
+
+/* XSEmu — carte mère / lignes de circuit bleues et cyan. */
+.gta-projects-premium .xsemu-card{
+  --card-neon:75,185,255;
+  --card-neon-2:96,242,224;
+  background:
+    radial-gradient(ellipse at 89% 19%,rgba(64,171,255,.23),transparent 35%),
+    radial-gradient(ellipse at 18% 100%,rgba(43,128,214,.14),transparent 42%),
+    linear-gradient(145deg,#101d31 0%,#101728 48%,#0b101d 100%);
+}
+.gta-projects-premium .xsemu-card:after{
+  background:
+    radial-gradient(circle at 80% 26%,transparent 0 49px,rgba(89,206,255,.23) 50px 51px,transparent 52px 73px,rgba(71,163,255,.14) 74px 75px,transparent 76px),
+    linear-gradient(90deg,transparent 0 62%,rgba(79,192,255,.09) 62.2% 62.6%,transparent 63%),
+    linear-gradient(0deg,transparent 0 30%,rgba(79,192,255,.08) 30.2% 30.6%,transparent 31%),
+    repeating-linear-gradient(135deg,transparent 0 16px,rgba(84,181,255,.045) 17px 18px,transparent 19px 35px),
+    radial-gradient(ellipse at 86% 16%,rgba(61,188,255,.19),transparent 43%);
+  mask-image:linear-gradient(90deg,transparent 5%,#000 62%);
+}
+.gta-projects-premium .xsemu-card h3 em{color:#8edcff}
+.gta-projects-premium .xsemu-card .project-visit small{color:#a7e6ff}
+
+/* PortWatch VI — anneaux de suivi, halo violet / orange. */
+.gta-projects-premium .portwatch-card{
+  --card-neon:190,107,255;
+  --card-neon-2:255,151,73;
+  background:
+    radial-gradient(ellipse at 85% 19%,rgba(191,96,255,.24),transparent 35%),
+    radial-gradient(ellipse at 14% 94%,rgba(255,143,65,.13),transparent 40%),
+    linear-gradient(145deg,#21142e 0%,#171123 52%,#100c19 100%);
+}
+.gta-projects-premium .portwatch-card:after{
+  background:
+    radial-gradient(circle at 83% 27%,transparent 0 40px,rgba(227,108,255,.62) 41px 43px,transparent 44px 57px,rgba(117,111,255,.28) 58px 60px,transparent 61px 78px,rgba(255,157,72,.25) 79px 81px,transparent 82px),
+    conic-gradient(from 25deg at 83% 27%,transparent 0deg,rgba(255,137,77,.18) 45deg,transparent 93deg,rgba(185,102,255,.2) 166deg,transparent 250deg),
+    radial-gradient(ellipse at 88% 19%,rgba(202,111,255,.18),transparent 43%);
+  mask-image:linear-gradient(90deg,transparent 4%,#000 58%);
+}
+.gta-projects-premium .portwatch-card h3 em{color:#e0b0ff}
+.gta-projects-premium .portwatch-card .project-visit small{color:#e2c4ff}
+
+/* Leonida — décompilation / glitch magenta et orange. */
+.gta-projects-premium .leonida-card{
+  --card-neon:255,91,174;
+  --card-neon-2:255,161,83;
+  background:
+    radial-gradient(ellipse at 88% 16%,rgba(255,76,164,.22),transparent 34%),
+    radial-gradient(ellipse at 18% 93%,rgba(255,144,74,.15),transparent 40%),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(255,115,181,.035) 29px 30px),
+    linear-gradient(145deg,#281225 0%,#1a1020 52%,#100a16 100%);
+}
+.gta-projects-premium .leonida-card:after{
+  background:
+    linear-gradient(105deg,transparent 0 69%,rgba(255,102,175,.12) 69.2% 70%,transparent 70.2%),
+    repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,130,184,.06) 14px 15px,transparent 16px 30px),
+    radial-gradient(circle at 83% 22%,transparent 0 44px,rgba(255,102,175,.25) 45px 46px,transparent 47px 68px,rgba(255,154,85,.15) 69px 70px,transparent 71px),
+    radial-gradient(ellipse at 88% 20%,rgba(255,98,173,.2),transparent 43%);
+  mask-image:linear-gradient(90deg,transparent 4%,#000 60%);
+}
+.gta-projects-premium .leonida-card h3 em{color:#ff9bcf}
+.gta-projects-premium .leonida-card .project-visit-out{
+  border-color:rgba(255,127,178,.3);
+  background:rgba(255,255,255,.025);
+  box-shadow:none;
+  opacity:.82;
+}
+.gta-projects-premium .leonida-card .project-visit-out>b{
+  color:#ffb4d7;background:rgba(255,126,180,.1);box-shadow:none;
+}
+
+/* Le bloc bibliothèque reprend le langage lumineux, avec un halo orbital. */
+.home-library-promo{
+  border:1px solid rgba(203,144,255,.36);
+  border-radius:14px;
+  background:
+    radial-gradient(ellipse at 96% 8%,rgba(171,95,255,.2),transparent 34%),
+    radial-gradient(ellipse at 4% 100%,rgba(255,102,173,.12),transparent 40%),
+    linear-gradient(120deg,rgba(28,19,40,.98),rgba(13,11,22,.98) 63%,rgba(28,15,34,.98));
+  box-shadow:0 22px 65px rgba(0,0,0,.34),0 0 26px rgba(174,100,255,.09),inset 0 1px rgba(255,255,255,.08);
+}
+.home-library-promo:before{
+  width:440px;height:440px;right:-110px;top:-190px;
+  border-color:rgba(199,133,255,.28);
+  box-shadow:0 0 0 24px rgba(193,123,255,.045),0 0 0 52px rgba(193,123,255,.028),0 0 0 84px rgba(193,123,255,.018),0 0 42px rgba(193,123,255,.12);
+}
+.home-library-copy h2 em{
+  background:linear-gradient(90deg,#ffacd2,#d2a4ff 58%,#87dcff);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.home-library-button{
+  border-color:rgba(222,160,255,.48);
+  background:linear-gradient(105deg,rgba(206,117,232,.16),rgba(98,145,255,.09));
+  box-shadow:0 0 20px rgba(180,112,255,.09),inset 0 0 15px rgba(198,126,255,.045);
+}
+.home-library-button:hover{
+  border-color:rgba(232,180,255,.8);
+  box-shadow:0 0 25px rgba(191,111,255,.22),inset 0 0 18px rgba(198,126,255,.09);
+}
+.home-library-chips button{
+  border-color:rgba(207,163,236,.24);
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
+}
+.home-library-chips button:hover{
+  border-color:rgba(213,152,255,.65);
+  box-shadow:0 0 16px rgba(190,115,255,.14);
+}
+.home-library-count{border-color:rgba(200,148,239,.23)}
+.gta-projects-premium .gta-projects-foot{
+  border-top-color:rgba(197,151,235,.18);
+}
+
+@media(max-width:760px){
+  .gta-feature-premium{border-radius:0 0 13px 13px;}
+  .gta-feature-premium:after{inset:8px;}
+  .gta-projects-premium .gta-projects-heading{padding-bottom:15px;margin-bottom:24px;}
+  .gta-projects-premium .gta-project-card{border-radius:12px;}
+  .gta-projects-premium .gta-project-card:hover{transform:translateY(-2px);}
+  .home-library-promo{border-radius:12px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .gta-projects-premium .gta-project-card,.gta-projects-premium .project-visit{transition:none;}
+  .gta-projects-premium .gta-project-card:hover,.gta-projects-premium .project-visit:hover{transform:none;}
+}
