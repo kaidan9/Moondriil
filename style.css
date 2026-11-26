@@ -1245,3 +1245,234 @@ main{max-width:1300px}
 .gta-projects-premium .project-visit-out strong{color:#cbbfd1;letter-spacing:1.6px;text-transform:uppercase;}
 .gta-projects-premium .project-visit-out>b{background:rgba(255,255,255,.035);color:#96899f;}
 .gta-projects-premium .project-visit-out strong{text-transform:none;}
+
+
+/* ============================================================
+   MOONDRIIL — ACCUEIL REDESIGNÉ
+   Direction : dossier éditorial, cinéma nocturne, navigation claire
+   ============================================================ */
+:root{
+  --home-ink:#f7f1f8;
+  --home-muted:#b8adbd;
+  --home-line:rgba(224,205,232,.15);
+  --home-rose:#f0b2c5;
+  --home-lilac:#d3b1e6;
+}
+html{scroll-padding-top:88px}
+body{background:#0c0912;color:var(--home-ink)}
+.topbar{
+  height:78px;
+  padding:0 max(calc((100vw - 1240px)/2),5vw);
+  border-bottom:1px solid rgba(220,194,228,.12);
+  background:rgba(12,9,18,.91);
+  box-shadow:0 10px 35px rgba(0,0,0,.14);
+}
+.brand{gap:13px}
+.brand-logo{width:44px;height:44px;flex-basis:44px;filter:drop-shadow(0 0 13px rgba(209,158,231,.24))}
+.brand b{font-size:17px;letter-spacing:3.2px}
+.brand small{font-size:7px;letter-spacing:2.1px;color:#a89aad}
+.topbar nav.top-nav{gap:8px;align-items:center;color:#c4b8c9;font-size:10px;letter-spacing:.7px}
+.topbar nav.top-nav a{min-height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:4px;transition:background .2s,color .2s,border-color .2s}
+.topbar nav.top-nav a:hover,.topbar nav.top-nav a.active{color:#fff;background:rgba(205,166,221,.09)}
+.topbar nav.top-nav .support-link{margin-left:8px;padding:0 17px;border:1px solid rgba(238,171,199,.35);background:rgba(217,133,173,.09);color:#f3bfd3}
+.topbar nav.top-nav .support-link:hover{background:rgba(217,133,173,.17);border-color:rgba(238,171,199,.6)}
+.category-quicknav{display:none!important}
+main{max-width:1280px;padding:0 30px}
+.gta-feature-premium{
+  width:auto;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  min-height:min(790px,calc(100svh - 78px));
+  border-bottom:1px solid rgba(239,185,203,.2);
+  background:#130b19;
+}
+.gta-feature-premium .gta-feature-art{object-position:center 42%;filter:saturate(.91) contrast(1.08);transform:scale(1.01)}
+.gta-feature-premium .gta-feature-overlay{
+  background:
+    linear-gradient(90deg,rgba(10,7,15,.98) 0%,rgba(15,9,19,.91) 26%,rgba(18,10,21,.58) 49%,rgba(14,8,18,.12) 79%),
+    linear-gradient(0deg,rgba(10,7,15,.91) 0%,transparent 28%,rgba(10,7,15,.18) 100%);
+}
+.gta-feature-premium:after{inset:16px;border:1px solid rgba(255,231,236,.12);border-radius:0 0 13px 13px}
+.gta-feature-premium .gta-feature-content{
+  width:min(680px,calc(100% - 64px));
+  margin-left:max(34px,calc((100vw - 1160px)/2));
+  padding:94px 0 146px;
+}
+.gta-feature-premium .gta-eyebrow{font-size:8px;letter-spacing:3.4px;color:#f0c4d2}
+.gta-feature-premium .gta-wordmark{margin:31px 0 25px;letter-spacing:-2px}
+.gta-feature-premium .gta-wordmark span{font-size:clamp(42px,5.25vw,76px);letter-spacing:-3.6px}
+.gta-feature-premium .gta-wordmark strong{font-size:clamp(76px,8.4vw,120px);letter-spacing:-7px}
+.gta-feature-premium .gta-live{padding:9px 13px;border-radius:3px;font-size:8px;letter-spacing:2.1px;background:rgba(22,12,24,.75)}
+.gta-feature-premium .gta-feature-content>p{max-width:480px;margin:22px 0 22px;font-size:14px;line-height:1.9;color:#f0e7ed}
+.gta-feature-premium .gta-platforms{gap:12px;font-size:7px;letter-spacing:1.8px;color:#e8d6e0}
+.gta-feature-premium .gta-feature-actions{gap:25px;margin-top:32px}
+.gta-feature-premium .gta-primary{min-height:50px;padding:0 19px;gap:34px;border-radius:4px;background:linear-gradient(110deg,#f0b7ad,#eaa8bf 58%,#c9a1d9);color:#21121e;font-size:10px;letter-spacing:.4px;box-shadow:0 13px 35px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.65)}
+.gta-feature-premium .gta-primary:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.gta-feature-premium .gta-hero-secondary{font-size:9px;letter-spacing:1px;color:#f4e3eb}
+.gta-feature-premium .gta-feature-note{left:max(34px,calc((100vw - 1160px)/2));right:max(34px,calc((100vw - 1160px)/2));bottom:25px;padding-top:15px;border-color:rgba(241,203,216,.23);font-size:7px;letter-spacing:2px;color:#e3cbd6}
+.gta-side-stamp{
+  top:auto;bottom:112px;right:max(48px,calc((100vw - 1160px)/2));
+  width:148px;height:178px;transform:none;gap:10px;
+  border:1px solid rgba(255,226,235,.26);border-radius:9px;
+  background:linear-gradient(145deg,rgba(28,16,31,.54),rgba(17,10,22,.24));
+  backdrop-filter:blur(13px);box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.13);
+}
+.gta-side-stamp span{font-size:6px;letter-spacing:1.7px;color:#f1d9e3}
+.gta-side-stamp strong{font-size:82px;color:rgba(255,226,235,.83)}
+.gta-side-stamp i{font-size:6px;letter-spacing:1.5px}
+.gta-scroll{right:25px;bottom:112px;font-size:6px;letter-spacing:1.5px;color:#efd9e3}
+.gta-projects-premium{
+  width:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  padding:88px max(28px,calc((100vw - 1160px)/2)) 66px;
+  background:
+   radial-gradient(ellipse at 9% 12%,rgba(134,93,158,.13),transparent 30%),
+   radial-gradient(ellipse at 91% 68%,rgba(191,104,142,.09),transparent 33%),
+   linear-gradient(180deg,#100b17 0%,#171020 52%,#0e0a14 100%);
+  border-bottom:1px solid rgba(218,190,228,.13);
+}
+.gta-projects-premium .gta-projects-heading{
+  max-width:1160px;margin:0 auto 34px;text-align:left;
+  display:grid;grid-template-columns:1fr;justify-items:start;
+}
+.gta-projects-premium .gta-projects-heading .eyebrow{justify-content:flex-start;font-size:8px;letter-spacing:3px;color:#d4badc}
+.gta-projects-premium .gta-projects-heading h2{margin:14px 0 10px;font:600 clamp(34px,4.2vw,49px)/1.08 'Cormorant Garamond',serif;letter-spacing:-.4px;color:#f5eef7}
+.gta-projects-premium .gta-projects-heading h2 em{background:linear-gradient(90deg,#f1b9c9,#c8a9e3);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:600}
+.gta-projects-premium .gta-projects-heading>p{max-width:590px;margin:0;color:#b6aabb;font-size:12px;line-height:1.8}
+.gta-projects-premium .gta-project-grid{max-width:1160px;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 auto}
+.gta-projects-premium .gta-project-card{
+  min-height:390px;padding:24px 25px 22px;border-radius:9px;
+  border:1px solid rgba(222,202,230,.16);
+  background:linear-gradient(150deg,rgba(37,29,47,.96),rgba(19,15,27,.98) 72%);
+  box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+  transition:transform .24s,border-color .24s,box-shadow .24s;
+}
+.gta-projects-premium .gta-project-card:hover{transform:translateY(-4px);box-shadow:0 24px 55px rgba(0,0,0,.31),inset 0 1px rgba(255,255,255,.05)}
+.gta-projects-premium .gta-project-card:before{opacity:.55;background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 36%)}
+.gta-projects-premium .project-card-head{gap:16px;padding-bottom:18px;border-color:rgba(225,205,236,.11)}
+.gta-projects-premium .project-logo-wrap{width:78px;height:78px;flex-basis:78px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.105);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.gta-projects-premium .project-logo{width:100%;height:100%;object-fit:contain;padding:2px}
+.gta-projects-premium .project-head-copy{gap:7px}
+.gta-projects-premium .project-index{font-size:7px;letter-spacing:1.9px;color:#b7aabc}
+.gta-projects-premium .project-kicker{font-size:7px;letter-spacing:1.7px;color:#d3c4d9}
+.gta-projects-premium .project-mini-label{font-size:7px;letter-spacing:1.5px;color:#897c92}
+.gta-projects-premium .project-card-copy{flex:1;padding-top:19px}
+.gta-projects-premium .gta-project-card h3{margin:0 0 9px;font:600 32px/1.1 'Cormorant Garamond',serif;letter-spacing:0}
+.gta-projects-premium .gta-project-card h3 em{font-style:normal}
+.gta-projects-premium .gta-project-card p{max-width:unset;margin:0 0 10px;font-size:11px;line-height:1.75;color:#c9c0cf}
+.gta-projects-premium .gta-project-card .project-caution,
+.gta-projects-premium .gta-project-card .project-status{margin-top:13px;padding:10px 12px;border-radius:0 5px 5px 0;font-size:9px;line-height:1.65}
+.gta-projects-premium .gta-project-card .project-caution b,
+.gta-projects-premium .gta-project-card .project-status b{font-size:8px;letter-spacing:1px}
+.gta-projects-premium .project-visit{min-height:51px;margin-top:18px;padding:10px 13px;border-radius:5px}
+.gta-projects-premium .project-visit small{font-size:6px;letter-spacing:1.7px}
+.gta-projects-premium .project-visit strong{font-size:10px}
+.gta-projects-premium .project-visit>b{width:30px;height:30px;font-size:15px}
+.gta-projects-premium .project-visit-out{cursor:default;opacity:.72;border-style:dashed}
+.gta-projects-premium .gta-projects-foot{max-width:1160px;margin:25px auto 0;padding-top:14px;font-size:6px;letter-spacing:1.25px;color:#8e8296}
+.home-library-promo{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:38px;align-items:center;
+  margin:56px 0 68px;padding:34px 38px;
+  border:1px solid rgba(218,191,229,.18);border-radius:10px;
+  background:linear-gradient(120deg,rgba(39,27,48,.96),rgba(20,15,28,.98) 65%,rgba(37,22,39,.96));
+  box-shadow:0 20px 55px rgba(0,0,0,.2);
+}
+.home-library-promo:before{content:"";position:absolute;z-index:-1;right:-110px;top:-180px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(219,180,228,.12);box-shadow:0 0 0 34px rgba(219,180,228,.018),0 0 0 70px rgba(219,180,228,.015)}
+.home-library-copy,.home-library-explore{position:relative;z-index:1}
+.home-library-copy .eyebrow{font-size:7px;letter-spacing:2.8px;color:#d6bbdf}
+.home-library-copy h2{margin:14px 0 9px;font:600 clamp(30px,3.8vw,42px)/1.08 'Cormorant Garamond',serif;color:#f5eff8}
+.home-library-copy h2 em{font-style:normal;background:linear-gradient(90deg,#f0b8c8,#c9a8e1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.home-library-copy>p{max-width:480px;margin:0;color:#bcb0c4;font-size:11px;line-height:1.85}
+.home-library-button{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;min-width:250px;margin-top:22px;padding:11px 13px;border:1px solid rgba(229,190,221,.27);border-radius:5px;background:rgba(188,129,184,.08);transition:background .2s,border-color .2s,transform .2s}
+.home-library-button:hover{transform:translateY(-2px);background:rgba(188,129,184,.15);border-color:rgba(229,190,221,.5)}
+.home-library-button>span{display:flex;flex-direction:column;gap:4px}
+.home-library-button small{font-size:6px;letter-spacing:1.7px;color:#a99ab1}
+.home-library-button strong{font-size:10px;letter-spacing:.3px;color:#f3e7f3}
+.home-library-button>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);font-size:15px;color:#e7bddc}
+.home-library-label{display:block;margin-bottom:13px;font-size:7px;letter-spacing:2px;font-weight:700;color:#cdb4d5}
+.home-library-chips{display:flex;flex-wrap:wrap;gap:8px}
+.home-library-chips button{padding:9px 12px;border:1px solid rgba(218,194,226,.17);border-radius:999px;background:rgba(255,255,255,.025);color:#d8ccdf;font:500 9px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.home-library-chips button:hover{background:rgba(200,153,213,.13);border-color:rgba(220,174,226,.43);color:#fff}
+.home-library-count{display:flex;align-items:baseline;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(222,198,231,.12)}
+.home-library-count strong{font:600 30px/1 'Cormorant Garamond',serif;color:#e9bfd9}
+.home-library-count span{font-size:6px;letter-spacing:1.55px;color:#96899f}
+.gta-footer{width:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:22px max(calc((100vw - 1240px)/2),5vw);border-top:1px solid rgba(220,194,228,.12);background:#0a080e}
+.gta-footer>span:nth-child(2){font-size:7px;letter-spacing:1.2px;color:#8e8296}
+.gta-footer a{transition:color .2s}
+.gta-footer a:hover{color:#fff}
+@media(max-width:980px){
+ .gta-feature-premium .gta-feature-content{width:min(650px,76%);margin-left:34px}
+ .gta-side-stamp{right:34px;width:122px;height:152px;bottom:108px}
+ .gta-side-stamp strong{font-size:70px}
+ .gta-projects-premium .gta-project-card{padding:22px}
+ .home-library-promo{gap:25px;padding:30px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ main{padding:0 20px}
+ .topbar{height:72px;padding:0 18px}
+ .brand-logo{width:39px;height:39px;flex-basis:39px}
+ .brand b{font-size:14px;letter-spacing:2.2px}
+ .brand small{font-size:6px;letter-spacing:1.3px}
+ .topbar nav.top-nav{gap:2px;font-size:8px}
+ .topbar nav.top-nav a{min-height:34px;padding:0 8px;letter-spacing:.3px}
+ .topbar nav.top-nav .support-link{margin-left:2px;padding:0 10px}
+ .gta-feature-premium{min-height:730px;min-height:min(790px,calc(100svh - 72px));}
+ .gta-feature-premium .gta-feature-art{object-position:58% center}
+ .gta-feature-premium .gta-feature-overlay{background:linear-gradient(0deg,rgba(10,7,15,.99) 0%,rgba(12,7,16,.91) 38%,rgba(13,8,17,.4) 72%,rgba(13,8,17,.13) 100%),linear-gradient(90deg,rgba(12,7,16,.34),transparent)}
+ .gta-feature-premium .gta-feature-content{width:100%;margin:0;padding:290px 24px 118px}
+ .gta-feature-premium .gta-wordmark{margin:19px 0 17px}
+ .gta-feature-premium .gta-wordmark span{font-size:clamp(36px,9vw,54px);letter-spacing:-2.7px}
+ .gta-feature-premium .gta-wordmark strong{font-size:clamp(65px,15vw,86px);letter-spacing:-4px}
+ .gta-feature-premium .gta-feature-content>p{font-size:12px;line-height:1.75;margin:15px 0}
+ .gta-feature-premium .gta-platforms{gap:8px;font-size:6px;letter-spacing:1px}
+ .gta-feature-premium .gta-feature-actions{gap:17px;margin-top:20px}
+ .gta-feature-premium .gta-primary{min-height:45px;padding:0 14px;gap:19px;font-size:9px}
+ .gta-feature-premium .gta-hero-secondary{font-size:8px;gap:8px}
+ .gta-side-stamp,.gta-scroll{display:none}
+ .gta-feature-premium .gta-feature-note{left:23px;right:23px;bottom:17px;gap:10px;font-size:6px;letter-spacing:.9px}
+ .gta-projects-premium{padding:61px 20px 48px}
+ .gta-projects-premium .gta-projects-heading{margin-bottom:26px}
+ .gta-projects-premium .gta-projects-heading h2{font-size:37px}
+ .gta-projects-premium .gta-projects-heading>p{font-size:11px}
+ .gta-projects-premium .gta-project-grid{grid-template-columns:1fr;max-width:560px;gap:14px}
+ .gta-projects-premium .gta-project-card{min-height:0;padding:19px;border-radius:8px}
+ .gta-projects-premium .project-logo-wrap{width:68px;height:68px;flex-basis:68px;border-radius:10px}
+ .gta-projects-premium .project-card-head{gap:13px;padding-bottom:15px}
+ .gta-projects-premium .project-card-copy{padding-top:16px}
+ .gta-projects-premium .gta-project-card h3{font-size:30px}
+ .gta-projects-premium .gta-project-card p{font-size:10px;line-height:1.75}
+ .gta-projects-premium .gta-project-card .project-caution,.gta-projects-premium .gta-project-card .project-status{font-size:9px}
+ .gta-projects-premium .project-visit{margin-top:14px}
+ .gta-projects-premium .gta-projects-foot{flex-direction:column;gap:7px;line-height:1.6}
+ .home-library-promo{grid-template-columns:1fr;gap:27px;margin:38px 0 47px;padding:25px 22px}
+ .home-library-copy h2{font-size:35px}
+ .home-library-copy>p{font-size:10px}
+ .home-library-explore{padding-top:20px;border-top:1px solid rgba(222,198,231,.12)}
+ .home-library-chips{gap:7px}
+ .home-library-chips button{font-size:8px;padding:8px 10px}
+ .home-library-count{margin-top:18px}
+ .gta-footer{padding:18px 20px;gap:12px}
+ .gta-footer>span:nth-child(2){display:none}
+}
+@media(max-width:420px){
+ .topbar{padding:0 12px}
+ .brand{gap:8px}
+ .brand-logo{width:34px;height:34px;flex-basis:34px}
+ .brand b{font-size:12px;letter-spacing:1.6px}
+ .brand small{font-size:5px;letter-spacing:1px}
+ .topbar nav.top-nav a{padding:0 6px;font-size:7px}
+ .topbar nav.top-nav a:nth-child(4){display:none}
+ .gta-feature-premium .gta-feature-content{padding:260px 20px 112px}
+ .gta-feature-premium .gta-wordmark span{font-size:35px}
+ .gta-feature-premium .gta-wordmark strong{font-size:64px}
+ .gta-feature-premium .gta-platforms{font-size:5.5px;gap:6px}
+ .gta-feature-premium .gta-feature-actions{gap:13px}
+ .gta-feature-premium .gta-primary{gap:12px;padding:0 11px}
+ .gta-feature-premium .gta-hero-secondary{font-size:7px}
+ .gta-feature-premium .gta-feature-note{font-size:5px;letter-spacing:.7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gta-projects-premium .gta-project-card,.home-library-button,.home-library-chips button{transition:none}
+ .gta-projects-premium .gta-project-card:hover,.home-library-button:hover{transform:none}
+}
