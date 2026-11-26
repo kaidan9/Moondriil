@@ -1227,3 +1227,21 @@ main{max-width:1300px}
 @media(max-width:390px){
   .topbar nav.top-nav a.support-link{padding:0 6px;font-size:7px}
 }
+
+
+/* === PROJETS GTA VI — XSEMU, PORTWATCH ET LEONIDA OUT === */
+.gta-projects-premium .xsemu-card{border-color:rgba(130,204,147,.28);}
+.gta-projects-premium .xsemu-card:after{right:-85px;top:-105px;width:270px;height:270px;background:radial-gradient(circle,rgba(104,201,133,.18),transparent 68%);}
+.gta-projects-premium .portwatch-card{border-color:rgba(111,185,221,.3);}
+.gta-projects-premium .portwatch-card:after{right:-85px;top:-105px;width:270px;height:270px;background:radial-gradient(circle,rgba(91,176,220,.2),transparent 68%);}
+.gta-projects-premium .xsemu-logo-wrap{background:transparent;border-color:rgba(140,224,157,.42);}
+.gta-projects-premium .portwatch-logo-wrap{background:transparent;border-color:rgba(128,203,237,.42);}
+.project-mark{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:'DM Sans',sans-serif;font-weight:700;line-height:1;}
+.gta-projects-premium .xsemu-card h3 em{color:#a8dfb2;}
+.gta-projects-premium .portwatch-card h3 em{color:#9edaf0;}
+.gta-projects-premium .xsemu-card .project-visit:hover{background:rgba(80,160,103,.13);border-color:rgba(142,213,152,.5);}
+.gta-projects-premium .portwatch-card .project-visit:hover{background:rgba(76,157,191,.13);border-color:rgba(130,205,235,.5);}
+.gta-projects-premium .project-visit-out{cursor:default;opacity:.76;background:rgba(255,255,255,.018);border-style:dashed;}
+.gta-projects-premium .project-visit-out strong{color:#cbbfd1;letter-spacing:1.6px;text-transform:uppercase;}
+.gta-projects-premium .project-visit-out>b{background:rgba(255,255,255,.035);color:#96899f;}
+.gta-projects-premium .project-visit-out strong{text-transform:none;}

@@ -30,3 +30,8 @@ Les droits et conditions de réutilisation varient selon les images et leurs aut
 - **Total War: Three Kingdoms** — Gaming City · capture du jeu : https://www.gaming-city.com/games/2524 (image directe : https://www.gaming-city.com/images/cms/0017/1766/005.jpg?t=1560554752)
 - **Total War: Warhammer III** — Wallpaper Abyss · Alpha Coders : https://wall.alphacoders.com/big.php?i=1183108 (image directe : https://images6.alphacoders.com/118/thumb-1920-1183108.jpg)
 - **The Witcher 3: Wild Hunt** — WallpaperCrafter : https://wallpapercrafter.com/114755-the-witcher-3-wild-hunt-video-games-skellige-geralt-of-rivia-screen-shot.html (image directe : https://wallpapercrafter.com/desktop/107530-The-Witcher-The-Witcher-3-Wild-Hunt-CD-Projekt-RED-Geralt-of-Rivia-screen-shot-video-games-Skellige.jpg)
+
+## Logos des projets GTA VI
+
+- **XSEmu** — fichier `assets/project-logos/xsemu.png`, logo fourni par l’utilisateur (recadrage technique du fichier reçu).
+- **PortWatch VI** — fichier `assets/project-logos/portwatch-vi.png`, logo fourni par l’utilisateur (recadrage technique du fichier reçu).
