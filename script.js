@@ -25,8 +25,8 @@ const ui = {
     heroText:'Vice City vous attend. Plongez dans l’univers de Jason et Lucia, entre néons, soleil brûlant et secrets de Leonida.',
     exploreGta:'Explorer GTA VI', viewProjects:'Voir les projets', edition:'L’ÉDITION MOONDRIIL', discover:'DÉCOUVRIR LES PROJETS',
     specialLocation:'UNE ÉDITION SPÉCIALE MOONDRIIL', projectsEyebrow:'L’UNIVERS DE GTA VI, AU-DELÀ DU JEU',
-    projectsTitle:'Quatre projets. <em>Une même passion.</em>',
-    projectsIntro:'Découvrez quatre initiatives indépendantes autour de GTA VI, de ses outils et de son éventuel portage sur PC.',
+    projectsTitle:'Dix projets. <em>Une même passion.</em>',
+    projectsIntro:'Découvrez dix initiatives indépendantes autour de GTA VI, de ses outils et de son éventuel portage sur PC.',
     active:'ACTIF', out:'OUT', independent:'PROJET INDÉPENDANT', communityGame:'COMMUNAUTÉ · JEU VIDÉO', cyberNetwork:'CYBERLEEK NETWORK',
     cyberDesc:'Une initiative communautaire qui prend position contre certaines pratiques de l’industrie du jeu vidéo. Son site publie également des annonces concernant des builds GTA VI pour PC.',
     warning:'Point de vigilance', cyberWarning:'Le site affiche des offres payantes et un système de contact lié aux cryptomonnaies. Leur authenticité n’est pas vérifiée par Moondriil ; vérifie toute offre avant paiement ou téléchargement.',
@@ -39,6 +39,13 @@ const ui = {
     followProgress:'SUIVRE LES AVANCÉES', explorePortwatch:'Explorer PortWatch VI', openSource:'OPEN SOURCE', recompilation:'RECOMPILATION · PC', leonidaMini:'LEONIDA RECOMP',
     leonidaDesc:'Un projet open source qui vise à recompiler GTA VI pour une exécution native sur PC, à partir de sa propre copie du jeu.',
     projectState:'État du projet', leonidaNote:'Le site précisait que le jeu ne démarrait pas encore et ne proposait pas d’installateur ni de téléchargement prêt à jouer.',
+    victoryType:'RECOMPILATION STATIQUE', victoryKicker:'GTA VI · WINDOWS', victoryMini:'DIRECT3D 12 · XBOX SERIES', victoryDesc:'VIctory cherche à exécuter nativement sous Windows la version Xbox Series X|S de GTA VI, en conservant le code x86-64 du jeu et en recréant les services système et graphiques nécessaires.', victoryNote:'Le jeu démarre, affiche ses menus et atteint le prologue. Au 25 novembre 2026, le monde tourne autour de 1 image/s : le projet ne se considère pas encore jouable.',
+    xclType:'COUCHE DE COMPATIBILITÉ', xclKicker:'XBOX SERIES · WINDOWS', xclMini:'GDK · DXIL · RDNA2', xclDesc:'Une couche de compatibilité qui vise à exécuter sous Windows des jeux Xbox Series X|S (GDK). Elle réimplémente les bibliothèques système de la console et traduit les shaders RDNA2 vers HLSL/DXIL, sans émulation CPU.', xclNote:'Le dépôt documente plusieurs jeux Xbox et des essais sur un titre récent, sans nommer explicitement GTA VI dans son tableau de compatibilité. Sa compatibilité avec GTA VI reste donc à confirmer.',
+    anyxboxxType:'ÉMULATION EXPÉRIMENTALE', anyxboxxKicker:'GTA VI · WINDOWS', anyxboxxMini:'XBOX SERIES X · FORK VICTORY', anyxboxxDesc:'Un prototype d’émulateur Xbox Series X spécialisé sur GTA VI. Il s’appuie sur une branche de VIctory et développe les fonctions système, le runtime GDK et la traduction graphique nécessaires au jeu.', anyxboxxNote:'Le README mesure environ 14 FPS dans le monde sur RTX 4070 SUPER (25 novembre 2026). Des éléments graphiques manquent encore et le ray tracing est désactivé ; le jeu n’est pas considéré comme jouable.',
+    leonidaLegacyType:'RECOMPILATION STATIQUE', leonidaLegacyKicker:'GTA VI · WINDOWS', leonidaLegacyMini:'VULKAN · SPIR-V', leonidaLegacyDesc:'Une continuation communautaire de Project Leonida qui vise à recompiler statiquement la version Xbox de GTA VI pour Windows, avec traduction des shaders RDNA2 vers SPIR-V et Vulkan.', leonidaLegacyNote:'Projet encore précoce : les 26 503 shaders sont traduits, mais le jeu ne démarre pas encore. Le runtime et la couche D3D12 vers Vulkan restent en développement.',
+    tuxboxType:'COUCHE DE COMPATIBILITÉ', tuxboxKicker:'LINUX · WINDOWS', tuxboxMini:'PROTON · DIRECT3D 12', tuxboxDesc:'Une couche de compatibilité native-first pour les jeux Xbox Series X|S sur Linux et Windows. Sous Linux, GTA VI atteint l’introduction de l’histoire, mais le projet reste expérimental.', tuxboxNote:'Le README indique qu’aucun jeu commercial n’est encore jouable et que la première cinématique de GTA VI ne s’affiche pas encore.',
+    fiveStarType:'PRÉ-PORTAGE PC', fiveStarKicker:'GTA VI · WINDOWS', fiveStarMini:'C# · .NET 10 · D3D12', fiveStarDesc:'Un projet de pré-portage natif de GTA VI depuis la version Xbox Series vers Windows. Il prépare les formats, le chargement du jeu, le traitement des archives et la traduction des shaders.', fiveStarNote:'Le jeu ne tourne pas encore. Le dépôt rapporte le démarrage de l’exécutable, les écrans de première configuration et les menus, mais le chargement du monde reste bloqué.',
+    githubRepo:'DÉPÔT GITHUB', openVictory:'Voir VIctory sur GitHub', openXcl:'Voir XCL sur GitHub', openAnyXboxX:'Voir AnyXboxX sur GitHub', openLeonidaLegacy:'Voir Leonida Legacy sur GitHub', openTuxBox:'Voir TuxBox sur GitHub', openFiveStar:'Voir Five Star Recomp sur GitHub',
     linkStatus:'STATUT DU LIEN', projectSelection:'MOONDRIIL ✦ SÉLECTION DE PROJETS INDÉPENDANTS',
     authorResponsibility:'LES INITIATIVES RESTENT SOUS LA RESPONSABILITÉ DE LEURS AUTEURS',
     beyondGta:'AU-DELÀ DE GTA VI', homeLibraryTitle:'Les archives <em>Moondriil.</em>',
@@ -77,8 +84,8 @@ const ui = {
     heroText:'Vice City is waiting. Step into Jason and Lucia’s world, where neon lights, blazing sunshine and Leonida’s secrets collide.',
     exploreGta:'Explore GTA VI', viewProjects:'Explore projects', edition:'THE MOONDRIIL EDITION', discover:'DISCOVER THE PROJECTS',
     specialLocation:'A MOONDRIIL SPECIAL EDITION', projectsEyebrow:'THE WORLD OF GTA VI, BEYOND THE GAME',
-    projectsTitle:'Four projects. <em>One shared passion.</em>',
-    projectsIntro:'Discover four independent initiatives focused on GTA VI, its tools and its potential journey to PC.',
+    projectsTitle:'Ten projects. <em>One shared passion.</em>',
+    projectsIntro:'Explore ten independent initiatives around GTA VI, its tools and the research into bringing it to PC.',
     active:'ACTIVE', out:'OUT', independent:'INDEPENDENT PROJECT', communityGame:'COMMUNITY · VIDEO GAMES', cyberNetwork:'CYBERLEEK NETWORK',
     cyberDesc:'A community initiative that takes a stand against certain practices in the video game industry. Its website also publishes announcements about GTA VI PC builds.',
     warning:'PLEASE NOTE', cyberWarning:'The website lists paid offers and a cryptocurrency-related contact system. Moondriil has not verified their authenticity; check every offer carefully before paying or downloading anything.',
@@ -91,6 +98,13 @@ const ui = {
     followProgress:'TRACK PROGRESS', explorePortwatch:'Explore PortWatch VI', openSource:'OPEN SOURCE', recompilation:'RECOMPILATION · PC', leonidaMini:'LEONIDA RECOMP',
     leonidaDesc:'An open-source project aiming to recompile GTA VI for native execution on PC, using the user’s own copy of the game.',
     projectState:'PROJECT STATUS', leonidaNote:'The website stated that the game did not start yet and offered neither an installer nor a ready-to-play download.',
+    victoryType:'STATIC RECOMPILATION', victoryKicker:'GTA VI · WINDOWS', victoryMini:'DIRECT3D 12 · XBOX SERIES', victoryDesc:'VIctory aims to run the Xbox Series X|S version of GTA VI natively on Windows, keeping the game’s x86-64 code and rebuilding the required system and graphics services.', victoryNote:'The game boots, displays its menus and reaches the prologue. As of November 25, 2026, the world runs at around 1 frame per second; the project is not considered playable yet.',
+    xclType:'COMPATIBILITY LAYER', xclKicker:'XBOX SERIES · WINDOWS', xclMini:'GDK · DXIL · RDNA2', xclDesc:'A compatibility layer designed to run Xbox Series X|S (GDK) games on Windows. It reimplements the console’s system libraries and translates RDNA2 shaders to HLSL/DXIL, without CPU emulation.', xclNote:'The repository documents several Xbox games and tests on a recent title, but does not explicitly name GTA VI in its compatibility table. Specific GTA VI compatibility therefore remains unconfirmed.',
+    anyxboxxType:'EXPERIMENTAL EMULATION', anyxboxxKicker:'GTA VI · WINDOWS', anyxboxxMini:'XBOX SERIES X · VICTORY FORK', anyxboxxDesc:'An Xbox Series X emulator prototype focused on GTA VI. It builds on a VIctory branch and develops the system functions, GDK runtime and graphics translation required by the game.', anyxboxxNote:'The README reports around 14 FPS in the open world on an RTX 4070 SUPER (November 25, 2026). Some graphics are still missing and ray tracing is disabled; the game is not considered playable.',
+    leonidaLegacyType:'STATIC RECOMPILATION', leonidaLegacyKicker:'GTA VI · WINDOWS', leonidaLegacyMini:'VULKAN · SPIR-V', leonidaLegacyDesc:'A community-driven continuation of Project Leonida that aims to statically recompile the Xbox version of GTA VI for Windows, translating RDNA2 shaders to SPIR-V and Vulkan.', leonidaLegacyNote:'Still an early project: all 26,503 shaders are translated, but the game does not boot yet. The runtime and D3D12-to-Vulkan layer remain in development.',
+    tuxboxType:'COMPATIBILITY LAYER', tuxboxKicker:'LINUX · WINDOWS', tuxboxMini:'PROTON · DIRECT3D 12', tuxboxDesc:'A native-first compatibility layer for Xbox Series X|S games on Linux and Windows. On Linux, GTA VI reaches the story introduction, but the project remains experimental.', tuxboxNote:'The README says no retail game is playable yet, and GTA VI’s first cutscene is not displayed so far.',
+    fiveStarType:'PC PORT PRE-WORK', fiveStarKicker:'GTA VI · WINDOWS', fiveStarMini:'C# · .NET 10 · D3D12', fiveStarDesc:'A pre-port project aiming to run the Xbox Series version of GTA VI natively on Windows. It prepares file formats, game loading, archive handling and shader translation.', fiveStarNote:'The game does not run yet. The repository reports that the executable starts and displays first-run screens and menus, but loading into the world is still blocked.',
+    githubRepo:'GITHUB REPOSITORY', openVictory:'View VIctory on GitHub', openXcl:'View XCL on GitHub', openAnyXboxX:'View AnyXboxX on GitHub', openLeonidaLegacy:'View Leonida Legacy on GitHub', openTuxBox:'View TuxBox on GitHub', openFiveStar:'View Five Star Recomp on GitHub',
     linkStatus:'LINK STATUS', projectSelection:'MOONDRIIL ✦ INDEPENDENT PROJECT SELECTION',
     authorResponsibility:'EACH INITIATIVE REMAINS THE RESPONSIBILITY OF ITS AUTHORS',
     beyondGta:'BEYOND GTA VI', homeLibraryTitle:'The <em>Moondriil</em> archives.',
@@ -380,7 +394,9 @@ function applyStaticLanguage() {
   const modalClose = $('#closeModal'); if(modalClose) modalClose.setAttribute('aria-label',isEnglish()?'Close':'Fermer');
   const scrollLink = $('.gta-scroll'); if(scrollLink) scrollLink.setAttribute('aria-label',isEnglish()?'Discover the projects':'Découvrir les projets');
   const heroImage = $('.gta-feature-art'); if(heroImage) heroImage.alt = isEnglish()?'Jason and Lucia in front of a car in Vice City':'Jason et Lucia devant une voiture à Vice City';
-  const projectAlt = isEnglish()?['CyberLeek project logo','XSEmu logo','PortWatch VI logo','Leonida project logo']:['Logo du projet CyberLeek','Logo XSEmu','Logo PortWatch VI','Logo du projet Leonida'];
+  const projectAlt = isEnglish()
+    ? ['CyberLeek project logo','XSEmu logo','PortWatch VI logo','Legacy Leonida logo','VIctory project mark','XCL project mark','AnyXboxX project mark','Leonida Legacy project mark','TuxBox project mark','Five Star Recomp project mark']
+    : ['Logo du projet CyberLeek','Logo XSEmu','Logo PortWatch VI','Logo du projet Leonida','Visuel du projet VIctory','Visuel du projet XCL','Visuel du projet AnyXboxX','Visuel du projet Leonida Legacy','Visuel du projet TuxBox','Visuel du projet Five Star Recomp'];
   document.querySelectorAll('.project-logo').forEach((img,i)=>{if(projectAlt[i])img.alt=projectAlt[i];});
   setText('.brand small',t('brand'));
   setText('.top-nav a[href="#accueil"]',t('home'));
@@ -402,10 +418,16 @@ function applyStaticLanguage() {
   setHTML('.gta-projects-heading h2',t('projectsTitle'));
   setText('.gta-projects-heading p',t('projectsIntro'));
   const projects=[
-    {selector:'.cyberleek-card',kicker:t('communityGame'),index:t('independent'),mini:t('cyberNetwork'),title:'<h3>Project <em>CyberLeek</em></h3>',desc:t('cyberDesc'),noteTitle:t('warning'),note:t('cyberWarning'),linkLabel:t('visitSite'),link:t('visitCyber')},
-    {selector:'.xsemu-card',kicker:t('xboxWindows'),index:t('experimental'),mini:t('xcl'),title:'<h3>Project <em>XSEmu</em></h3>',desc:t('xsemuDesc'),noteTitle:t('know'),note:t('xsemuNote'),linkLabel:t('officialSite'),link:t('visitZortos')},
-    {selector:'.portwatch-card',kicker:t('portEmuPc'),index:t('communityTracking'),mini:t('portwatchMini'),title:'<h3>Project <em>PortWatch VI</em></h3>',desc:t('portDesc'),noteTitle:t('know'),note:t('portNote'),linkLabel:t('followProgress'),link:t('explorePortwatch')},
-    {selector:'.leonida-card',kicker:t('recompilation'),index:t('openSource'),mini:t('leonidaMini'),title:'<h3>Project <em>Leonida</em></h3>',desc:t('leonidaDesc'),noteTitle:t('projectState'),note:t('leonidaNote'),linkLabel:t('linkStatus'),link:'Out'}
+    {selector:'.cyberleek-card',index:t('independent'),kicker:t('communityGame'),mini:t('cyberNetwork'),title:'<h3>Project <em>CyberLeek</em></h3>',desc:t('cyberDesc'),noteTitle:t('warning'),note:t('cyberWarning'),linkLabel:t('visitSite'),link:t('visitCyber'),state:'active'},
+    {selector:'.xsemu-card',index:t('experimental'),kicker:t('xboxWindows'),mini:t('xcl'),title:'<h3>Project <em>XSEmu</em></h3>',desc:t('xsemuDesc'),noteTitle:t('know'),note:t('xsemuNote'),linkLabel:t('officialSite'),link:t('visitZortos'),state:'active'},
+    {selector:'.portwatch-card',index:t('communityTracking'),kicker:t('portEmuPc'),mini:t('portwatchMini'),title:'<h3>Project <em>PortWatch VI</em></h3>',desc:t('portDesc'),noteTitle:t('know'),note:t('portNote'),linkLabel:t('followProgress'),link:t('explorePortwatch'),state:'active'},
+    {selector:'.leonida-card',index:t('openSource'),kicker:t('recompilation'),mini:t('leonidaMini'),title:'<h3>Project <em>Leonida</em></h3>',desc:t('leonidaDesc'),noteTitle:t('projectState'),note:t('leonidaNote'),linkLabel:t('linkStatus'),link:'Out',state:'out'},
+    {selector:'.victory-card',index:t('victoryType'),kicker:t('victoryKicker'),mini:t('victoryMini'),title:'<h3>Project <em>VIctory</em></h3>',desc:t('victoryDesc'),noteTitle:t('projectState'),note:t('victoryNote'),linkLabel:t('githubRepo'),link:t('openVictory'),state:'active'},
+    {selector:'.xcl-card',index:t('xclType'),kicker:t('xclKicker'),mini:t('xclMini'),title:'<h3>Project <em>XCL</em></h3>',desc:t('xclDesc'),noteTitle:t('know'),note:t('xclNote'),linkLabel:t('githubRepo'),link:t('openXcl'),state:'active'},
+    {selector:'.anyxboxx-card',index:t('anyxboxxType'),kicker:t('anyxboxxKicker'),mini:t('anyxboxxMini'),title:'<h3>Project <em>AnyXboxX</em></h3>',desc:t('anyxboxxDesc'),noteTitle:t('projectState'),note:t('anyxboxxNote'),linkLabel:t('githubRepo'),link:t('openAnyXboxX'),state:'active'},
+    {selector:'.leonida-legacy-card',index:t('leonidaLegacyType'),kicker:t('leonidaLegacyKicker'),mini:t('leonidaLegacyMini'),title:'<h3>Project <em>Leonida Legacy</em></h3>',desc:t('leonidaLegacyDesc'),noteTitle:t('projectState'),note:t('leonidaLegacyNote'),linkLabel:t('githubRepo'),link:t('openLeonidaLegacy'),state:'active'},
+    {selector:'.tuxbox-card',index:t('tuxboxType'),kicker:t('tuxboxKicker'),mini:t('tuxboxMini'),title:'<h3>Project <em>TuxBox</em></h3>',desc:t('tuxboxDesc'),noteTitle:t('know'),note:t('tuxboxNote'),linkLabel:t('githubRepo'),link:t('openTuxBox'),state:'active'},
+    {selector:'.five-star-card',index:t('fiveStarType'),kicker:t('fiveStarKicker'),mini:t('fiveStarMini'),title:'<h3>Project <em>Five Star Recomp</em></h3>',desc:t('fiveStarDesc'),noteTitle:t('projectState'),note:t('fiveStarNote'),linkLabel:t('githubRepo'),link:t('openFiveStar'),state:'active'}
   ];
   projects.forEach((p,i)=>{
     const card=$(p.selector); if(!card)return;
@@ -416,8 +438,8 @@ function applyStaticLanguage() {
     const desc=card.querySelector('.project-card-copy > p:first-of-type'); if(desc)desc.textContent=p.desc;
     const noteTitle=card.querySelector('.project-card-copy .project-caution b, .project-card-copy .project-status b'); if(noteTitle)noteTitle.textContent=p.noteTitle;
     const note=card.querySelector('.project-card-copy .project-caution span, .project-card-copy .project-status span'); if(note)note.textContent=p.note;
-    const badge=card.querySelector('.project-state-badge span'); if(badge)badge.textContent=i===3?t('out'):t('active');
-    const badgeEl=card.querySelector('.project-state-badge'); if(badgeEl)badgeEl.setAttribute('aria-label',i===3?(isEnglish()?'Project unavailable: Out':'Projet indisponible : Out'):(isEnglish()?'Active project':'Projet actif'));
+    const badge=card.querySelector('.project-state-badge span'); if(badge)badge.textContent=p.state==='out'?t('out'):t('active');
+    const badgeEl=card.querySelector('.project-state-badge'); if(badgeEl)badgeEl.setAttribute('aria-label',p.state==='out'?(isEnglish()?'Project unavailable: Out':'Projet indisponible : Out'):(isEnglish()?'Active project':'Projet actif'));
     const visit=card.querySelector('.project-visit:not(.project-visit-out)');
     if(visit){const small=visit.querySelector('small'),strong=visit.querySelector('strong');if(small)small.textContent=p.linkLabel;if(strong)strong.textContent=p.link;}
   });

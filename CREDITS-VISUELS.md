@@ -35,3 +35,5 @@ Les droits et conditions de réutilisation varient selon les images et leurs aut
 
 - **XSEmu** — fichier `assets/project-logos/xsemu.png`, logo fourni par l’utilisateur (recadrage technique du fichier reçu).
 - **PortWatch VI** — fichier `assets/project-logos/portwatch-vi.png`, logo fourni par l’utilisateur (recadrage technique du fichier reçu).
+
+- **VIctory, XCL, AnyXboxX, Leonida Legacy, TuxBox et Five Star Recomp** — marques graphiques vectorielles créées pour la présentation Moondriil (`assets/project-logos/*.svg`). Elles sont stylisées et non officielles ; les dépôts liés restent les sources des projets.
