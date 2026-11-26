@@ -1832,3 +1832,73 @@ body{
   .gta-projects-premium .gta-project-card,.gta-projects-premium .project-visit{transition:none;}
   .gta-projects-premium .gta-project-card:hover,.gta-projects-premium .project-visit:hover{transform:none;}
 }
+
+
+/* Indicateurs d'état — pastilles néon en haut à droite des projets. */
+.gta-projects-premium .project-state-badge{
+  position:absolute;
+  top:18px;
+  right:20px;
+  z-index:4;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:25px;
+  padding:0 9px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:999px;
+  background:rgba(7,9,13,.68);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  font:800 7px/1 'DM Sans',sans-serif;
+  letter-spacing:1.35px;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+.gta-projects-premium .project-state-badge i{
+  position:relative;
+  display:block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+}
+.gta-projects-premium .project-state-badge i:after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  opacity:.26;
+  animation:project-state-pulse 2.2s ease-out infinite;
+}
+.gta-projects-premium .project-state-badge.is-active{
+  color:#baffce;
+  border-color:rgba(91,255,145,.28);
+  box-shadow:0 0 13px rgba(75,255,132,.08),inset 0 0 10px rgba(75,255,132,.035);
+}
+.gta-projects-premium .project-state-badge.is-active i{
+  color:#55ff8b;
+  background:#55ff8b;
+  box-shadow:0 0 5px #55ff8b,0 0 11px rgba(85,255,139,.95),0 0 20px rgba(85,255,139,.62);
+}
+.gta-projects-premium .project-state-badge.is-out{
+  color:#ffc0c5;
+  border-color:rgba(255,82,99,.34);
+  box-shadow:0 0 13px rgba(255,63,82,.09),inset 0 0 10px rgba(255,63,82,.035);
+}
+.gta-projects-premium .project-state-badge.is-out i{
+  color:#ff5367;
+  background:#ff5367;
+  box-shadow:0 0 5px #ff5367,0 0 11px rgba(255,83,103,.95),0 0 20px rgba(255,83,103,.62);
+}
+@keyframes project-state-pulse{
+  0%{transform:scale(.62);opacity:.42}
+  75%,100%{transform:scale(1.65);opacity:0}
+}
+@media(max-width:760px){
+  .gta-projects-premium .project-state-badge{top:14px;right:14px;min-height:23px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gta-projects-premium .project-state-badge i:after{animation:none}
+}
