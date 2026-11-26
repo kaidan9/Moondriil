@@ -1,117 +1,527 @@
-let games={},favorites=new Set(readFavorites()),filter='all',query='',sort='alpha',list=false;
-function readFavorites(){try{return JSON.parse(localStorage.getItem('moondriil-favorites')||'[]')}catch(e){return []}}
-const $=s=>document.querySelector(s),grid=$('#gameGrid');
-const genre=g=>{
- let x=(g.genre||'').toLowerCase();
- if(/stratégie|strategy|rts|gestion|grand strategy|4x|tactique|construction/.test(x))return'strategy';
- if(/rpg|jeu de rôle/.test(x))return'rpg';
- if(/simulation|sandbox|gestion/.test(x))return'simulation';
- if(/aventure narrative|narratif/.test(x))return'narrative';
- if(/action|aventure|infiltration|plateforme|monde ouvert/.test(x))return'action';
- return'other';
+let games = {};
+let favorites = new Set(readFavorites());
+let filter = 'all', query = '', sort = 'alpha', list = false;
+let language = readLanguage();
+let activeGame = null;
+let modalMode = null;
+
+function readFavorites() {
+  try { return JSON.parse(localStorage.getItem('moondriil-favorites') || '[]'); }
+  catch (e) { return []; }
+}
+function readLanguage() {
+  try { return localStorage.getItem('moondriil-language') === 'en' ? 'en' : 'fr'; }
+  catch (e) { return 'fr'; }
+}
+const $ = s => document.querySelector(s);
+const grid = $('#gameGrid');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isEnglish = () => language === 'en';
+
+const ui = {
+  fr: {
+    home:'Accueil', library:'Bibliothèque', projects:'Projets', donate:'Don',
+    brand:'ARCHIVES VIDÉOLUDIQUES', special:'DOSSIER SPÉCIAL', available:'DISPONIBLE MAINTENANT',
+    heroText:'Vice City vous attend. Plongez dans l’univers de Jason et Lucia, entre néons, soleil brûlant et secrets de Leonida.',
+    exploreGta:'Explorer GTA VI', viewProjects:'Voir les projets', edition:'L’ÉDITION MOONDRIIL', discover:'DÉCOUVRIR LES PROJETS',
+    specialLocation:'UNE ÉDITION SPÉCIALE MOONDRIIL', projectsEyebrow:'L’UNIVERS DE GTA VI, AU-DELÀ DU JEU',
+    projectsTitle:'Quatre projets. <em>Une même passion.</em>',
+    projectsIntro:'Découvrez quatre initiatives indépendantes autour de GTA VI, de ses outils et de son éventuel portage sur PC.',
+    active:'ACTIF', out:'OUT', independent:'PROJET INDÉPENDANT', communityGame:'COMMUNAUTÉ · JEU VIDÉO', cyberNetwork:'CYBERLEEK NETWORK',
+    cyberDesc:'Une initiative communautaire qui prend position contre certaines pratiques de l’industrie du jeu vidéo. Son site publie également des annonces concernant des builds GTA VI pour PC.',
+    warning:'Point de vigilance', cyberWarning:'Le site affiche des offres payantes et un système de contact lié aux cryptomonnaies. Leur authenticité n’est pas vérifiée par Moondriil ; vérifie toute offre avant paiement ou téléchargement.',
+    visitSite:'EXPLORER LE SITE', visitCyber:'Visiter CyberLeek', experimental:'OUTIL EXPÉRIMENTAL', xboxWindows:'XBOX SERIES · WINDOWS', xcl:'XSEMU · XCL',
+    xsemuDesc:'Un outil expérimental qui cherche à lancer sous Windows des titres Xbox Series X|S (GDK), grâce à la couche de compatibilité XCL et à la traduction graphique vers Direct3D 12.',
+    know:'À savoir', xsemuNote:'Le dépôt prévient que le logiciel reste expérimental : plantages, fonctions manquantes et erreurs de rendu sont possibles. Aucune compatibilité spécifique avec GTA VI n’est garantie.',
+    officialSite:'SITE OFFICIEL', visitZortos:'Visiter Zortos.me', communityTracking:'SUIVI COMMUNAUTAIRE', portEmuPc:'PORTAGE · ÉMULATION · PC', portwatchMini:'PORTWATCH VI',
+    portDesc:'Un tableau de suivi qui recense et compare les tentatives de recompilation, d’émulation ou de portage de GTA VI vers PC. Les projets publics sont classés selon leur progression, des premières bases jusqu’à une version jouable.',
+    portNote:'PortWatch indique actuellement que GTA VI ne tourne pas encore sur PC. Les builds privés sont présentés séparément, sans classement public.',
+    followProgress:'SUIVRE LES AVANCÉES', explorePortwatch:'Explorer PortWatch VI', openSource:'OPEN SOURCE', recompilation:'RECOMPILATION · PC', leonidaMini:'LEONIDA RECOMP',
+    leonidaDesc:'Un projet open source qui vise à recompiler GTA VI pour une exécution native sur PC, à partir de sa propre copie du jeu.',
+    projectState:'État du projet', leonidaNote:'Le site précisait que le jeu ne démarrait pas encore et ne proposait pas d’installateur ni de téléchargement prêt à jouer.',
+    linkStatus:'STATUT DU LIEN', projectSelection:'MOONDRIIL ✦ SÉLECTION DE PROJETS INDÉPENDANTS',
+    authorResponsibility:'LES INITIATIVES RESTENT SOUS LA RESPONSABILITÉ DE LEURS AUTEURS',
+    beyondGta:'AU-DELÀ DE GTA VI', homeLibraryTitle:'Les archives <em>Moondriil.</em>',
+    homeLibraryText:'Une collection personnelle de jeux vidéo, classés et documentés pour retrouver facilement les univers, les studios et les œuvres qui comptent.',
+    completeCollection:'COLLECTION COMPLÈTE', exploreLibrary:'Explorer la bibliothèque', browseUniverse:'PARCOURIR PAR UNIVERS',
+    strategy:'Stratégie', action:'Action & aventure', rpg:'RPG', simulation:'Simulation', narrative:'Narratif', other:'Autres',
+    gamesListed:'JEUX RÉPERTORIÉS DANS LES ARCHIVES', listed:'JEUX RÉPERTORIÉS', studios:'STUDIOS & ÉDITEURS', universes:'UNIVERS À DÉCOUVRIR',
+    catalog:'LE CATALOGUE', libraryTitle:'La bibliothèque', searchPlaceholder:'Titre, univers, studio, genre…', clearSearch:'Effacer la recherche',
+    alpha:'Ordre alphabétique', dateSort:'Date de sortie', studioSort:'Studio', browseCategory:'PARCOURIR PAR CATÉGORIE',
+    categoryHint:'Choisissez un univers pour affiner la collection', all:'Tout', favorites:'Favoris', rolePlaying:'Jeux de rôle · RPG',
+    simulationManagement:'Simulation & gestion', narrativeAdventure:'Aventure narrative', selectedWorks:'œuvres dans la sélection',
+    noResults:'Aucun résultat dans ces archives', noResultsHint:'Essayez un autre terme ou une autre catégorie.', reset:'Réinitialiser les filtres',
+    beyondGames:'AU-DELÀ DES JEUX', exploreTitle:'Les coulisses<br/><em>de la création.</em>',
+    exploreText:'Un jeu est aussi le fruit d’un studio, d’une vision et d’une époque. Explorez les acteurs qui façonnent ces mondes.',
+    collection:'COLLECTION', studiosPublishers:'Studios & éditeurs', studioText:'Retrouvez les créateurs et les maisons derrière vos univers favoris.',
+    browseStudios:'Parcourir les studios', spirit:'L’ESPRIT MOONDRIIL', aboutTitle:'Un catalogue, mille horizons.',
+    aboutText:'Moondriil est une collection personnelle consacrée au patrimoine vidéoludique. Un espace pour classer, documenter et retrouver les jeux qui marquent notre imaginaire.',
+    footerProjects:'GRAND THEFT AUTO VI · PROJETS INDÉPENDANTS', supportSites:'♡ Soutenir les deux sites', backTop:'Retour en haut ↑',
+    resultSuffix:'dans la sélection', videoGame:'JEU VIDÉO',
+    clear:'Effacer la recherche', cover:'Jaquette de', addFavorite:'Ajouter aux favoris', removeFavorite:'Retirer des favoris',
+    availableSection:'DISPONIBLE', availabilityNote:'Accès aux sites des plateformes. La présence de chaque jeu doit être vérifiée directement sur leur catalogue.',
+    openSite:'Ouvrir le site', collectionSheet:'FICHE DE COLLECTION', unknownDate:'Date inconnue', visualSource:'Ouvrir la source du visuel',
+    findWallpaper:'Trouver un fond sur Google Images', otherImages:'Autres images', collectionVisual:'Visuel de la collection',
+    oneWork:'UNE ŒUVRE · UN UNIVERS', storyUniverse:'LE RÉCIT · L’UNIVERS · L’EXPÉRIENCE',
+    descriptionTitle:'Au cœur de <em>l’aventure</em>', noDescription:'Aucune description disponible pour le moment.',
+    technicalSheet:'FICHE TECHNIQUE', releaseDate:'DATE DE SORTIE', studio:'STUDIO', creation:'CRÉATION', development:'DÉVELOPPEMENT',
+    platforms:'PLATEFORMES', editions:'ÉDITIONS', sales:'VENTES', price:'PRIX', notProvided:'Non renseigné',
+    chronicles:'MOONDRIIL · CHRONIQUES VIDÉOLUDIQUES', preserved:'CONSERVÉ DANS LES ARCHIVES MOONDRIIL',
+    creators:'✦ LES CRÉATEURS', studiosInCatalog:'studios et éditeurs présents dans le catalogue. Sélectionnez un nom pour retrouver leurs jeux.',
+    unavailableCatalog:'Impossible de charger les archives : le catalogue intégré est indisponible.',
+    ariaHome:'Moondriil, accueil', ariaCollection:'Description du jeu', switchToEnglish:'Switch to English'
+  },
+  en: {
+    home:'Home', library:'Library', projects:'Projects', donate:'Donate',
+    brand:'VIDEO GAME ARCHIVES', special:'SPECIAL FEATURE', available:'AVAILABLE NOW',
+    heroText:'Vice City is waiting. Step into Jason and Lucia’s world, where neon lights, blazing sunshine and Leonida’s secrets collide.',
+    exploreGta:'Explore GTA VI', viewProjects:'Explore projects', edition:'THE MOONDRIIL EDITION', discover:'DISCOVER THE PROJECTS',
+    specialLocation:'A MOONDRIIL SPECIAL EDITION', projectsEyebrow:'THE WORLD OF GTA VI, BEYOND THE GAME',
+    projectsTitle:'Four projects. <em>One shared passion.</em>',
+    projectsIntro:'Discover four independent initiatives focused on GTA VI, its tools and its potential journey to PC.',
+    active:'ACTIVE', out:'OUT', independent:'INDEPENDENT PROJECT', communityGame:'COMMUNITY · VIDEO GAMES', cyberNetwork:'CYBERLEEK NETWORK',
+    cyberDesc:'A community initiative that takes a stand against certain practices in the video game industry. Its website also publishes announcements about GTA VI PC builds.',
+    warning:'PLEASE NOTE', cyberWarning:'The website lists paid offers and a cryptocurrency-related contact system. Moondriil has not verified their authenticity; check every offer carefully before paying or downloading anything.',
+    visitSite:'EXPLORE THE WEBSITE', visitCyber:'Visit CyberLeek', experimental:'EXPERIMENTAL TOOL', xboxWindows:'XBOX SERIES · WINDOWS', xcl:'XSEMU · XCL',
+    xsemuDesc:'An experimental tool aiming to run Xbox Series X|S (GDK) titles on Windows through the XCL compatibility layer and graphics translation to Direct3D 12.',
+    know:'GOOD TO KNOW', xsemuNote:'The repository warns that the software is still experimental: crashes, missing features and rendering errors may occur. No specific compatibility with GTA VI is guaranteed.',
+    officialSite:'OFFICIAL WEBSITE', visitZortos:'Visit Zortos.me', communityTracking:'COMMUNITY TRACKING', portEmuPc:'PORTING · EMULATION · PC', portwatchMini:'PORTWATCH VI',
+    portDesc:'A tracking dashboard that lists and compares GTA VI recompilation, emulation and PC-porting attempts. Public projects are ranked by progress, from early groundwork to a playable build.',
+    portNote:'PortWatch currently indicates that GTA VI does not run on PC yet. Private builds are shown separately and are not included in the public ranking.',
+    followProgress:'TRACK PROGRESS', explorePortwatch:'Explore PortWatch VI', openSource:'OPEN SOURCE', recompilation:'RECOMPILATION · PC', leonidaMini:'LEONIDA RECOMP',
+    leonidaDesc:'An open-source project aiming to recompile GTA VI for native execution on PC, using the user’s own copy of the game.',
+    projectState:'PROJECT STATUS', leonidaNote:'The website stated that the game did not start yet and offered neither an installer nor a ready-to-play download.',
+    linkStatus:'LINK STATUS', projectSelection:'MOONDRIIL ✦ INDEPENDENT PROJECT SELECTION',
+    authorResponsibility:'EACH INITIATIVE REMAINS THE RESPONSIBILITY OF ITS AUTHORS',
+    beyondGta:'BEYOND GTA VI', homeLibraryTitle:'The <em>Moondriil</em> archives.',
+    homeLibraryText:'A personal video game collection, carefully catalogued and documented to help you rediscover the worlds, studios and works that matter.',
+    completeCollection:'FULL COLLECTION', exploreLibrary:'Explore the library', browseUniverse:'BROWSE BY UNIVERSE',
+    strategy:'Strategy', action:'Action & adventure', rpg:'RPG', simulation:'Simulation', narrative:'Narrative', other:'Other',
+    gamesListed:'GAMES CATALOGUED IN THE ARCHIVES', listed:'CATALOGUED GAMES', studios:'STUDIOS & PUBLISHERS', universes:'WORLDS TO DISCOVER',
+    catalog:'THE CATALOGUE', libraryTitle:'The library', searchPlaceholder:'Title, universe, studio, genre…', clearSearch:'Clear search',
+    alpha:'Alphabetical order', dateSort:'Release date', studioSort:'Studio', browseCategory:'BROWSE BY CATEGORY',
+    categoryHint:'Choose a universe to narrow down the collection', all:'All', favorites:'Favorites', rolePlaying:'Role-playing · RPG',
+    simulationManagement:'Simulation & management', narrativeAdventure:'Narrative adventure', selectedWorks:'titles in this selection',
+    noResults:'No results in these archives', noResultsHint:'Try another search term or category.', reset:'Reset filters',
+    beyondGames:'BEYOND THE GAMES', exploreTitle:'Behind the scenes<br/><em>of creation.</em>',
+    exploreText:'Every game is also the work of a studio, a vision and an era. Meet the people and teams shaping these worlds.',
+    collection:'COLLECTION', studiosPublishers:'Studios & publishers', studioText:'Meet the creators and publishers behind your favourite worlds.',
+    browseStudios:'Browse studios', spirit:'THE MOONDRIIL SPIRIT', aboutTitle:'One catalogue, endless horizons.',
+    aboutText:'Moondriil is a personal collection dedicated to video game heritage: a place to catalogue, document and revisit the games that shape our imagination.',
+    footerProjects:'GRAND THEFT AUTO VI · INDEPENDENT PROJECTS', supportSites:'♡ Support both websites', backTop:'Back to top ↑',
+    resultSuffix:'in this selection', videoGame:'VIDEO GAME',
+    clear:'Clear search', cover:'Cover art for', addFavorite:'Add to favorites', removeFavorite:'Remove from favorites',
+    availableSection:'AVAILABILITY', availabilityNote:'Links to platform websites. Check each platform’s catalogue directly to confirm whether a game is available.',
+    openSite:'Visit website', collectionSheet:'COLLECTION PROFILE', unknownDate:'Unknown release date', visualSource:'Open image source',
+    findWallpaper:'Find wallpaper on Google Images', otherImages:'More images', collectionVisual:'Collection artwork',
+    oneWork:'ONE GAME · ONE WORLD', storyUniverse:'STORY · WORLD · EXPERIENCE',
+    descriptionTitle:'At the heart of <em>the adventure</em>', noDescription:'No description is available yet.',
+    technicalSheet:'GAME DETAILS', releaseDate:'RELEASE DATE', studio:'STUDIO', creation:'CREATED BY', development:'DEVELOPMENT',
+    platforms:'PLATFORMS', editions:'EDITIONS', sales:'SALES', price:'PRICE', notProvided:'Not provided',
+    chronicles:'MOONDRIIL · VIDEO GAME CHRONICLES', preserved:'PRESERVED IN THE MOONDRIIL ARCHIVES',
+    creators:'✦ THE CREATORS', studiosInCatalog:'studios and publishers are featured in the catalogue. Select a name to find their games.',
+    unavailableCatalog:'Unable to load the archives: the built-in catalogue is unavailable.',
+    ariaHome:'Moondriil, home', ariaCollection:'Game description', switchToEnglish:'Passer en français'
+  }
 };
-const year=g=>+(String(g.date||'').match(/\b(?:19|20)\d{2}\b/)||[0])[0];
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function favSave(){try{localStorage.setItem('moondriil-favorites',JSON.stringify([...favorites]))}catch(e){}$('.fav-count').textContent=favorites.size}
-function render(){
- let a=Object.entries(games).filter(([n,g])=>
-  (filter==='all'||(filter==='favorites'?favorites.has(n):genre(g)===filter)) &&
-  [n,g.license,g.studio,g.creator,g.genre,g.date,g.description].join(' ').toLowerCase().includes(query)
- );
- if(sort==='alpha')a.sort((x,y)=>x[0].localeCompare(y[0],'fr'));
- if(sort==='date')a.sort((x,y)=>year(y[1])-year(x[1]));
- if(sort==='studio')a.sort((x,y)=>(x[1].studio||'').localeCompare(y[1].studio||''));
- $('#resultLabel').textContent=a.length+' jeu'+(a.length>1?'x':'')+' dans la sélection';
- $('#allCount').textContent=Object.keys(games).length;
- $('#emptyState').hidden=!!a.length;grid.hidden=!a.length;grid.classList.toggle('list',list);
- grid.innerHTML=a.map(([n,g],i)=>`<article class="game-card" data-name="${esc(n)}" tabindex="0"><div class="cover-wrap"><img loading="lazy" src="${esc(g.image)}" alt="Jaquette de ${esc(n)}"><span class="card-index">${String(i+1).padStart(2,'0')}</span><button class="heart ${favorites.has(n)?'saved':''}" data-fav="${esc(n)}" aria-label="Ajouter ${esc(n)} aux favoris">${favorites.has(n)?'♥':'♡'}</button><span class="card-category">${esc(g.genre||'JEU VIDÉO')}</span></div><div class="card-meta"><h3>${esc(n)}</h3><p>${esc(g.studio||g.license)}</p><span class="year">${esc(g.date)}</span></div></article>`).join('');
+const t = key => (ui[language] && ui[language][key]) || key;
+
+const genreTranslations = [
+  ['AVENTURE NARRATIVE','NARRATIVE ADVENTURE'],['SIMULATION DE VIE','LIFE SIMULATION'],['JAPON MÉDIÉVAL','MEDIEVAL JAPAN'],
+  ['CHINE ANCIENNE','ANCIENT CHINA'],['ACTION-RPG','ACTION RPG'],['TOUR PAR TOUR','TURN-BASED'],['MONDE OUVERT','OPEN WORLD'],
+  ['ISOMÉTRIQUE','ISOMETRIC'],['NAPOLÉONIEN','NAPOLEONIC'],['HISTORIQUE','HISTORICAL'],['PIRATERIE','PIRACY'],
+  ['INFILTRATION','STEALTH'],['POLICIER','CRIME'],['CONSTRUCTION','BUILDING'],['ANTIQUITÉ','ANTIQUITY'],
+  ['MÉDIÉVALE','MEDIEVAL'],['MÉDIÉVAL','MEDIEVAL'],['STRATÉGIE','STRATEGY'],['AVENTURE','ADVENTURE'],['TACTIQUE','TACTICAL'],
+  ['SIMULATION','SIMULATION'],['MYTHOLOGIE','MYTHOLOGY'],['FANTASY','FANTASY'],['WESTERN','WESTERN'],['ACTION','ACTION'],['RPG','RPG'],['RTS','RTS'],['SANDBOX','SANDBOX']
+];
+const remasterTranslations = {
+  'Pas de remastérisation majeure ; éditions Definitive Edition.':'No major remaster; Definitive Edition releases are available.',
+  'Age of Empires II: Definitive Edition (2019).':'Age of Empires II: Definitive Edition (2019).',
+  'Age of Mythology: Extended Edition (2014) puis Retold (2024).':'Age of Mythology: Extended Edition (2014), followed by Retold (2024).',
+  'Versions remasterisées incluses dans certaines compilations ; pas de remake officiel du jeu original.':'Remastered versions are included in selected compilations; there is no official remake of the original game.',
+  'Remasterisé en 2016/2017 dans The Ezio Collection.':'Remastered in 2016/2017 as part of The Ezio Collection.',
+  'Assassin’s Creed III Remastered (2019).':'Assassin’s Creed III Remastered (2019).',
+  'Versions améliorées sur génération suivante ; pas de remaster autonome officiel à ce jour.':'Enhanced versions are available on newer hardware; no standalone official remaster has been released to date.',
+  'Remasterisé dans The Ezio Collection.':'Remastered as part of The Ezio Collection.',
+  'Pas de remastérisation.':'No remaster.',
+  'Pas de remastérisation ; version améliorée sur consoles récentes.':'No remaster; an enhanced version is available on recent consoles.',
+  'Baldur’s Gate: Enhanced Edition (2012).':'Baldur’s Gate: Enhanced Edition (2012).',
+  'Extensions et rééditions ; pas de remastérisation moderne majeure.':'Expansions and re-releases; no major modern remaster.',
+  'Pas de remastérisation majeure.':'No major remaster.',
+  'Remake/relecture moderne du premier Cossacks.':'A modern remake/reimagining of the first Cossacks.',
+  'Pas de remastérisation ; Enhanced Edition annoncée comme mise à jour pour les possesseurs.':'No remaster; an Enhanced Edition has been announced as a free update for existing owners.',
+  'Cyberpunk 2077: Ultimate Edition intègre l’extension Phantom Liberty ; pas de remastérisation.':'Cyberpunk 2077: Ultimate Edition includes the Phantom Liberty expansion; no remaster.',
+  'Dark Souls Remastered (2018).':'Dark Souls Remastered (2018).',
+  'Scholar of the First Sin (2015), version enrichie.':'Scholar of the First Sin (2015), an expanded edition.',
+  'Shadow of the Erdtree est une extension majeure ; pas de remastérisation.':'Shadow of the Erdtree is a major expansion; there is no remaster.',
+  'Pas de remastérisation ; nombreuses extensions et versions majeures.':'No remaster; numerous expansions and major editions are available.',
+  'Pas de remastérisation officielle autonome.':'No standalone official remaster.',
+  'The Definitive Edition (2021) propose une version remasterisée.':'The Definitive Edition (2021) offers a remastered version.',
+  'Pas de remastérisation officielle.':'No official remaster.',
+  'Versions Expanded & Enhanced / nouvelle génération.':'Expanded & Enhanced / next-generation versions.',
+  'Première sortie du jeu ; aucune remastérisation annoncée.':'Original release; no remaster has been announced.',
+  'Life Is Strange Remastered (2022).':'Life Is Strange Remastered (2022).',
+  'Included in Life Is Strange Remastered Collection as a remastered version.':'Included as a remastered version in the Life Is Strange Remastered Collection.',
+  'Pas de remastérisation ; développement en accès anticipé.':'No remaster; currently in early access.',
+  'Version 2023 pour PS4/Switch et port PC en 2024.':'2023 version for PS4/Switch, with a PC port in 2024.',
+  'Rome: Total War Remastered (2021).':'Rome: Total War Remastered (2021).',
+  'Rééditions et compilations ; pas de remastérisation moderne complète.':'Re-releases and compilations; no complete modern remaster.',
+  'Pas de remastérisation ; version 64-bit et mises à jour continues.':'No remaster; a 64-bit version and ongoing updates are available.',
+  'Sleeping Dogs: Definitive Edition (2014).':'Sleeping Dogs: Definitive Edition (2014).',
+  'The Elder Scrolls IV: Oblivion Remastered (2025), remastérisation complète.':'The Elder Scrolls IV: Oblivion Remastered (2025), a full remaster.',
+  'Skyrim Special Edition et Anniversary Edition ; améliorations modernes.':'Skyrim Special Edition and Anniversary Edition; modern enhancements.',
+  'Pas de remastérisation ; premier jeu du studio.':'No remaster; the studio’s first game.',
+  'Medieval II: Total War Kingdoms ; pas de remastérisation.':'Medieval II: Total War Kingdoms; no remaster.',
+  'Projet / visuel ; date et statut officiel à confirmer.':'Project / artwork; release date and official status to be confirmed.',
+  'Shogun 2 est une suite moderne ; pas de remastérisation officielle.':'Shogun 2 is a later sequel; no official remaster.',
+  'Enhanced Edition (2008).':'Enhanced Edition (2008).',
+  'Enhanced Edition (2012).':'Enhanced Edition (2012).',
+  'Version next-gen / Complete Edition (2022).':'Next-gen version / Complete Edition (2022).',
+  'Aucune remastérisation ; prochain épisode annoncé.':'No remaster; the next instalment has been announced.',
+  'Baldur’s Gate II: Enhanced Edition (2013).':'Baldur’s Gate II: Enhanced Edition (2013).'
+};
+const monthTranslations = {janvier:'January',février:'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July',août:'August',septembre:'September',octobre:'October',novembre:'November',décembre:'December'};
+const titleTranslations = {'Les Sims':'The Sims','Les Sims 2':'The Sims 2','Les Sims 3':'The Sims 3','Les Sims 4':'The Sims 4','Les Sims Médiéval':'The Sims Medieval'};
+
+function translateGenre(value) {
+  let out = value || '';
+  for (const [fr,en] of genreTranslations) out = out.replace(new RegExp(fr.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'), en);
+  return out;
 }
-function openLibrary(category='all'){
- const section=$('#bibliotheque');
- if(!section)return;
- section.hidden=false;
- filter=category;
- query='';
- $('#searchInput').value='';
- $('#clearSearch').hidden=true;
- document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===category));
- document.querySelectorAll('.quick-category').forEach(b=>b.classList.toggle('is-current',b.dataset.homeFilter===category));
- render();
- section.scrollIntoView({behavior:'smooth',block:'start'});
+function translateDate(value) {
+  if (!value) return '';
+  if (value === 'À déterminer') return 'To be announced';
+  if (value === 'À confirmer') return 'To be confirmed';
+  let out = value.replace(/\(accès anticipé\)/gi, '(early access)');
+  for (const [fr,en] of Object.entries(monthTranslations)) out = out.replace(new RegExp(fr,'gi'),en);
+  return out;
 }
-function renderAvailability(g){
- const providers=[
-  {name:'AnkerGames',url:'https://ankergames.net?utm_source=chatgpt.com',logo:'assets/site-logos/ankergames.png'},
-  {name:'SteamUnlocked',url:'https://steamunlocked.org?utm_source=chatgpt.com',logo:'assets/site-logos/steamunlocked.png'},
-  {name:'FileCR',url:'https://filecr.com/home/?utm_source=chatgpt.com',logo:'assets/site-logos/filecr.png'}
- ];
- const cards=providers.map(({name,url,logo})=>
-  `<a class="availability-card is-linked" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${name} dans un nouvel onglet"><img class="availability-logo" src="${logo}" alt="" loading="lazy"><span class="availability-copy"><span class="availability-provider">${name}</span><span class="availability-status">Ouvrir le site <b>↗</b></span></span></a>`
- ).join('');
- return `<section class="detail-availability"><div class="detail-section-label"><span>03</span><b>DISPONIBLE</b><i></i></div><p class="availability-note">Accès aux sites des plateformes. La présence de chaque jeu doit être vérifiée directement sur leur catalogue.</p><div class="availability-grid">${cards}</div></section>`;
+function gameTitle(name) { return isEnglish() ? (titleTranslations[name] || name) : name; }
+function localizedGame(name, source) {
+  if (!isEnglish()) return {...source, displayName:name};
+  const g = {...source, displayName:gameTitle(name)};
+  g.genre = translateGenre(source.genre || '');
+  g.date = translateDate(source.date || '');
+  g.license = (source.license || '').replace('Donjons & Dragons','Dungeons & Dragons');
+  g.development = (source.development || '').replace('En développement','In development');
+  g.support = (source.support || '').replace('Plateformes à confirmer','Platforms to be confirmed').replace('consoles modernes via ports','modern consoles via ports');
+  g.remasters = remasterTranslations[source.remasters] || source.remasters || 'Not provided';
+  if (source.price === 'Variable selon l’édition et la plateforme') g.price = 'Varies by edition and platform';
+  if (source.sales === 'Chiffre officiel non communiqué') g.sales = 'Official figure not disclosed';
+  if (source.sales === 'Plus de 200 millions (chiffres publiés par Take-Two)') g.sales = 'More than 200 million (figures published by Take-Two)';
+  if (source.sales === 'Plus de 60 millions (au 28 mai 2025)') g.sales = 'More than 60 million (as of May 28, 2025)';
+  const credits = {
+    'Jaquette de la collection Moondriil':'Cover art from the Moondriil collection',
+    'Visuel de la collection Moondriil':'Artwork from the Moondriil collection',
+    'Steam · capture du jeu':'Steam · in-game screenshot',
+    'Softpedia · capture de carte':'Softpedia · map screenshot',
+    'Steam · capture de carte':'Steam · map screenshot',
+    'Fond d’écran Elden Ring · recherche Google Images':'Elden Ring wallpaper · Google Images search',
+    'PC Gamer · capture du jeu':'PC Gamer · in-game screenshot',
+    'Shacknews · capture du jeu':'Shacknews · in-game screenshot',
+    'Gaming City · capture du jeu':'Gaming City · in-game screenshot'
+  };
+  g.wallpaperCredit = credits[source.wallpaperCredit] || source.wallpaperCredit;
+  if (name === 'Grand Theft Auto VI') {
+    g.description = 'Grand Theft Auto VI takes place in Vice City, at the heart of the fictional state of Leonida. The story follows Jason and Lucia: after a heist goes wrong, the two find themselves caught up in a vast criminal conspiracy and must rely on each other. This new open-world adventure explores an outsized, contemporary version of Florida, from major cities and coastal highways to the landscapes of Leonida.';
+  } else if (name === 'Baldur’s Gate II: Shadows of Amn') {
+    g.description = 'Baldur’s Gate II: Shadows of Amn is an isometric role-playing game set in the Forgotten Realms. Developed by BioWare, it continues the story of the first Baldur’s Gate, focusing on exploration, dialogue, player choice and real-time-with-pause combat. The game follows its protagonist’s quest in and around Athkatla, with a strong emphasis on companions and their personal stories. Released in 2000, it became one of the major computer RPG classics and received a major expansion, Throne of Bhaal. An Enhanced Edition, developed by Beamdog, was released in 2013 with technical improvements, additional content and support for modern platforms.';
+  } else {
+    const title = g.displayName;
+    const genreTerms = (g.genre || 'video game').toLowerCase().split(' · ');
+    const genrePhrase = genreTerms.length < 2 ? genreTerms[0] : `${genreTerms.slice(0,-1).join(', ')} and ${genreTerms[genreTerms.length-1]}`;
+    const article = /^(action|adventure|rpg|open|isometric)/i.test(genreTerms[0]) ? 'an' : 'a';
+    const franchise = g.license || title;
+    const studio = g.studio && g.studio !== '—' ? g.studio : 'not yet confirmed';
+    const timeline = g.development && g.development !== '—' ? g.development : 'not yet confirmed';
+    const released = g.date || 'not yet announced';
+    const platforms = g.support || 'not yet confirmed';
+    const editions = g.remasters || 'No remaster information available.';
+    g.description = `${title} is ${article} ${genrePhrase} game from the ${franchise} franchise. It was developed by ${studio} during ${timeline}. Its design reflects the core mechanics and production choices associated with this series or project, with particular attention to its era, setting and gameplay identity. It was released on ${released} and supports ${platforms}. Enhanced and remastered editions are listed separately: ${editions}`;
+  }
+  return g;
 }
-function openGame(n){
- let g=games[n];if(!g)return;
- const googleLink=g.wallpaperSearch||('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n+' game scenery wallpaper 4K'));
- const sourceLink=g.wallpaperSource||googleLink;
- const sourceText=g.wallpaperSource?'Ouvrir la source du visuel':'Trouver un fond sur Google Images';
- const details=[
-  ['DATE DE SORTIE',g.date,'◷'],
-  ['STUDIO',g.studio,'✧'],
-  ['CRÉATION',g.creator,'✦'],
-  ['DÉVELOPPEMENT',g.development,'⌁'],
-  ['PLATEFORMES',g.support,'▣'],
-  ['ÉDITIONS',g.remasters,'◇'],
-  ['VENTES',g.sales,'↗'],
-  ['PRIX',g.price,'¤']
- ];
- $('#modalContent').innerHTML=`
- <div class="detail-page">
-  <section class="detail-hero">
-   <img class="detail-backdrop" id="detailBackdrop" alt="" aria-hidden="true">
-   <div class="detail-shade"></div>
-   <div class="detail-topline"><span>✦ MOONDRIIL ARCHIVES</span><span>FICHE DE COLLECTION</span></div>
-   <div class="detail-hero-main">
-    <img class="detail-cover" src="${esc(g.image)}" alt="Jaquette de ${esc(n)}">
-    <div class="detail-titleblock">
-     <div class="detail-kicker">${esc(g.license||'JEU VIDÉO')}</div>
-     <h2>${esc(n)}</h2>
-     <div class="detail-subline"><span>${esc(g.genre||'')}</span><i></i><span>${esc(g.date||'Date inconnue')}</span></div>
-     <div class="detail-image-links">
-      <a class="detail-source" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${sourceText} <b>↗</b></a>
-      <a class="detail-google" href="${esc(googleLink)}" target="_blank" rel="noopener noreferrer">Autres images <b>↗</b></a>
-     </div>
-     <small class="detail-credit">${esc(g.wallpaperCredit||'Visuel de la collection')}</small>
-    </div>
-   </div>
-   <div class="detail-hero-bottom"><span>UNE ŒUVRE · UN UNIVERS</span><span>✧</span></div>
-  </section>
-  <section class="detail-content">
-   <section class="detail-description beam-hover" tabindex="0" aria-label="Description du jeu">
-    <div class="description-overline"><span class="description-number">01</span><span class="description-category">LE RÉCIT · L'UNIVERS · L'EXPÉRIENCE</span><span class="description-star">✦</span></div>
-    <div class="description-title-wrap">
-     <span class="description-ornament">❝</span>
-     <h3 class="description-title">Au cœur de <em>l'aventure</em></h3>
-    </div>
-    <p class="description-text">${esc(g.description||'Aucune description disponible pour le moment.')}</p>
-    <div class="description-signature"><span></span><small>MOONDRIIL · CHRONIQUES VIDÉOLUDIQUES</small><span></span></div>
+
+const genre = g => {
+  const x = (g.genre || '').toLowerCase();
+  if (/stratégie|strategy|rts|gestion|grand strategy|4x|tactique|construction/.test(x)) return 'strategy';
+  if (/rpg|jeu de rôle/.test(x)) return 'rpg';
+  if (/simulation|sandbox|gestion/.test(x)) return 'simulation';
+  if (/aventure narrative|narratif/.test(x)) return 'narrative';
+  if (/action|aventure|infiltration|plateforme|monde ouvert/.test(x)) return 'action';
+  return 'other';
+};
+const year = g => +(String(g.date || '').match(/\b(?:19|20)\d{2}\b/) || [0])[0];
+function favSave() {
+  try { localStorage.setItem('moondriil-favorites', JSON.stringify([...favorites])); } catch (e) {}
+  const count = $('.fav-count');
+  if (count) count.textContent = favorites.size;
+}
+
+function render() {
+  let a = Object.entries(games).filter(([name,g]) => {
+    const localized = localizedGame(name,g);
+    const matchesFilter = filter === 'all' || (filter === 'favorites' ? favorites.has(name) : genre(g) === filter);
+    const searchable = [name,localized.displayName,g.license,g.studio,g.creator,localized.genre,localized.date,localized.description,g.description].join(' ').toLowerCase();
+    return matchesFilter && searchable.includes(query);
+  });
+  if (sort === 'alpha') a.sort((x,y) => gameTitle(x[0]).localeCompare(gameTitle(y[0]), language));
+  if (sort === 'date') a.sort((x,y) => year(y[1])-year(x[1]));
+  if (sort === 'studio') a.sort((x,y) => (x[1].studio || '').localeCompare(y[1].studio || ''));
+  $('#resultLabel').textContent = isEnglish() ? `${a.length} ${a.length === 1 ? 'title' : 'titles'} ${t('resultSuffix')}` : `${a.length} jeu${a.length>1?'x':''} ${t('resultSuffix')}`;
+  $('#allCount').textContent = Object.keys(games).length;
+  $('#emptyState').hidden = !!a.length;
+  grid.hidden = !a.length;
+  grid.classList.toggle('list',list);
+  grid.innerHTML = a.map(([name,source],i) => {
+    const g = localizedGame(name,source), title = g.displayName;
+    return `<article class="game-card" data-name="${esc(name)}" tabindex="0"><div class="cover-wrap"><img loading="lazy" src="${esc(g.image)}" alt="${esc(t('cover'))} ${esc(title)}"><span class="card-index">${String(i+1).padStart(2,'0')}</span><button class="heart ${favorites.has(name)?'saved':''}" data-fav="${esc(name)}" aria-label="${esc(favorites.has(name)?t('removeFavorite'):t('addFavorite'))} ${esc(title)}">${favorites.has(name)?'♥':'♡'}</button><span class="card-category">${esc(g.genre||t('videoGame'))}</span></div><div class="card-meta"><h3>${esc(title)}</h3><p>${esc(g.studio||g.license)}</p><span class="year">${esc(g.date)}</span></div></article>`;
+  }).join('');
+}
+
+function openLibrary(category='all') {
+  const section = $('#bibliotheque');
+  if (!section) return;
+  section.hidden = false;
+  filter = category;
+  query = '';
+  $('#searchInput').value = '';
+  $('#clearSearch').hidden = true;
+  document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active',b.dataset.filter===category));
+  document.querySelectorAll('.quick-category').forEach(b => b.classList.toggle('is-current',b.dataset.homeFilter===category));
+  render();
+  section.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderAvailability() {
+  const providers = [
+    {name:'AnkerGames',url:'https://ankergames.net?utm_source=chatgpt.com',logo:'assets/site-logos/ankergames.png'},
+    {name:'SteamUnlocked',url:'https://steamunlocked.org?utm_source=chatgpt.com',logo:'assets/site-logos/steamunlocked.png'},
+    {name:'FileCR',url:'https://filecr.com/home/?utm_source=chatgpt.com',logo:'assets/site-logos/filecr.png'}
+  ];
+  const cards = providers.map(({name,url,logo}) =>
+    `<a class="availability-card is-linked" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('openSite'))}: ${name}"><img class="availability-logo" src="${logo}" alt="" loading="lazy"><span class="availability-copy"><span class="availability-provider">${name}</span><span class="availability-status">${esc(t('openSite'))} <b>↗</b></span></span></a>`
+  ).join('');
+  return `<section class="detail-availability"><div class="detail-section-label"><span>03</span><b>${esc(t('availableSection'))}</b><i></i></div><p class="availability-note">${esc(t('availabilityNote'))}</p><div class="availability-grid">${cards}</div></section>`;
+}
+
+function openGame(name) {
+  const source = games[name];
+  if (!source) return;
+  activeGame = name;
+  modalMode = 'game';
+  const g = localizedGame(name,source);
+  const displayName = g.displayName;
+  const googleLink = g.wallpaperSearch || ('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(displayName + ' game scenery wallpaper 4K'));
+  const sourceLink = g.wallpaperSource || googleLink;
+  const sourceText = g.wallpaperSource ? t('visualSource') : t('findWallpaper');
+  const details = [
+    [t('releaseDate'),g.date,'◷'],[t('studio'),g.studio,'✧'],[t('creation'),g.creator,'✦'],[t('development'),g.development,'⌁'],
+    [t('platforms'),g.support,'▣'],[t('editions'),g.remasters,'◇'],[t('sales'),g.sales,'↗'],[t('price'),g.price,'¤']
+  ];
+  $('#modalContent').innerHTML = `
+  <div class="detail-page">
+   <section class="detail-hero">
+    <img class="detail-backdrop" id="detailBackdrop" alt="" aria-hidden="true"><div class="detail-shade"></div>
+    <div class="detail-topline"><span>✦ MOONDRIIL ARCHIVES</span><span>${esc(t('collectionSheet'))}</span></div>
+    <div class="detail-hero-main"><img class="detail-cover" src="${esc(g.image)}" alt="${esc(t('cover'))} ${esc(displayName)}"><div class="detail-titleblock">
+     <div class="detail-kicker">${esc(g.license||t('videoGame'))}</div><h2>${esc(displayName)}</h2>
+     <div class="detail-subline"><span>${esc(g.genre||'')}</span><i></i><span>${esc(g.date||t('unknownDate'))}</span></div>
+     <div class="detail-image-links"><a class="detail-source" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${esc(sourceText)} <b>↗</b></a><a class="detail-google" href="${esc(googleLink)}" target="_blank" rel="noopener noreferrer">${esc(t('otherImages'))} <b>↗</b></a></div>
+     <small class="detail-credit">${esc(g.wallpaperCredit||t('collectionVisual'))}</small>
+    </div></div><div class="detail-hero-bottom"><span>${esc(t('oneWork'))}</span><span>✧</span></div>
    </section>
-   <div class="detail-data">
-    <div class="detail-section-label"><span>02</span><b>FICHE TECHNIQUE</b><i></i></div>
-    <div class="detail-grid">${details.map(([label,value,icon])=>`<div class="detail-tile"><span class="tile-icon">${icon}</span><div><small>${label}</small><strong>${esc(value||'Non renseigné')}</strong></div></div>`).join('')}</div>
-   </div>
-   ${renderAvailability(g)}
-   <div class="detail-bottom-actions">
-    <div><span class="detail-bottom-mark">✦</span><span>CONSERVÉ DANS LES ARCHIVES MOONDRIIL</span></div>
-    <button class="modal-fav" id="modalFav">${favorites.has(n)?'♥  Retirer des favoris':'♡  Ajouter aux favoris'}</button>
-   </div>
-  </section>
- </div>`;
- const backdrop=$('#detailBackdrop');
- backdrop.src=g.wallpaper||g.image;
- backdrop.onerror=()=>{backdrop.onerror=null;backdrop.src=g.image};
- $('#modalFav').onclick=()=>{toggle(n);openGame(n)};
- $('#modal').hidden=false;document.body.style.overflow='hidden';
-}function close(){ $('#modal').hidden=true;document.body.style.overflow=''}function toggle(n){favorites.has(n)?favorites.delete(n):favorites.add(n);favSave();render()}function init(){try{games=window.MOONDRIIL_GAMES||{};if(!Object.keys(games).length)throw new Error('Catalogue vide');let studios=new Set(Object.values(games).map(g=>g.studio).filter(Boolean));$('#totalGames').textContent=Object.keys(games).length;const homeGameCount=$('#homeGameCount');if(homeGameCount)homeGameCount.textContent=Object.keys(games).length;$('#studioCount').textContent=studios.size;$('#genreCount').textContent=new Set(Object.values(games).map(genre)).size;favSave();render()}catch(e){grid.innerHTML='<p>Impossible de charger les archives : le catalogue intégré est indisponible.</p>';console.error(e)}}grid.onclick=e=>{let b=e.target.closest('[data-fav]');if(b){e.stopPropagation();toggle(b.dataset.fav);return}let c=e.target.closest('[data-name]');if(c)openGame(c.dataset.name)};grid.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.name)openGame(e.target.dataset.name)};document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;document.querySelectorAll('.quick-category').forEach(x=>x.classList.toggle('is-current',x.dataset.homeFilter===filter));render()});document.querySelectorAll('[data-home-filter]').forEach(b=>b.onclick=()=>openLibrary(b.dataset.homeFilter));document.querySelectorAll('[data-open-library]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openLibrary('all')}));$('#searchInput').oninput=e=>{query=e.target.value.toLowerCase().trim();$('#clearSearch').hidden=!e.target.value;render()};$('#clearSearch').onclick=()=>{$('#searchInput').value='';query='';$('#clearSearch').hidden=true;render();$('#searchInput').focus()};$('#sortSelect').onchange=e=>{sort=e.target.value;render()};$('#gridView').onclick=()=>{list=false;$('#gridView').classList.add('selected');$('#listView').classList.remove('selected');render()};$('#listView').onclick=()=>{list=true;$('#listView').classList.add('selected');$('#gridView').classList.remove('selected');render()};$('#favoritesShortcut').onclick=()=>openLibrary('favorites');$('#resetFilters').onclick=()=>{filter='all';query='';$('#searchInput').value='';$('#clearSearch').hidden=true;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));document.querySelectorAll('.quick-category').forEach(x=>x.classList.toggle('is-current',x.dataset.homeFilter==='all'));render()};$('#closeModal').onclick=close;$('#modal').onclick=e=>{if(e.target.id==='modal')close()};document.onkeydown=e=>{if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus()}};$('#studioExplore').onclick=()=>{let names=[...new Set(Object.values(games).map(g=>g.studio).filter(Boolean))].sort();$('#modalContent').innerHTML=`<div class="studio-list"><div class="eyebrow">✦ LES CRÉATEURS</div><h2>Studios & éditeurs</h2><p>${names.length} studios et éditeurs présents dans le catalogue. Sélectionnez un nom pour retrouver leurs jeux.</p><div class="studio-chips">${names.map(n=>`<button data-studio="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;$('#modal').hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-studio]').forEach(b=>b.onclick=()=>{close();filter='all';query=b.dataset.studio.toLowerCase();$('#searchInput').value=b.dataset.studio;$('#clearSearch').hidden=false;render();$('#bibliotheque').scrollIntoView({behavior:'smooth'})})};init();
-const featuredGameButton = $('#featuredGame');
-if (featuredGameButton) featuredGameButton.onclick = () => openGame('Grand Theft Auto VI');
+   <section class="detail-content">
+    <section class="detail-description beam-hover" tabindex="0" aria-label="${esc(t('ariaCollection'))}">
+     <div class="description-overline"><span class="description-number">01</span><span class="description-category">${esc(t('storyUniverse'))}</span><span class="description-star">✦</span></div>
+     <div class="description-title-wrap"><span class="description-ornament">❝</span><h3 class="description-title">${t('descriptionTitle')}</h3></div>
+     <p class="description-text">${esc(g.description||t('noDescription'))}</p>
+     <div class="description-signature"><span></span><small>${esc(t('chronicles'))}</small><span></span></div>
+    </section>
+    <div class="detail-data"><div class="detail-section-label"><span>02</span><b>${esc(t('technicalSheet'))}</b><i></i></div>
+     <div class="detail-grid">${details.map(([label,value,icon])=>`<div class="detail-tile"><span class="tile-icon">${icon}</span><div><small>${esc(label)}</small><strong>${esc(value||t('notProvided'))}</strong></div></div>`).join('')}</div>
+    </div>
+    ${renderAvailability()}
+    <div class="detail-bottom-actions"><div><span class="detail-bottom-mark">✦</span><span>${esc(t('preserved'))}</span></div><button class="modal-fav" id="modalFav">${favorites.has(name)?'♥  '+esc(t('removeFavorite')):'♡  '+esc(t('addFavorite'))}</button></div>
+   </section>
+  </div>`;
+  const backdrop = $('#detailBackdrop');
+  backdrop.src = g.wallpaper || g.image;
+  backdrop.onerror = () => { backdrop.onerror=null; backdrop.src=g.image; };
+  $('#modalFav').onclick = () => { toggle(name); openGame(name); };
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function openStudioModal() {
+  modalMode = 'studios';
+  activeGame = null;
+  const names = [...new Set(Object.values(games).map(g=>g.studio).filter(Boolean))].sort((a,b)=>a.localeCompare(b,language));
+  $('#modalContent').innerHTML = `<div class="studio-list"><div class="eyebrow">${esc(t('creators'))}</div><h2>${esc(t('studiosPublishers'))}</h2><p>${names.length} ${esc(t('studiosInCatalog'))}</p><div class="studio-chips">${names.map(n=>`<button data-studio="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.querySelectorAll('[data-studio]').forEach(b => b.onclick = () => {
+    close(); filter='all'; query=b.dataset.studio.toLowerCase(); $('#searchInput').value=b.dataset.studio; $('#clearSearch').hidden=false; render(); $('#bibliotheque').scrollIntoView({behavior:'smooth'});
+  });
+}
+function close() { $('#modal').hidden=true; document.body.style.overflow=''; modalMode=null; activeGame=null; }
+function toggle(name) { favorites.has(name) ? favorites.delete(name) : favorites.add(name); favSave(); render(); }
+
+function setText(selector,value) { const el=$(selector); if(el) el.textContent=value; }
+function setHTML(selector,value) { const el=$(selector); if(el) el.innerHTML=value; }
+function applyStaticLanguage() {
+  document.documentElement.lang = language;
+  document.title = isEnglish() ? 'Moondriil — GTA VI, projects & video game archives' : 'Moondriil — GTA VI, projets & archives vidéoludiques';
+  const meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.content = isEnglish() ? 'Moondriil — A feature dedicated to Grand Theft Auto VI, independent projects and a video game collection.' : 'Moondriil — Un dossier consacré à Grand Theft Auto VI, aux projets indépendants et à une collection de jeux vidéo.';
+  const brand = $('.brand'); if(brand) brand.setAttribute('aria-label',t('ariaHome'));
+  const nav = $('.top-nav'); if(nav) nav.setAttribute('aria-label',isEnglish()?'Main navigation':'Navigation principale');
+  const supportLink = $('.support-link'); if(supportLink) supportLink.setAttribute('aria-label',isEnglish()?'Support the two websites':'Faire un don pour soutenir les deux sites');
+  const brandLogo = $('.brand-logo'); if(brandLogo) brandLogo.alt = isEnglish()?'Moondriil dragon logo':'Logo dragon Moondriil';
+  const modalClose = $('#closeModal'); if(modalClose) modalClose.setAttribute('aria-label',isEnglish()?'Close':'Fermer');
+  const scrollLink = $('.gta-scroll'); if(scrollLink) scrollLink.setAttribute('aria-label',isEnglish()?'Discover the projects':'Découvrir les projets');
+  const heroImage = $('.gta-feature-art'); if(heroImage) heroImage.alt = isEnglish()?'Jason and Lucia in front of a car in Vice City':'Jason et Lucia devant une voiture à Vice City';
+  const projectAlt = isEnglish()?['CyberLeek project logo','XSEmu logo','PortWatch VI logo','Leonida project logo']:['Logo du projet CyberLeek','Logo XSEmu','Logo PortWatch VI','Logo du projet Leonida'];
+  document.querySelectorAll('.project-logo').forEach((img,i)=>{if(projectAlt[i])img.alt=projectAlt[i];});
+  setText('.brand small',t('brand'));
+  setText('.top-nav a[href="#accueil"]',t('home'));
+  setText('.top-nav a[data-open-library]',t('library'));
+  setText('.top-nav a[href="#projets"]',t('projects'));
+  setHTML('.support-link','<span aria-hidden="true">♡</span> '+esc(t('donate')));
+  const langBtn=$('#languageToggle');
+  if(langBtn){langBtn.textContent=isEnglish()?'FR':'EN';langBtn.setAttribute('aria-label',isEnglish()?'Passer en français':'Switch to English');langBtn.setAttribute('title',isEnglish()?'Switch to French':'Switch to English');langBtn.setAttribute('aria-pressed',String(isEnglish()));}
+  setHTML('.gta-eyebrow','<i></i> '+esc(t('special'))+' <span>·</span> MOONDRIIL');
+  setHTML('.gta-live','<i></i> '+esc(t('available')));
+  setText('.gta-feature-content > p',t('heroText'));
+  setText('.gta-platforms span:first-child',isEnglish()?'NOVEMBER 19, 2026':'19 NOVEMBRE 2026');
+  setHTML('.gta-primary',esc(t('exploreGta'))+' <b>↗</b>');
+  setHTML('.gta-hero-secondary',esc(t('viewProjects'))+' <span>↓</span>');
+  setText('.gta-side-stamp > span',t('edition'));
+  setText('.gta-feature-note span:last-child',t('specialLocation'));
+  setText('.gta-scroll span',t('discover'));
+  setHTML('.gta-projects-heading .eyebrow','<i></i> '+esc(t('projectsEyebrow')));
+  setHTML('.gta-projects-heading h2',t('projectsTitle'));
+  setText('.gta-projects-heading p',t('projectsIntro'));
+  const projects=[
+    {selector:'.cyberleek-card',kicker:t('communityGame'),index:t('independent'),mini:t('cyberNetwork'),title:'<h3>Project <em>CyberLeek</em></h3>',desc:t('cyberDesc'),noteTitle:t('warning'),note:t('cyberWarning'),linkLabel:t('visitSite'),link:t('visitCyber')},
+    {selector:'.xsemu-card',kicker:t('xboxWindows'),index:t('experimental'),mini:t('xcl'),title:'<h3>Project <em>XSEmu</em></h3>',desc:t('xsemuDesc'),noteTitle:t('know'),note:t('xsemuNote'),linkLabel:t('officialSite'),link:t('visitZortos')},
+    {selector:'.portwatch-card',kicker:t('portEmuPc'),index:t('communityTracking'),mini:t('portwatchMini'),title:'<h3>Project <em>PortWatch VI</em></h3>',desc:t('portDesc'),noteTitle:t('know'),note:t('portNote'),linkLabel:t('followProgress'),link:t('explorePortwatch')},
+    {selector:'.leonida-card',kicker:t('recompilation'),index:t('openSource'),mini:t('leonidaMini'),title:'<h3>Project <em>Leonida</em></h3>',desc:t('leonidaDesc'),noteTitle:t('projectState'),note:t('leonidaNote'),linkLabel:t('linkStatus'),link:'Out'}
+  ];
+  projects.forEach((p,i)=>{
+    const card=$(p.selector); if(!card)return;
+    const idx=card.querySelector('.project-index');
+    if(idx) idx.innerHTML=`${String(i+1).padStart(2,'0')} <i>/</i> ${esc(p.index)}`;
+    setText(p.selector+' .project-kicker',p.kicker); setText(p.selector+' .project-mini-label',p.mini);
+    setHTML(p.selector+' .project-card-copy h3',p.title);
+    const desc=card.querySelector('.project-card-copy > p:first-of-type'); if(desc)desc.textContent=p.desc;
+    const noteTitle=card.querySelector('.project-card-copy .project-caution b, .project-card-copy .project-status b'); if(noteTitle)noteTitle.textContent=p.noteTitle;
+    const note=card.querySelector('.project-card-copy .project-caution span, .project-card-copy .project-status span'); if(note)note.textContent=p.note;
+    const badge=card.querySelector('.project-state-badge span'); if(badge)badge.textContent=i===3?t('out'):t('active');
+    const badgeEl=card.querySelector('.project-state-badge'); if(badgeEl)badgeEl.setAttribute('aria-label',i===3?(isEnglish()?'Project unavailable: Out':'Projet indisponible : Out'):(isEnglish()?'Active project':'Projet actif'));
+    const visit=card.querySelector('.project-visit:not(.project-visit-out)');
+    if(visit){const small=visit.querySelector('small'),strong=visit.querySelector('strong');if(small)small.textContent=p.linkLabel;if(strong)strong.textContent=p.link;}
+  });
+  setHTML('.leonida-card .project-visit-out','<span><small>'+esc(t('linkStatus'))+'</small><strong>Out</strong></span><b aria-hidden="true">—</b>');
+  setText('.gta-projects-foot span:first-child',t('projectSelection'));
+  setText('.gta-projects-foot span:last-child',t('authorResponsibility'));
+  setHTML('.home-library-copy .eyebrow','<i></i> '+esc(t('beyondGta')));
+  setHTML('.home-library-copy h2',t('homeLibraryTitle'));
+  setText('.home-library-copy > p',t('homeLibraryText'));
+  setText('.home-library-button small',t('completeCollection'));
+  setText('.home-library-button strong',t('exploreLibrary'));
+  setText('.home-library-label',t('browseUniverse'));
+  const homeLabels={strategy:t('strategy'),action:t('action'),rpg:t('rpg'),simulation:t('simulation'),narrative:t('narrative'),other:t('other')};
+  document.querySelectorAll('[data-home-filter]').forEach(b=>{b.textContent=homeLabels[b.dataset.homeFilter]||b.textContent;});
+  setText('.home-library-count span',t('gamesListed'));
+  const stats=$('.stats'); if(stats){stats.querySelectorAll('div span').forEach((el,i)=>{const vals=[t('listed'),t('studios'),t('universes')];if(i<3)el.textContent=vals[i];});}
+  setHTML('.section-heading .eyebrow','<i></i> '+esc(t('catalog')));
+  setText('.section-heading h2',t('libraryTitle'));
+  $('#searchInput').placeholder=t('searchPlaceholder');
+  $('#clearSearch').setAttribute('aria-label',t('clearSearch'));
+  const sortOptions=$('#sortSelect'); if(sortOptions){sortOptions.options[0].text=t('alpha');sortOptions.options[1].text=t('dateSort');sortOptions.options[2].text=t('studioSort');}
+  setText('.category-heading > span',t('browseCategory'));
+  setText('.category-heading small',t('categoryHint'));
+  const filterLabels={all:t('all'),favorites:t('favorites'),strategy:t('strategy'),action:t('action'),rpg:t('rolePlaying'),simulation:t('simulationManagement'),narrative:t('narrativeAdventure'),other:t('other')};
+  document.querySelectorAll('.filter').forEach(b=>{
+    const label=filterLabels[b.dataset.filter]; if(!label)return;
+    const count=b.querySelector('span'); b.innerHTML=(b.dataset.filter==='all'?'✦ ':'')+esc(label)+(count?` <span id="allCount">${Object.keys(games).length}</span>`:'');
+  });
+  setText('.results-line span:last-child',isEnglish()?'MOONDRIIL COLLECTION ✦':'COLLECTION MOONDRIIL ✦');
+  setText('#emptyState h3',t('noResults'));setText('#emptyState p',t('noResultsHint'));setText('#resetFilters',t('reset'));
+  setHTML('.explore-intro .eyebrow','<i></i> '+esc(t('beyondGames')));
+  setHTML('.explore-intro h2',t('exploreTitle'));setText('.explore-intro p',t('exploreText'));
+  setText('.explore-card span',t('collection'));setText('.explore-card h3',t('studiosPublishers'));setText('.explore-card p',t('studioText'));
+  setHTML('#studioExplore',esc(t('browseStudios'))+' <b>↗</b>');
+  setText('.about .eyebrow',t('spirit'));setText('.about h2',t('aboutTitle'));setText('.about p',t('aboutText'));
+  setText('.stats-note',isEnglish()?'Every game has a story':'Chaque jeu a son histoire');
+  $('#gridView').setAttribute('aria-label',isEnglish()?'Grid view':'Vue en grille');
+  $('#listView').setAttribute('aria-label',isEnglish()?'List view':'Vue en liste');
+  setText('.gta-footer > span:nth-child(2)',t('footerProjects'));
+  setText('.footer-support',t('supportSites'));setText('.gta-footer > a:last-child',t('backTop'));
+}
+function applyLanguage() {
+  applyStaticLanguage();
+  render();
+  if(modalMode==='game' && activeGame) openGame(activeGame);
+  else if(modalMode==='studios') openStudioModal();
+}
+function setLanguage(next) {
+  if(next===language)return;
+  language=next;
+  try { localStorage.setItem('moondriil-language',language); } catch(e) {}
+  applyLanguage();
+}
+
+function init() {
+  try {
+    games = window.MOONDRIIL_GAMES || {};
+    if(!Object.keys(games).length) throw new Error('Empty catalogue');
+    const studios = new Set(Object.values(games).map(g=>g.studio).filter(Boolean));
+    $('#totalGames').textContent=Object.keys(games).length;
+    const homeGameCount=$('#homeGameCount'); if(homeGameCount)homeGameCount.textContent=Object.keys(games).length;
+    $('#studioCount').textContent=studios.size;
+    $('#genreCount').textContent=new Set(Object.values(games).map(genre)).size;
+    favSave(); applyStaticLanguage(); render();
+  } catch(e) {
+    grid.innerHTML=`<p>${esc(t('unavailableCatalog'))}</p>`;
+    console.error(e);
+  }
+  grid.onclick=e=>{
+    const button=e.target.closest('[data-fav]');
+    if(button){e.stopPropagation();toggle(button.dataset.fav);return;}
+    const card=e.target.closest('[data-name]'); if(card)openGame(card.dataset.name);
+  };
+  grid.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.name)openGame(e.target.dataset.name);};
+  document.querySelectorAll('.filter').forEach(button=>button.onclick=()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+    button.classList.add('active');filter=button.dataset.filter;
+    document.querySelectorAll('.quick-category').forEach(x=>x.classList.toggle('is-current',x.dataset.homeFilter===filter));
+    render();
+  });
+  document.querySelectorAll('[data-home-filter]').forEach(button=>button.onclick=()=>openLibrary(button.dataset.homeFilter));
+  document.querySelectorAll('[data-open-library]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openLibrary('all');}));
+  $('#searchInput').oninput=e=>{query=e.target.value.toLowerCase().trim();$('#clearSearch').hidden=!e.target.value;render();};
+  $('#clearSearch').onclick=()=>{$('#searchInput').value='';query='';$('#clearSearch').hidden=true;render();$('#searchInput').focus();};
+  $('#sortSelect').onchange=e=>{sort=e.target.value;render();};
+  $('#gridView').onclick=()=>{list=false;$('#gridView').classList.add('selected');$('#listView').classList.remove('selected');render();};
+  $('#listView').onclick=()=>{list=true;$('#listView').classList.add('selected');$('#gridView').classList.remove('selected');render();};
+  $('#favoritesShortcut').onclick=()=>openLibrary('favorites');
+  $('#resetFilters').onclick=()=>{
+    filter='all';query='';$('#searchInput').value='';$('#clearSearch').hidden=true;
+    document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+    document.querySelectorAll('.quick-category').forEach(x=>x.classList.toggle('is-current',x.dataset.homeFilter==='all'));
+    render();
+  };
+  $('#closeModal').onclick=close;
+  $('#modal').onclick=e=>{if(e.target.id==='modal')close();};
+  document.onkeydown=e=>{
+    if(e.key==='Escape')close();
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus();}
+  };
+  $('#studioExplore').onclick=openStudioModal;
+  const languageToggle=$('#languageToggle');
+  if(languageToggle)languageToggle.onclick=()=>setLanguage(isEnglish()?'fr':'en');
+  const featuredGameButton=$('#featuredGame');
+  if(featuredGameButton)featuredGameButton.onclick=()=>openGame('Grand Theft Auto VI');
+}
+init();

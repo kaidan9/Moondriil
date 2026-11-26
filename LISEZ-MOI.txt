@@ -1,0 +1,29 @@
+MOONDRIIL — ARCHIVES VIDÉOLUDIQUES
+Version avec fiches de jeu immersives et fonds individualisés.
+
+Chaque fiche ouvre une grande bannière illustrée avec un fond panoramique propre au jeu lorsque ce visuel a été sélectionné. Les autres fiches utilisent leur propre jaquette agrandie en arrière-plan. Le bouton « Autres images » ouvre une recherche Google Images avec le titre exact du jeu. Les images distantes nécessitent une connexion Internet ; la jaquette locale sert de solution de repli.
+
+Les liens des sources des fonds sélectionnés sont indiqués dans chaque fiche. Les conditions de réutilisation peuvent varier d'un site et d'une image à l'autre ; vérifier les droits avant toute publication publique du site.
+
+Ouverture directe : décompresser toute l'archive et ouvrir index.html. Le catalogue est chargé depuis games-data.js, sans serveur local.
+Favoris enregistrés localement dans le navigateur.
+
+
+MISE À JOUR — DESIGN DES FICHES
+- Jaquettes carrées dans l'en-tête des descriptions (ratio 1:1).
+- Barre de défilement personnalisée : piste sombre, curseur violet dégradé et coins arrondis.
+- Border Beam arc-en-ciel sur le cadre de description et les panneaux techniques.
+- Le faisceau arc-en-ciel ne s'anime qu'au survol de l'élément concerné.
+
+
+MISE À JOUR — RAINBOW BEAM PRO
+- Faisceau arc-en-ciel plus net, avec un segment spectral plus long.
+- Halo lumineux doux et contrôlé pour donner du relief sans flouter la bordure.
+- Rotation continue et régulière pendant le survol, sans animation permanente au repos.
+- Même finition sur le cadre de description et les tuiles techniques.
+- Respect de la préférence système de réduction des animations.
+
+
+RUBRIQUE DISPONIBLE (fiches de jeux)
+----------------------------------
+Chaque fiche affiche les repères AnkerGames, SteamUnlocked et FileCR. Ils sont non cliquables par défaut. Aucun lien vers un téléchargement non officiel n’est ajouté ; un lien ne pourra être publié qu’après vérification d’une page de distribution légitime correspondant précisément au jeu. Dans cette version, aucune page de ce type n’a été vérifiée pour ces trois sources.
