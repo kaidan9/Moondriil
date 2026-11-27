@@ -4,6 +4,7 @@ let filter = 'all', query = '', sort = 'alpha', list = false;
 let language = readLanguage();
 let activeGame = null;
 let modalMode = null;
+let visitCounterValue = null;
 
 function readFavorites() {
   try { return JSON.parse(localStorage.getItem('moondriil-favorites') || '[]'); }
@@ -405,6 +406,12 @@ function applyStaticLanguage() {
   setHTML('.support-link','<span aria-hidden="true">♡</span> '+esc(t('donate')));
   const langBtn=$('#languageToggle');
   if(langBtn){langBtn.textContent=isEnglish()?'FR':'EN';langBtn.setAttribute('aria-label',isEnglish()?'Passer en français':'Switch to English');langBtn.setAttribute('title',isEnglish()?'Switch to French':'Switch to English');langBtn.setAttribute('aria-pressed',String(isEnglish()));}
+  const visitCounter=$('#visitCounter');
+  const visitLabel=$('#visitCounterLabel');
+  if(visitLabel)visitLabel.textContent=isEnglish()?'VISITS':'VISITES';
+  if(visitCounter){visitCounter.setAttribute('aria-label',isEnglish()?'Total site visits':'Nombre total de visites');visitCounter.setAttribute('title',isEnglish()?'Moondriil visit counter':'Compteur de visites Moondriil');}
+  const visitValue=$('#visitCount');
+  if(visitValue && Number.isFinite(visitCounterValue))visitValue.textContent=new Intl.NumberFormat(isEnglish()?'en-US':'fr-FR').format(visitCounterValue);
   setHTML('.gta-eyebrow','<i></i> '+esc(t('special'))+' <span>·</span> MOONDRIIL');
   setHTML('.gta-live','<i></i> '+esc(t('available')));
   setText('.gta-feature-content > p',t('heroText'));
@@ -494,6 +501,49 @@ function setLanguage(next) {
   applyLanguage();
 }
 
+function initVisitCounter() {
+  const output = document.getElementById('visitCount');
+  if (!output) return;
+
+  // CounterAPI stores this value remotely, independently of the deployed site files.
+  // Keep the namespace and key unchanged across future Moondriil releases.
+  const namespace = 'moondriil-archives';
+  const key = 'site-visits-total';
+  const callbackName = '__moondriilVisitCounterCallback';
+  const isLocalPreview = location.protocol === 'file:' ||
+    location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const params = new URLSearchParams({ callback: callbackName });
+
+  // Local previews only read the real total; they do not inflate public traffic.
+  if (isLocalPreview) params.set('readOnly', 'true');
+
+  const request = document.createElement('script');
+  let finished = false;
+  const cleanup = () => {
+    if (finished) return;
+    finished = true;
+    request.remove();
+    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+  };
+
+  window[callbackName] = response => {
+    if (response && response.value !== undefined) {
+      const value = Number(response.value);
+      if (Number.isFinite(value) && value >= 0) {
+        visitCounterValue = value;
+        output.textContent = new Intl.NumberFormat(isEnglish() ? 'en-US' : 'fr-FR').format(value);
+        output.setAttribute('data-loaded', 'true');
+      }
+    }
+    cleanup();
+  };
+
+  request.async = true;
+  request.src = `https://counterapi.com/api/${encodeURIComponent(namespace)}/view/${encodeURIComponent(key)}?${params.toString()}`;
+  request.onerror = () => cleanup();
+  document.head.appendChild(request);
+}
+
 function init() {
   try {
     games = window.MOONDRIIL_GAMES || {};
@@ -546,4 +596,5 @@ function init() {
   const featuredGameButton=$('#featuredGame');
   if(featuredGameButton)featuredGameButton.onclick=()=>openGame('Grand Theft Auto VI');
 }
+initVisitCounter();
 init();

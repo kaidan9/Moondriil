@@ -1999,3 +1999,30 @@ body{
 .gta-projects-premium .leonida-legacy-logo-wrap{border-color:rgba(255,112,186,.43);background:rgba(143,43,111,.12)}
 .gta-projects-premium .tuxbox-logo-wrap{border-color:rgba(104,213,255,.4);background:rgba(44,100,151,.12)}
 .gta-projects-premium .five-star-logo-wrap{border-color:rgba(107,242,207,.42);background:rgba(39,121,111,.12)}
+
+
+/* Persistent Moondriil visit counter beside the language switch */
+.visit-counter{
+ display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+ min-width:82px;height:36px;margin-left:8px;padding:0 10px;
+ border:1px solid rgba(91,255,157,.28);border-radius:4px;
+ background:linear-gradient(135deg,rgba(45,197,117,.10),rgba(79,152,255,.055));
+ box-shadow:0 0 13px rgba(63,255,148,.075),inset 0 0 12px rgba(63,255,148,.045);
+ color:#e1ffec;white-space:nowrap;
+}
+.visit-counter>i{
+ width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#55ff98;
+ box-shadow:0 0 5px #55ff98,0 0 11px rgba(85,255,152,.85),0 0 19px rgba(85,255,152,.38);
+}
+.visit-counter>strong{font:700 11px 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.35px;color:#edfff3}
+.visit-counter>span{font:700 7px 'DM Sans',sans-serif;letter-spacing:1.05px;color:#91c9a5}
+@media(max-width:650px){
+ .visit-counter{height:34px;min-width:0;margin-left:7px;gap:5px;padding:0 7px}
+ .visit-counter>span{font-size:6px;letter-spacing:.65px}
+ .visit-counter>strong{font-size:10px}
+ .language-switch{margin-left:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .visit-counter>i{animation:moondriil-counter-glow 2.8s ease-in-out infinite}
+ @keyframes moondriil-counter-glow{0%,100%{opacity:.82;box-shadow:0 0 4px #55ff98,0 0 9px rgba(85,255,152,.68)}50%{opacity:1;box-shadow:0 0 7px #55ff98,0 0 15px rgba(85,255,152,.95),0 0 24px rgba(85,255,152,.45)}}
+}
