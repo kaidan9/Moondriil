@@ -2329,83 +2329,56 @@ html[dir="rtl"] .gta-disclaimer-copy{padding:2px 64px 27px 32px;}
 .kaidan-email-link>b{margin-inline-start:auto;color:#dd9aff;font-size:15px;}
 
 
-/* === MOONDRIIL MUSIC — Spotify personal player dock === */
-.moondriil-spotify-widget{position:fixed;right:26px;bottom:24px;z-index:24;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:'DM Sans',sans-serif;}
-.spotify-dock-toggle{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 15px 8px 10px;border:1px solid rgba(189,126,255,.55);border-radius:999px;background:linear-gradient(115deg,rgba(30,18,47,.97),rgba(17,14,30,.97));color:#f5eaff;font:800 9px/1 'DM Sans',sans-serif;letter-spacing:1.55px;cursor:pointer;box-shadow:0 9px 28px rgba(0,0,0,.36),0 0 21px rgba(158,86,255,.18),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(16px);transition:transform .2s,border-color .2s,box-shadow .2s;}
-.spotify-dock-toggle:hover,.spotify-dock-toggle[aria-expanded="true"]{transform:translateY(-2px);border-color:#d6a5ff;box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 28px rgba(171,93,255,.3),inset 0 1px rgba(255,255,255,.12);}
-.spotify-mark{width:29px;height:29px;display:block;flex:0 0 29px;filter:drop-shadow(0 0 8px rgba(30,215,96,.28));}
-.spotify-dock-toggle>i{width:5px;height:5px;border-radius:50%;background:#c78aff;box-shadow:0 0 8px #c78aff,0 0 14px rgba(199,138,255,.7);}
-.spotify-panel{width:min(430px,calc(100vw - 32px));max-height:min(78vh,760px);overflow-y:auto;padding:16px;border:1px solid rgba(181,119,255,.46);border-radius:17px;background:linear-gradient(145deg,rgba(26,18,42,.985),rgba(12,10,22,.99));box-shadow:0 22px 65px rgba(0,0,0,.58),0 0 34px rgba(147,78,230,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:spotify-panel-in .22s ease-out;scrollbar-width:thin;scrollbar-color:rgba(181,119,255,.5) transparent;}
-.spotify-panel[hidden],.spotify-auth-view[hidden],.spotify-connected-view[hidden]{display:none;}
-@keyframes spotify-panel-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.spotify-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 2px 13px;border-bottom:1px solid rgba(205,172,233,.13);}
-.spotify-panel-head>div{display:flex;flex-direction:column;gap:5px;min-width:0;}
-.spotify-panel-kicker{color:#c48bff;font-size:7px;font-weight:800;letter-spacing:1.8px;}
-.spotify-panel-head strong{color:#f6edff;font:600 19px 'Cormorant Garamond',serif;}
-.spotify-close{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid rgba(207,163,241,.2);border-radius:8px;background:rgba(255,255,255,.035);color:#e5c5ff;font-size:22px;cursor:pointer;}
-.spotify-player-slot{padding-top:13px;}
-.spotify-auth-view{min-height:300px;padding:25px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(178,132,226,.2);border-radius:13px;background:radial-gradient(ellipse at 50% 0%,rgba(151,82,232,.18),transparent 68%),linear-gradient(155deg,rgba(255,255,255,.025),rgba(255,255,255,.008));}
-.spotify-auth-emblem{display:grid;place-items:center;width:61px;height:61px;margin-bottom:18px;border:1px solid rgba(30,215,96,.25);border-radius:19px;background:rgba(30,215,96,.07);box-shadow:0 0 25px rgba(30,215,96,.13),0 0 28px rgba(161,99,255,.12);}
-.spotify-auth-emblem svg{width:39px;height:39px;}
-.spotify-auth-title{max-width:290px;color:#f5eaff;font-size:15px;font-weight:800;line-height:1.4;}
-.spotify-auth-copy{max-width:320px;margin:10px 0 19px;color:#b8a8ca;font-size:10px;line-height:1.8;}
-.spotify-connect-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 19px;border:1px solid rgba(30,215,96,.7);border-radius:999px;background:linear-gradient(110deg,#1ed760,#19bd56);color:#08130b;font:800 10px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 7px 22px rgba(30,215,96,.18),0 0 22px rgba(30,215,96,.12);transition:transform .2s,box-shadow .2s,filter .2s;}
-.spotify-connect-button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 27px rgba(30,215,96,.26),0 0 25px rgba(30,215,96,.18);}
-.spotify-connect-button svg{width:21px;height:21px;}
-.spotify-privacy-note{max-width:300px;margin:15px 0 0;color:#8f7ca5;font-size:8px;line-height:1.7;}
-.spotify-connected-view{display:flex;flex-direction:column;gap:15px;}
-.spotify-account-row{display:flex;align-items:center;gap:10px;padding:3px 1px 12px;border-bottom:1px solid rgba(205,172,233,.12);}
-.spotify-avatar-wrap{position:relative;display:grid;place-items:center;overflow:hidden;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(189,126,255,.42);border-radius:50%;background:linear-gradient(145deg,rgba(178,108,255,.34),rgba(46,27,64,.9));color:#fff;font-size:12px;font-weight:800;box-shadow:0 0 16px rgba(168,97,255,.18);}
-.spotify-avatar-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.spotify-account-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;}
-.spotify-account-copy small{color:#b88be9;font-size:7px;font-weight:800;letter-spacing:1.3px;}
-.spotify-account-copy strong{overflow:hidden;color:#f4eaff;font-size:12px;text-overflow:ellipsis;white-space:nowrap;}
-.spotify-logout-button{padding:7px 9px;border:1px solid rgba(198,166,224,.22);border-radius:7px;background:rgba(255,255,255,.035);color:#cbb6df;font:700 8px 'DM Sans',sans-serif;cursor:pointer;}
-.spotify-logout-button:hover{border-color:rgba(213,145,255,.55);color:#fff;}
-.spotify-playlists-section{min-width:0;}
-.spotify-section-heading{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#c694f6;font-size:7px;font-weight:800;letter-spacing:1.55px;}
-.spotify-section-heading i{height:1px;flex:1;background:linear-gradient(90deg,rgba(186,128,255,.38),transparent);}
-.spotify-playlist-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;padding:1px 4px 1px 0;scrollbar-width:thin;scrollbar-color:rgba(181,119,255,.45) transparent;}
-.spotify-liked-list{max-height:180px;}
-.spotify-playlist-card{display:flex;align-items:center;gap:10px;width:100%;min-height:53px;padding:6px 9px;border:1px solid rgba(197,162,226,.1);border-radius:9px;background:rgba(255,255,255,.025);color:#f5eaff;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;}
-.spotify-playlist-card:hover,.spotify-playlist-card.is-selected{transform:translateX(2px);border-color:rgba(188,126,255,.48);background:linear-gradient(100deg,rgba(156,91,224,.16),rgba(255,255,255,.025));}
-.spotify-playlist-cover{display:block;flex:0 0 39px;width:39px;height:39px;object-fit:cover;border-radius:6px;background:linear-gradient(145deg,#43245f,#171323);}
-.spotify-playlist-cover.is-empty{background:linear-gradient(145deg,#43245f,#171323);}
-.spotify-playlist-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;}
-.spotify-playlist-copy strong{overflow:hidden;color:#f0e5fb;font-size:10px;text-overflow:ellipsis;white-space:nowrap;}
-.spotify-playlist-copy small{color:#9e8bad;font-size:8px;}
-.spotify-playlist-play{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid rgba(30,215,96,.28);border-radius:50%;background:rgba(30,215,96,.09);color:#1ed760;font-size:9px;}
-.spotify-list-empty{margin:0;padding:16px 10px;border:1px dashed rgba(178,132,226,.2);border-radius:9px;color:#9e8bad;font-size:9px;line-height:1.7;text-align:center;}
-.spotify-now-playing{padding:12px;border:1px solid rgba(180,126,233,.2);border-radius:12px;background:radial-gradient(ellipse at 0% 0%,rgba(153,89,222,.13),transparent 63%),rgba(255,255,255,.018);}
-.spotify-now-playing .spotify-section-heading{margin-bottom:10px;}
-.spotify-track-row{display:flex;align-items:center;gap:10px;min-height:49px;}
-.spotify-track-cover{display:block;flex:0 0 47px;width:47px;height:47px;object-fit:cover;border-radius:7px;background:rgba(255,255,255,.05);}
-.spotify-track-copy{display:flex;flex-direction:column;gap:5px;min-width:0;}
-.spotify-track-copy strong{overflow:hidden;color:#fff;font-size:11px;text-overflow:ellipsis;white-space:nowrap;}
-.spotify-track-copy small{overflow:hidden;color:#aa98ba;font-size:9px;text-overflow:ellipsis;white-space:nowrap;}
-.spotify-progress-row{display:grid;grid-template-columns:31px 1fr 31px;align-items:center;gap:7px;margin-top:12px;color:#9583a8;font-size:8px;font-variant-numeric:tabular-nums;}
-.spotify-progress-row input,.spotify-volume-row input{width:100%;height:4px;accent-color:#c58bff;cursor:pointer;}
-.spotify-playback-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:7px;}
-.spotify-playback-controls button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#e3c9f8;font-size:14px;cursor:pointer;transition:color .18s,background .18s,transform .18s;}
-.spotify-playback-controls button:hover{transform:scale(1.08);background:rgba(193,135,255,.1);color:#fff;}
-.spotify-playback-controls .spotify-play-main{width:39px;height:39px;border:1px solid rgba(212,171,255,.65);background:linear-gradient(145deg,#d9a8ff,#aa66e8);color:#180e24;font-size:15px;box-shadow:0 0 17px rgba(174,100,232,.24);}
-.spotify-volume-row{display:flex;align-items:center;gap:10px;margin-top:8px;color:#9d8aaa;font-size:8px;}
-.spotify-volume-row span{min-width:36px;}
-.spotify-status{min-height:17px;margin:10px 2px 0;color:#9d8aaa;font-size:8px;line-height:1.7;}
-.spotify-status[data-state="error"]{color:#ff9eae;}
-.spotify-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 1px;border-top:1px solid rgba(205,172,233,.1);color:#8f7ca5;font-size:7px;font-weight:800;letter-spacing:1.1px;}
-.spotify-panel-foot a{color:#d8b7fa;font-size:9px;letter-spacing:.3px;white-space:nowrap;}
-.spotify-panel-foot a:hover{color:#fff;}
-html[dir="rtl"] .moondriil-spotify-widget{right:auto;left:26px;align-items:flex-start;}
-html[dir="rtl"] .spotify-panel-head,html[dir="rtl"] .spotify-panel-foot,html[dir="rtl"] .spotify-account-row,html[dir="rtl"] .spotify-track-row{direction:rtl;}
-html[dir="rtl"] .spotify-section-heading i{background:linear-gradient(270deg,rgba(186,128,255,.38),transparent);}
-html[dir="rtl"] .spotify-playlist-card{text-align:right;}
-@media(max-width:650px){
- .moondriil-spotify-widget{right:10px;bottom:12px;gap:9px;}
- html[dir="rtl"] .moondriil-spotify-widget{right:auto;left:10px;}
- .spotify-dock-toggle{min-height:44px;padding:7px 12px 7px 8px;}
- .spotify-panel{width:min(400px,calc(100vw - 20px));max-height:78vh;padding:11px;border-radius:13px;}
- .spotify-auth-view{min-height:270px;padding:22px 14px 18px;}
- .spotify-playlist-list{max-height:175px;}
-}
-@media(prefers-reduced-motion:reduce){.spotify-panel{animation:none}.spotify-dock-toggle,.spotify-connect-button,.spotify-playlist-card{transition:none}}
+/* === MOONDRIIL MUSIC — lecteur MP3 du site === */
+
+/* === MOONDRIIL MUSIC : lecteur local MP3, discret et néon === */
+.moondriil-music-widget{position:fixed;right:26px;bottom:24px;z-index:24;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:'DM Sans',sans-serif;}
+.music-dock-toggle{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 15px 8px 12px;border:1px solid rgba(198,144,255,.55);border-radius:999px;background:linear-gradient(115deg,rgba(31,20,49,.97),rgba(17,12,29,.97));color:#f3e7ff;font:800 9px 'DM Sans',sans-serif;letter-spacing:1.55px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 19px rgba(172,105,255,.18),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(16px);transition:transform .2s,border-color .2s,box-shadow .2s;}
+.music-dock-toggle:hover{transform:translateY(-2px);border-color:rgba(222,177,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.44),0 0 26px rgba(181,110,255,.3),inset 0 1px rgba(255,255,255,.12);}
+.music-dock-icon{width:17px;height:17px;fill:none;stroke:#d9a8ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(194,130,255,.55));}
+.music-dock-indicator{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#86768f;box-shadow:0 0 0 transparent;transition:background .2s,box-shadow .2s;}
+.moondriil-music-widget.is-playing .music-dock-indicator{background:#b8ffcf;box-shadow:0 0 6px #65ff9a,0 0 13px rgba(85,255,139,.8);animation:music-indicator-pulse 2.4s ease-in-out infinite;}
+@keyframes music-indicator-pulse{50%{opacity:.55;transform:scale(.82)}}
+.music-panel{width:min(390px,calc(100vw - 32px));max-height:min(78vh,650px);overflow-y:auto;padding:16px;border:1px solid rgba(181,119,255,.46);border-radius:17px;background:linear-gradient(145deg,rgba(26,18,42,.985),rgba(12,10,22,.99));box-shadow:0 22px 65px rgba(0,0,0,.58),0 0 34px rgba(147,78,230,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:music-panel-in .22s ease-out;scrollbar-width:thin;scrollbar-color:rgba(181,119,255,.5) transparent;}
+.music-panel[hidden]{display:none;}
+@keyframes music-panel-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.music-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 2px 13px;border-bottom:1px solid rgba(205,172,233,.13);}
+.music-panel-head>div{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.music-panel-kicker{color:#c48bff;font-size:7px;font-weight:800;letter-spacing:1.8px;}
+.music-panel-head strong{color:#f6edff;font:600 19px 'Cormorant Garamond',serif;}
+.music-close{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid rgba(207,163,241,.2);border-radius:8px;background:rgba(255,255,255,.035);color:#e5c5ff;font-size:22px;cursor:pointer;}
+.music-track-card{display:flex;align-items:center;gap:12px;margin:15px 0 13px;padding:13px;border:1px solid rgba(180,126,233,.2);border-radius:12px;background:radial-gradient(ellipse at 0% 0%,rgba(153,89,222,.13),transparent 63%),rgba(255,255,255,.018);}
+.music-record-art{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(198,144,255,.4);border-radius:50%;background:radial-gradient(circle,#38254f,#171020 68%);box-shadow:0 0 18px rgba(168,97,255,.16);}
+.music-record-art svg{width:36px;height:36px;fill:none;stroke:#d8b0ff;stroke-width:1.1;}
+.moondriil-music-widget.is-playing .music-record-art svg{animation:music-record-turn 18s linear infinite;}
+@keyframes music-record-turn{to{transform:rotate(360deg)}}
+.music-track-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0;}
+.music-track-copy strong{overflow:hidden;color:#fff;font-size:12px;text-overflow:ellipsis;white-space:nowrap;}
+.music-track-copy small{color:#ae91c9;font-size:7px;font-weight:800;letter-spacing:1.1px;}
+.music-track-equalizer{display:flex;align-items:center;gap:3px;height:20px;}
+.music-track-equalizer i{display:block;width:3px;height:6px;border-radius:3px;background:#c08aff;opacity:.65;}
+.moondriil-music-widget.is-playing .music-track-equalizer i{animation:music-bars .72s ease-in-out infinite alternate;}
+.music-track-equalizer i:nth-child(2){height:13px;animation-delay:.2s;}.music-track-equalizer i:nth-child(3){height:9px;animation-delay:.38s;}
+@keyframes music-bars{to{transform:scaleY(.35);opacity:.45}}
+.music-play-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:43px;border:1px solid rgba(202,157,255,.55);border-radius:999px;background:linear-gradient(110deg,#d9a8ff,#aa66e8);color:#1b1028;font:800 10px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 7px 22px rgba(174,100,232,.16),0 0 20px rgba(174,100,232,.1);transition:transform .2s,filter .2s,box-shadow .2s;}
+.music-play-toggle:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 9px 26px rgba(174,100,232,.23);}
+.music-play-symbol{font-size:12px;}
+.music-volume-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 1px 7px;color:#c5b2d8;font-size:9px;}
+.music-volume-row strong{color:#eedfff;font-size:9px;font-variant-numeric:tabular-nums;}
+.music-volume-slider{width:100%;height:4px;accent-color:#c58bff;cursor:pointer;}
+.music-status{min-height:31px;margin:11px 2px 0;color:#9d8aaa;font-size:8px;line-height:1.7;}
+.music-status[data-state="error"]{color:#ff9eae;}
+.music-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 1px;border-top:1px solid rgba(205,172,233,.1);color:#8f7ca5;font-size:7px;font-weight:800;letter-spacing:1.1px;}
+.music-loop-mark{color:#c99af1;white-space:nowrap;}
+.moondriil-music-widget audio{display:none;}
+html[dir="rtl"] .moondriil-music-widget{right:auto;left:26px;align-items:flex-start;}
+html[dir="rtl"] .music-panel-head,html[dir="rtl"] .music-panel-foot,html[dir="rtl"] .music-track-card,html[dir="rtl"] .music-volume-row{direction:rtl;}
+@media(max-width:650px){.moondriil-music-widget{right:10px;bottom:12px;gap:9px;}html[dir="rtl"] .moondriil-music-widget{right:auto;left:10px;}.music-dock-toggle{min-height:44px;padding:7px 12px 7px 10px;}.music-panel{width:min(390px,calc(100vw - 20px));max-height:78vh;padding:12px;border-radius:13px;}}
+@media(prefers-reduced-motion:reduce){.music-panel{animation:none}.music-dock-toggle,.music-play-toggle{transition:none}.moondriil-music-widget.is-playing .music-record-art svg,.moondriil-music-widget.is-playing .music-track-equalizer i,.moondriil-music-widget.is-playing .music-dock-indicator{animation:none}}
+
+/* En arabe, le badge d'état se place à gauche et garde son témoin lumineux en tête. */
+html[dir="rtl"] .gta-projects-premium .project-state-badge{right:auto;left:20px;direction:ltr;}
+@media(max-width:760px){html[dir="rtl"] .gta-projects-premium .project-state-badge{right:auto;left:14px;}}
+/* L'avertissement précède maintenant les fiches de projets. */
+.gta-project-disclaimer{margin:0 auto 30px;}
+@media(max-width:760px){.gta-project-disclaimer{margin:0 auto 20px;}}

@@ -57,18 +57,8 @@ Le français est utilisé par défaut lors de la première visite. Le choix effe
 
 Le fichier locales.js contient les traductions de l'interface. Il doit rester dans le même dossier que index.html et script.js.
 
-MISE À JOUR — LECTEUR SPOTIFY
------------------------------
-Un bouton « Musique » flottant ouvre le panneau Spotify de Moondriil.
-Le lecteur utilise l'intégration officielle Spotify par iframe, sans identifiant d'API ni compte développeur.
 
-Pour connecter un contenu :
-1. Dans Spotify, ouvrir une playlist, un album ou un morceau.
-2. Choisir Partager > Copier le lien.
-3. Ouvrir spotify-config.js et remplacer la chaîne vide de MOONDRIIL_SPOTIFY_URL par le lien copié.
-4. Enregistrer et redéployer le site.
-
-Les liens Spotify ouverts acceptés sont de la forme https://open.spotify.com/playlist/..., /album/..., /track/..., /artist/..., /show/... ou /episode/.... Tant qu'aucun contenu n'est configuré, le panneau affiche un message d'attente et n'invente aucune playlist.
-Le lecteur est fourni et hébergé par Spotify ; la disponibilité et les conditions de lecture dépendent de Spotify et du compte de chaque visiteur.
 
 Le logo Proton Mail fourni par Kaidan est utilisé dans le lien e-mail de la rubrique À propos.
+
+Musique du site : le fichier assets/audio/mine-suite.mp3 est lu en boucle. Le volume initial est réglé à 15 %. Certains navigateurs exigent une première interaction avant d’autoriser le son.

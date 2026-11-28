@@ -587,7 +587,7 @@ function applyStaticLanguage() {
   setText('.gta-footer > span:nth-child(2)',t('footerProjects'));
   setText('.footer-support',t('supportSites'));setText('.gta-footer > a:last-child',t('backTop'));
   applyAboutLanguage();
-  if (window.applySpotifyLanguage) window.applySpotifyLanguage();
+  if (window.applySiteMusicLanguage) window.applySiteMusicLanguage();
 }
 function applyLanguage() {
   applyStaticLanguage();
