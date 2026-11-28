@@ -13,19 +13,16 @@ Le lecteur n'utilise plus une playlist partagée. Chaque visiteur peut se connec
 
 ÉTAPE 2 — CONFIGURER MOONDRIIL
 ------------------------------
-Ouvre spotify-config.js.
-Remplace la chaîne vide après clientId par ton Client ID :
+Le fichier spotify-config.js est déjà configuré avec le Client ID fourni et l'adresse publique de Moondriil :
 
-  clientId: 'TON_CLIENT_ID_SPOTIFY',
+  clientId: 'ec758ec914ca40a6bd568c8f44b5467b'
+  redirectUri: 'https://kaidan9.github.io/Moondriil/'
 
-La Redirect URI calculée par le site est :
+IMPORTANT : ouvre les paramètres de ton application dans Spotify Developer Dashboard et ajoute exactement cette adresse dans la liste Redirect URIs :
 
-  window.location.origin + window.location.pathname
+  https://kaidan9.github.io/Moondriil/
 
-Exemple : si le site est publié à https://exemple.github.io/moondriil/, la Redirect URI exacte est :
-  https://exemple.github.io/moondriil/
-
-Ajoute exactement cette URL (même casse et même slash final) dans la liste Redirect URIs de ton application Spotify. Ne mets PAS de Client Secret dans le site.
+La casse et le slash final doivent correspondre exactement. Enregistre ensuite les paramètres. Ne mets PAS de Client Secret dans le site.
 
 ÉTAPE 3 — AUTORISER LES COMPTES DE TEST
 ---------------------------------------
@@ -36,6 +33,7 @@ Le compte de chaque personne qui souhaite écouter via le Web Playback SDK doit 
 ÉTAPE 4 — PUBLIER ET TESTER
 ---------------------------
 - Le site doit être servi en HTTPS (GitHub Pages convient).
+- Publie cette archive sur GitHub Pages pour remplacer les fichiers du site.
 - Ouvre Moondriil, clique sur MUSIQUE, puis sur « Se connecter avec Spotify ».
 - Autorise les permissions demandées par Spotify.
 - Les playlists du compte connecté apparaissent dans le panneau ; clique sur une playlist pour la lancer.

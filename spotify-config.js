@@ -1,13 +1,12 @@
 /*
  * CONFIGURATION SPOTIFY MOONDRIIL
- * 1. Crée une application sur https://developer.spotify.com/dashboard
- * 2. Copie son Client ID dans clientId ci-dessous.
- * 3. Ajoute la valeur exacte de redirectUri dans les Redirect URIs de l'application.
- * Aucun Client Secret ne doit être placé dans ce fichier.
+ * Application Spotify Kaidan / Moondriil.
+ * OAuth Authorization Code + PKCE : aucun Client Secret côté navigateur.
+ * La Redirect URI doit être identique à celle inscrite dans le Spotify Developer Dashboard.
  */
 window.MOONDRIIL_SPOTIFY_CONFIG = {
-  clientId: '',
-  redirectUri: window.location.origin + window.location.pathname,
+  clientId: 'ec758ec914ca40a6bd568c8f44b5467b',
+  redirectUri: 'https://kaidan9.github.io/Moondriil/',
   scopes: [
     'streaming',
     'user-read-private',
