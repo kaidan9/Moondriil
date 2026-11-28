@@ -1280,8 +1280,8 @@ body{background:#0c0912;color:var(--home-ink)}
 main{max-width:1280px;padding:0 30px}
 .gta-feature-premium{
   width:auto;
-  margin-left:calc(50% - 50vw);
-  margin-right:calc(50% - 50vw);
+  margin-left:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));
+  margin-right:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));
   min-height:min(790px,calc(100svh - 78px));
   border-bottom:1px solid rgba(239,185,203,.2);
   background:#130b19;
@@ -1322,7 +1322,7 @@ main{max-width:1280px;padding:0 30px}
 .gta-side-stamp i{font-size:6px;letter-spacing:1.5px}
 .gta-scroll{right:25px;bottom:112px;font-size:6px;letter-spacing:1.5px;color:#efd9e3}
 .gta-projects-premium{
-  width:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  width:auto;margin-left:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));margin-right:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));
   padding:88px max(28px,calc((100vw - 1160px)/2)) 66px;
   background:
    radial-gradient(ellipse at 9% 12%,rgba(134,93,158,.13),transparent 30%),
@@ -1396,7 +1396,7 @@ main{max-width:1280px;padding:0 30px}
 .home-library-count{display:flex;align-items:baseline;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid rgba(222,198,231,.12)}
 .home-library-count strong{font:600 30px/1 'Cormorant Garamond',serif;color:#e9bfd9}
 .home-library-count span{font-size:6px;letter-spacing:1.55px;color:#96899f}
-.gta-footer{width:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:22px max(calc((100vw - 1240px)/2),5vw);border-top:1px solid rgba(220,194,228,.12);background:#0a080e}
+.gta-footer{width:auto;margin-left:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));margin-right:calc(50% - 50vw + var(--scrollbar-gutter-half, 0px));padding:22px max(calc((100vw - 1240px)/2),5vw);border-top:1px solid rgba(220,194,228,.12);background:#0a080e}
 .gta-footer>span:nth-child(2){font-size:7px;letter-spacing:1.2px;color:#8e8296}
 .gta-footer a{transition:color .2s}
 .gta-footer a:hover{color:#fff}
@@ -2382,3 +2382,339 @@ html[dir="rtl"] .gta-projects-premium .project-state-badge{right:auto;left:20px;
 /* L'avertissement précède maintenant les fiches de projets. */
 .gta-project-disclaimer{margin:0 auto 30px;}
 @media(max-width:760px){.gta-project-disclaimer{margin:0 auto 20px;}}
+
+
+/* === MOONDRIIL · LYS, ALIGNEMENT ET ATMOSPHÈRE COSMIQUE === */
+/* L’avertissement reprend exactement la largeur de la grille des projets. */
+.gta-projects-premium .gta-project-disclaimer{
+  display:block;
+  width:100%;
+  max-width:1160px;
+  box-sizing:border-box;
+  margin:30px auto 22px;
+}
+.gta-projects-premium .gta-project-grid{
+  width:100%;
+  max-width:1160px;
+}
+
+/* Fond animé lent : lueurs mauves, roses et bleutées, sans distraire des cartes. */
+.gta-projects-premium{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(180deg,#100b19 0%,#171022 52%,#0d0915 100%);
+}
+.gta-projects-premium::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-13% -8%;
+  pointer-events:none;
+  opacity:.92;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(126,91,207,.24),transparent 34%),
+    radial-gradient(ellipse at 82% 28%,rgba(219,105,173,.16),transparent 32%),
+    radial-gradient(ellipse at 53% 88%,rgba(67,142,201,.12),transparent 38%),
+    radial-gradient(ellipse at 42% 42%,rgba(127,76,165,.10),transparent 44%);
+  filter:blur(8px);
+  transform:translate3d(-1%,0,0) scale(1.02);
+  animation:moondriil-aurora-drift 52s ease-in-out infinite alternate;
+}
+.gta-projects-premium::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.27;
+  background-image:
+    radial-gradient(1.1px 1.1px at 14% 21%,rgba(255,244,255,.9) 0 1px,transparent 1.6px),
+    radial-gradient(1px 1px at 71% 34%,rgba(202,189,255,.85) 0 1px,transparent 1.6px),
+    radial-gradient(1.2px 1.2px at 38% 78%,rgba(255,212,237,.82) 0 1px,transparent 1.7px),
+    radial-gradient(1px 1px at 88% 82%,rgba(176,218,255,.8) 0 1px,transparent 1.6px),
+    radial-gradient(1.1px 1.1px at 54% 12%,rgba(255,239,250,.72) 0 1px,transparent 1.6px);
+  background-size:317px 263px,421px 337px,503px 391px,367px 449px,587px 477px;
+  background-repeat:repeat;
+  animation:moondriil-star-drift 92s linear infinite,moondriil-star-twinkle 8s ease-in-out infinite alternate;
+}
+.gta-projects-premium .gta-projects-heading,
+.gta-projects-premium .gta-project-disclaimer,
+.gta-projects-premium .gta-project-grid,
+.gta-projects-premium .gta-projects-foot{position:relative;z-index:1;}
+@keyframes moondriil-aurora-drift{
+  0%{transform:translate3d(-1.4%,-.4%,0) scale(1.02);filter:blur(8px) hue-rotate(-5deg)}
+  50%{transform:translate3d(.5%,1.2%,0) scale(1.06);filter:blur(10px) hue-rotate(4deg)}
+  100%{transform:translate3d(1.2%,-.8%,0) scale(1.03);filter:blur(8px) hue-rotate(9deg)}
+}
+@keyframes moondriil-star-drift{
+  from{background-position:0 0,0 0,0 0,0 0,0 0}
+  to{background-position:160px -95px,-120px 130px,105px 170px,-150px -120px,80px -160px}
+}
+@keyframes moondriil-star-twinkle{0%,100%{opacity:.18}48%{opacity:.34}72%{opacity:.25}}
+
+/* Quelques étoiles très discrètes dans la partie héroïque de l’accueil. */
+.gta-feature-premium .gta-feature-grain{
+  opacity:.2;
+  mix-blend-mode:screen;
+  background-image:
+    radial-gradient(1.1px 1.1px at 15% 23%,rgba(255,246,255,.85) 0 1px,transparent 1.6px),
+    radial-gradient(1px 1px at 38% 71%,rgba(222,198,255,.7) 0 1px,transparent 1.6px),
+    radial-gradient(1.2px 1.2px at 67% 19%,rgba(255,221,240,.72) 0 1px,transparent 1.7px),
+    radial-gradient(1px 1px at 85% 63%,rgba(195,218,255,.72) 0 1px,transparent 1.6px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  background-size:337px 291px,421px 347px,503px 379px,389px 443px,180px 180px;
+  animation:moondriil-hero-stars 86s linear infinite,moondriil-hero-twinkle 7.5s ease-in-out infinite alternate;
+}
+@keyframes moondriil-hero-stars{
+  from{background-position:0 0,0 0,0 0,0 0,0 0}
+  to{background-position:130px -90px,-110px 120px,85px 145px,-125px -105px,0 0}
+}
+@keyframes moondriil-hero-twinkle{0%,100%{opacity:.13}50%{opacity:.27}}
+
+
+
+/* === FINITION COSMIQUE — ACCUEIL + PROJETS === */
+/* Un halo global animé très lentement unifie l'accueil et les rubriques. */
+.ambient{
+  background-size:170% 170%,100% 100%;
+  animation:moondriil-site-aura-drift 76s ease-in-out infinite alternate;
+  will-change:background-position;
+}
+.ambient::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.075;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,244,255,.9) 0 1px,transparent 1.7px),
+    radial-gradient(1.2px 1.2px at 78% 27%,rgba(214,198,255,.85) 0 1px,transparent 1.8px),
+    radial-gradient(1px 1px at 46% 73%,rgba(255,216,239,.8) 0 1px,transparent 1.7px),
+    radial-gradient(1px 1px at 91% 86%,rgba(189,220,255,.8) 0 1px,transparent 1.7px);
+  background-size:401px 337px,487px 391px,359px 443px,557px 467px;
+  animation:moondriil-site-stars 110s linear infinite,moondriil-site-stars-glow 9s ease-in-out infinite alternate;
+}
+@keyframes moondriil-site-aura-drift{
+  0%{background-position:0% 40%,center}
+  50%{background-position:55% 60%,center}
+  100%{background-position:100% 35%,center}
+}
+@keyframes moondriil-site-stars{
+  from{background-position:0 0,0 0,0 0,0 0}
+  to{background-position:145px -110px,-125px 145px,110px 165px,-155px -120px}
+}
+@keyframes moondriil-site-stars-glow{0%,100%{opacity:.055}50%{opacity:.11}}
+
+/* Le reflet de l'accueil évolue doucement au-dessus de l'illustration, sans la masquer. */
+.gta-feature-premium::before{
+  background:
+    radial-gradient(ellipse at 76% 28%,rgba(247,146,171,.23),transparent 32%),
+    radial-gradient(ellipse at 16% 76%,rgba(109,75,154,.2),transparent 38%),
+    radial-gradient(ellipse at 54% 5%,rgba(107,170,221,.09),transparent 32%);
+  background-size:150% 150%;
+  animation:moondriil-home-aura-drift 68s ease-in-out infinite alternate;
+}
+@keyframes moondriil-home-aura-drift{
+  0%{background-position:0% 15%;opacity:.48;filter:hue-rotate(-6deg)}
+  50%{background-position:55% 70%;opacity:.78;filter:hue-rotate(2deg)}
+  100%{background-position:100% 35%;opacity:.58;filter:hue-rotate(8deg)}
+}
+
+@media(max-width:760px){
+  .gta-projects-premium .gta-project-grid>.gta-project-card:last-child:nth-child(odd){
+    grid-column:auto;width:100%;justify-self:stretch;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ambient,.ambient::after,.gta-feature-premium::before{animation:none!important;will-change:auto;}
+}
+
+
+/* === FINITION DE STRUCTURE — MOONDRIIL === */
+/* Les sections cinématiques restent en pleine largeur, mais le débordement horizontal est neutralisé à la racine. */
+html, body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+@supports not (overflow:clip){
+  html, body{overflow-x:hidden;}
+}
+body{position:relative;}
+
+/* Le ciel étoilé et le dégradé mouvant sont réservés à la section Projets. */
+.ambient{animation:none!important;background-size:auto!important;will-change:auto!important;}
+.ambient::after{display:none!important;content:none!important;}
+.gta-feature-premium::before{
+  animation:none!important;
+  background-size:auto!important;
+  filter:none!important;
+  opacity:.46;
+}
+.gta-feature-premium .gta-feature-grain{
+  opacity:.095!important;
+  mix-blend-mode:soft-light!important;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")!important;
+  background-size:180px 180px!important;
+  animation:none!important;
+}
+.gta-projects-premium{isolation:isolate;}
+.gta-projects-premium::before,.gta-projects-premium::after{pointer-events:none;}
+
+/* Avertissement exactement à la même largeur que la grille de projets. */
+.gta-projects-premium > .gta-project-disclaimer{
+  display:block;
+  width:100%!important;
+  max-width:1160px!important;
+  margin:30px auto 24px!important;
+  box-sizing:border-box;
+}
+.gta-projects-premium > .gta-project-grid{width:100%;max-width:1160px;margin-inline:auto;}
+.gta-projects-premium .gta-disclaimer-copy{max-width:none;width:100%;}
+
+/* À propos devient un ensemble éditorial contenu dans un cadre premium. */
+.kaidan-about{
+  position:relative;
+  width:100%;
+  max-width:100%;
+  margin:58px auto 72px;
+  padding:clamp(22px,3.2vw,42px);
+  border:1px solid rgba(202,157,243,.27);
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 92% 3%,rgba(172,103,255,.16),transparent 34%),
+    radial-gradient(ellipse at 4% 92%,rgba(80,113,196,.11),transparent 38%),
+    linear-gradient(145deg,rgba(20,14,32,.98),rgba(10,9,19,.985));
+  box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 42px rgba(157,93,224,.095),inset 0 1px rgba(255,255,255,.055);
+  overflow:clip;
+}
+.kaidan-about:before{
+  inset:0!important;
+  border-radius:inherit;
+  background:
+    radial-gradient(ellipse at 87% 8%,rgba(166,70,230,.12),transparent 34%),
+    radial-gradient(ellipse at 18% 44%,rgba(81,54,164,.09),transparent 32%);
+}
+.kaidan-about:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;left:8%;right:8%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,165,255,.72),rgba(150,181,255,.34),transparent);
+  box-shadow:0 0 20px rgba(206,133,255,.3);
+  pointer-events:none;
+}
+.kaidan-about-heading{
+  position:relative;z-index:1;
+  padding-bottom:18px;
+  border-bottom:1px solid rgba(203,166,232,.16);
+}
+.kaidan-about-layout{position:relative;z-index:1;}
+.kaidan-profile-card{box-shadow:0 20px 55px rgba(0,0,0,.33),0 0 28px rgba(151,70,220,.13),inset 0 1px rgba(255,255,255,.04);}
+.kaidan-panel{background:linear-gradient(145deg,rgba(27,19,43,.96),rgba(12,10,22,.975));}
+@media(max-width:720px){
+  .kaidan-about{margin:38px auto 48px;padding:22px 16px;border-radius:17px;}
+  .kaidan-about-heading{padding-bottom:14px;margin-bottom:18px;}
+}
+
+/* Le bouton Don reste un vrai bouton, visuellement identique au lien de navigation. */
+.topbar nav.top-nav button.support-link{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:38px;margin-left:7px;padding:0 17px;border-radius:4px;
+  color:#ffe5ef;border:1px solid rgba(236,154,190,.38);
+  background:linear-gradient(110deg,rgba(221,119,164,.16),rgba(166,116,201,.16));
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 18px rgba(121,57,105,.12);
+  font:700 11px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s,color .2s;
+}
+.topbar nav.top-nav button.support-link span{font-size:16px;line-height:1;color:#f0a9c9;}
+.topbar nav.top-nav button.support-link:hover{color:#fff;background:linear-gradient(110deg,rgba(221,119,164,.28),rgba(166,116,201,.25));border-color:rgba(244,183,211,.7);box-shadow:0 0 22px rgba(218,130,180,.16);}
+.gta-footer button.footer-support{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;
+  color:#f0b5d0!important;border:1px solid rgba(228,151,190,.28);padding:9px 12px;border-radius:4px;
+  letter-spacing:.6px!important;background:rgba(196,111,159,.08);font:inherit;cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.gta-footer button.footer-support:hover{background:rgba(196,111,159,.16);border-color:rgba(228,151,190,.55);box-shadow:0 0 18px rgba(230,125,179,.12);}
+@media(max-width:600px){
+  .topbar nav.top-nav button.support-link{margin-left:3px;padding:0 8px;gap:4px;min-height:32px;font-size:8px;letter-spacing:.25px;}
+  .topbar nav.top-nav button.support-link span{font-size:12px;}
+  .gta-footer button.footer-support{padding:7px 9px;}
+}
+@media(max-width:390px){.topbar nav.top-nav button.support-link{padding:0 6px;font-size:7px;}}
+
+/* Fenêtre indépendante ouverte par Don : LYS et Tipeee ne sont pas des cartes GTA VI. */
+.modal-backdrop[hidden]{display:none!important;}
+.modal-backdrop:not([hidden]){overflow-y:auto;overscroll-behavior:contain;}
+#modal:has(.support-dialog) .modal{
+  width:min(820px,100%);
+  max-height:min(90vh,820px);
+  border:1px solid rgba(192,139,239,.42);
+  border-radius:20px;
+  background:#100b1b;
+  box-shadow:0 28px 100px rgba(0,0,0,.65),0 0 48px rgba(167,93,241,.18);
+  overflow:hidden;
+}
+#modal:has(.support-dialog) .modal-close{
+  width:36px;height:36px;display:grid;place-items:center;
+  border-radius:10px;background:rgba(255,255,255,.055);
+  border-color:rgba(217,180,245,.25);color:#e8c9ff;
+}
+.support-dialog{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(28px,4vw,48px);
+  color:#f6effb;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(178,111,255,.19),transparent 37%),
+    radial-gradient(ellipse at 4% 100%,rgba(91,124,201,.11),transparent 42%),
+    linear-gradient(145deg,#191128,#0d0a17 78%);
+}
+.support-dialog-orbit{
+  position:absolute;z-index:-1;top:-240px;right:-170px;width:500px;height:500px;
+  border:1px solid rgba(202,157,255,.11);border-radius:50%;
+  box-shadow:0 0 0 28px rgba(195,148,255,.018),0 0 0 58px rgba(195,148,255,.012);
+  pointer-events:none;
+}
+.support-dialog-eyebrow{display:flex;align-items:center;gap:9px;color:#d4a4ff;font-size:8px;font-weight:800;letter-spacing:2.2px;}
+.support-dialog-eyebrow i{width:22px;height:1px;background:#d69aff;box-shadow:0 0 9px rgba(214,154,255,.65);}
+.support-dialog h2{max-width:650px;margin:17px 45px 10px 0;color:#fff4ff;font:600 clamp(32px,4.5vw,47px)/1.05 'Cormorant Garamond',serif;}
+.support-dialog-intro{max-width:650px;margin:0 0 25px;color:#bbaec9;font-size:12px;line-height:1.85;}
+.support-dialog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.support-option{
+  position:relative;display:flex;min-width:0;min-height:230px;flex-direction:column;align-items:flex-start;gap:10px;
+  padding:20px;border:1px solid rgba(190,149,225,.25);border-radius:13px;
+  background:linear-gradient(145deg,rgba(42,27,61,.88),rgba(17,13,28,.94));
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 13px 36px rgba(0,0,0,.18);
+  transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
+}
+.support-option:hover{transform:translateY(-3px);border-color:rgba(218,171,255,.58);box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 24px rgba(175,106,244,.13),inset 0 1px rgba(255,255,255,.08);}
+.support-option-icon{display:grid;place-items:center;width:49px;height:49px;margin-bottom:3px;border-radius:13px;border:1px solid rgba(206,164,255,.29);background:rgba(156,101,220,.12);color:#e6c6ff;}
+.support-lys-icon{font:700 21px 'Cormorant Garamond',serif;letter-spacing:2px;text-shadow:0 0 15px rgba(203,154,255,.6);}
+.support-tipeee-icon{font-size:24px;color:#ff9dca;text-shadow:0 0 15px rgba(255,103,174,.6);border-color:rgba(255,130,190,.28);background:rgba(255,83,159,.1);}
+.support-option-kicker{color:#bd9dd2;font-size:7px;font-weight:800;letter-spacing:1.55px;}
+.support-option strong{color:#fff1ff;font:600 25px/1.1 'Cormorant Garamond',serif;}
+.support-option-description{flex:1;color:#b9adc5;font-size:10px;line-height:1.75;}
+.support-option-action{display:flex;align-items:center;gap:8px;margin-top:8px;color:#e1baff;font-size:9px;font-weight:800;letter-spacing:.35px;}
+.support-option-action b{font-size:15px;}
+.support-option-tipeee .support-option-action{color:#ffb1d1;}
+.support-dialog-thanks{display:flex;align-items:flex-start;gap:9px;margin:20px 0 15px;color:#cbbbd8;font-size:10px;line-height:1.75;}
+.support-dialog-thanks span{color:#d8a1ff;text-shadow:0 0 12px rgba(202,140,255,.55);}
+.support-dialog-signature{padding-top:13px;border-top:1px solid rgba(206,174,227,.13);color:#8f7da2;font-size:7px;font-weight:800;letter-spacing:1.8px;}
+.support-dialog-signature i{color:#cd9dff;font-style:normal;margin:0 5px;}
+.support-dialog-signature span{color:#635570;margin:0 5px;}
+.support-dialog[dir="rtl"]{text-align:right;}
+.support-dialog[dir="rtl"] .support-dialog-eyebrow{flex-direction:row-reverse;justify-content:flex-end;}
+.support-dialog[dir="rtl"] .support-option{align-items:flex-start;}
+.support-dialog[dir="rtl"] h2{margin-right:0;margin-left:45px;}
+@media(max-width:620px){
+  #modal:has(.support-dialog) .modal{max-height:92vh;border-radius:14px;}
+  .support-dialog{padding:29px 18px 20px;}
+  .support-dialog-grid{grid-template-columns:1fr;gap:11px;}
+  .support-option{min-height:0;padding:16px;}
+  .support-option strong{font-size:22px;}
+  .support-dialog-intro{font-size:11px;margin-bottom:18px;}
+}
+@media(prefers-reduced-motion:reduce){.support-option,.gta-footer button.footer-support,.topbar nav.top-nav button.support-link{transition:none;}}
+
+:root{--scrollbar-gutter-half:0px;}

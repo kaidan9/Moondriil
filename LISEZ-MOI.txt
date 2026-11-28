@@ -62,3 +62,13 @@ Le fichier locales.js contient les traductions de l'interface. Il doit rester da
 Le logo Proton Mail fourni par Kaidan est utilisé dans le lien e-mail de la rubrique À propos.
 
 Musique du site : le fichier assets/audio/mine-suite.mp3 est lu en boucle. Le volume initial est réglé à 15 %. Certains navigateurs exigent une première interaction avant d’autoriser le son.
+
+
+MISE À JOUR — LYS ET DESIGN COSMIQUE
+-----------------------------------
+- LYS est présenté comme le sixième projet, avec un lien direct vers https://kaidan9.github.io/Lys/#accueil.
+- Le bouton Tipeee renvoie vers https://fr.tipeee.com/soutenir-lys pour soutenir LYS et Moondriil.
+- La rubrique projets compte onze fiches ; la dernière carte est centrée sur grand écran.
+- Le panneau d’avertissement partage la largeur de la grille des projets et reste placé au-dessus des fiches.
+- L’accueil et la rubrique projets utilisent des halos dégradés animés lentement et des étoiles discrètes. Les animations respectent la préférence système de réduction des mouvements.
+- Les textes du nouveau projet et les liens de soutien sont intégrés aux huit langues du site.

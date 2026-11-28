@@ -1,3 +1,13 @@
+/* Compense la largeur éventuelle de la barre verticale pour les sections pleine largeur. */
+(() => {
+  const updateViewportGutter = () => {
+    const halfGutter = Math.max(0, (window.innerWidth - document.documentElement.clientWidth) / 2);
+    document.documentElement.style.setProperty('--scrollbar-gutter-half', `${halfGutter}px`);
+  };
+  updateViewportGutter();
+  window.addEventListener('resize', updateViewportGutter, { passive: true });
+})();
+
 const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar'];
 const LOCALE_TAGS = {fr:'fr-FR',en:'en-US',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar'};
 let games = {};
@@ -30,7 +40,7 @@ const ui = {
     exploreGta:'Explorer GTA VI', viewProjects:'Voir les projets', edition:'L’ÉDITION MOONDRIIL', discover:'DÉCOUVRIR LES PROJETS',
     specialLocation:'UNE ÉDITION SPÉCIALE MOONDRIIL', projectsEyebrow:'L’UNIVERS DE GTA VI, AU-DELÀ DU JEU',
     projectsTitle:'Dix projets. <em>Une même passion.</em>',
-    projectsIntro:'Découvrez dix initiatives indépendantes autour de GTA VI, de ses outils et de son éventuel portage sur PC.',
+    projectsIntro:'Découvrez dix initiatives indépendantes autour de GTA VI, de ses outils et de son éventuel partage sur PC.',
     active:'ACTIF', out:'OUT', independent:'PROJET INDÉPENDANT', communityGame:'COMMUNAUTÉ · JEU VIDÉO', cyberNetwork:'CYBERLEEK NETWORK',
     cyberDesc:'Une initiative communautaire qui prend position contre certaines pratiques de l’industrie du jeu vidéo. Son site publie également des annonces concernant des builds GTA VI pour PC.',
     warning:'Point de vigilance', cyberWarning:'Le site affiche des offres payantes et un système de contact lié aux cryptomonnaies. Leur authenticité n’est pas vérifiée par Moondriil ; vérifie toute offre avant paiement ou téléchargement.',
@@ -93,7 +103,7 @@ const ui = {
     exploreGta:'Explore GTA VI', viewProjects:'Explore projects', edition:'THE MOONDRIIL EDITION', discover:'DISCOVER THE PROJECTS',
     specialLocation:'A MOONDRIIL SPECIAL EDITION', projectsEyebrow:'THE WORLD OF GTA VI, BEYOND THE GAME',
     projectsTitle:'Ten projects. <em>One shared passion.</em>',
-    projectsIntro:'Explore ten independent initiatives around GTA VI, its tools and the research into bringing it to PC.',
+    projectsIntro:'Explore ten independent initiatives around GTA VI, its tools and possible PC availability.',
     active:'ACTIVE', out:'OUT', independent:'INDEPENDENT PROJECT', communityGame:'COMMUNITY · VIDEO GAMES', cyberNetwork:'CYBERLEEK NETWORK',
     cyberDesc:'A community initiative that takes a stand against certain practices in the video game industry. Its website also publishes announcements about GTA VI PC builds.',
     warning:'PLEASE NOTE', cyberWarning:'The website lists paid offers and a cryptocurrency-related contact system. Moondriil has not verified their authenticity; check every offer carefully before paying or downloading anything.',
@@ -452,6 +462,40 @@ function openStudioModal() {
     close(); filter='all'; query=b.dataset.studio.toLowerCase(); $('#searchInput').value=b.dataset.studio; $('#clearSearch').hidden=false; render(); $('#bibliotheque').scrollIntoView({behavior:'smooth'});
   });
 }
+function openSupportModal() {
+  const copy = (window.MOONDRIIL_SUPPORT_I18N && window.MOONDRIIL_SUPPORT_I18N[language]) ||
+    (window.MOONDRIIL_SUPPORT_I18N && window.MOONDRIIL_SUPPORT_I18N.fr);
+  if (!copy) return;
+  modalMode = 'support';
+  activeGame = null;
+  $('#modalContent').innerHTML = `
+    <section class="support-dialog" dir="${language === 'ar' ? 'rtl' : 'ltr'}">
+      <div class="support-dialog-orbit" aria-hidden="true"></div>
+      <div class="support-dialog-eyebrow"><i></i>${esc(copy.eyebrow)}</div>
+      <h2>${esc(copy.title)}</h2>
+      <p class="support-dialog-intro">${esc(copy.intro)}</p>
+      <div class="support-dialog-grid">
+        <a class="support-option support-option-lys" href="https://kaidan9.github.io/Lys/#accueil" target="_blank" rel="noopener noreferrer">
+          <span class="support-option-icon support-lys-icon" aria-hidden="true">LYS</span>
+          <span class="support-option-kicker">${esc(copy.lysKicker)}</span>
+          <strong>${esc(copy.lysTitle)}</strong>
+          <span class="support-option-description">${esc(copy.lysText)}</span>
+          <span class="support-option-action">${esc(copy.lysAction)} <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="support-option support-option-tipeee" href="https://fr.tipeee.com/soutenir-lys" target="_blank" rel="noopener noreferrer">
+          <span class="support-option-icon support-tipeee-icon" aria-hidden="true">♥</span>
+          <span class="support-option-kicker">${esc(copy.tipeeeKicker)}</span>
+          <strong>${esc(copy.tipeeeTitle)}</strong>
+          <span class="support-option-description">${esc(copy.tipeeeText)}</span>
+          <span class="support-option-action">${esc(copy.tipeeeAction)} <b aria-hidden="true">↗</b></span>
+        </a>
+      </div>
+      <p class="support-dialog-thanks"><span aria-hidden="true">✦</span>${esc(copy.thanks)}</p>
+      <div class="support-dialog-signature">MOONDRIIL <i>✦</i> LYS <span>·</span> KAIDAN</div>
+    </section>`;
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
 function close() { $('#modal').hidden=true; document.body.style.overflow=''; modalMode=null; activeGame=null; }
 function toggle(name) { favorites.has(name) ? favorites.delete(name) : favorites.add(name); favSave(); render(); }
 
@@ -594,6 +638,7 @@ function applyLanguage() {
   render();
   if(modalMode==='game' && activeGame) openGame(activeGame);
   else if(modalMode==='studios') openStudioModal();
+  else if(modalMode==='support') openSupportModal();
 }
 function setLanguage(next) {
   if(next===language)return;
@@ -759,6 +804,9 @@ function init() {
     render();
   };
   $('#closeModal').onclick=close;
+  const supportTrigger = $('#openSupportModal');
+  if (supportTrigger) supportTrigger.addEventListener('click', openSupportModal);
+  document.querySelectorAll('[data-open-support]').forEach(button => button.addEventListener('click', openSupportModal));
   $('#modal').onclick=e=>{if(e.target.id==='modal')close();};
   document.onkeydown=e=>{
     if(e.key==='Escape')close();
