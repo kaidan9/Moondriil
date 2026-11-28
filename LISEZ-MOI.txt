@@ -30,7 +30,7 @@ Chaque fiche affiche les repères AnkerGames, SteamUnlocked et FileCR. Ils sont 
 
 COMPTEUR DE VISITES PERSISTANT
 ------------------------------
-Le compteur situé à côté du bouton EN/FR utilise CounterAPI.com. Le total est stocké à distance, indépendamment de cette archive et des fichiers du site : les mises à jour et redéploiements ne le remettent donc pas à zéro.
+Le compteur situé à côté du sélecteur de langue utilise CounterAPI.com. Le total est stocké à distance, indépendamment de cette archive et des fichiers du site : les mises à jour et redéploiements ne le remettent donc pas à zéro.
 
 Identifiants permanents utilisés dans script.js :
 - Namespace : moondriil-archives
@@ -40,3 +40,35 @@ Identifiants permanents utilisés dans script.js :
 Ne pas modifier ces trois identifiants si vous souhaitez conserver l'historique du compteur. Le compteur affiche les chargements de la page d'accueil (et non un décompte strict des personnes uniques). Les aperçus ouverts en local (file:// ou localhost) lisent le total sans l'incrémenter. Une connexion Internet est nécessaire pour récupérer le chiffre ; si le service tiers est indisponible, le compteur reste sur « — ».
 
 Le service est public et sans compte requis. Le total dépend de la disponibilité et de la conservation des données par CounterAPI.com.
+
+MISE À JOUR — INTERFACE MULTILINGUE
+----------------------------------
+Le sélecteur de langue situé dans la barre supérieure propose désormais :
+- Français (langue par défaut)
+- English
+- 한국어 (coréen)
+- 日本語 (japonais)
+- Русский (russe)
+- 中文 (chinois simplifié)
+- Norsk (norvégien bokmål)
+- العربية (arabe, affichage de droite à gauche)
+
+Le français est utilisé par défaut lors de la première visite. Le choix effectué dans le sélecteur est mémorisé localement dans le navigateur. Les textes de l'interface, les projets, les catégories et les fiches de jeux sont adaptés à la langue choisie. Les noms officiels des jeux, studios, plateformes et technologies restent inchangés lorsqu'ils constituent des noms propres.
+
+Le fichier locales.js contient les traductions de l'interface. Il doit rester dans le même dossier que index.html et script.js.
+
+MISE À JOUR — LECTEUR SPOTIFY
+-----------------------------
+Un bouton « Musique » flottant ouvre le panneau Spotify de Moondriil.
+Le lecteur utilise l'intégration officielle Spotify par iframe, sans identifiant d'API ni compte développeur.
+
+Pour connecter un contenu :
+1. Dans Spotify, ouvrir une playlist, un album ou un morceau.
+2. Choisir Partager > Copier le lien.
+3. Ouvrir spotify-config.js et remplacer la chaîne vide de MOONDRIIL_SPOTIFY_URL par le lien copié.
+4. Enregistrer et redéployer le site.
+
+Les liens Spotify ouverts acceptés sont de la forme https://open.spotify.com/playlist/..., /album/..., /track/..., /artist/..., /show/... ou /episode/.... Tant qu'aucun contenu n'est configuré, le panneau affiche un message d'attente et n'invente aucune playlist.
+Le lecteur est fourni et hébergé par Spotify ; la disponibilité et les conditions de lecture dépendent de Spotify et du compte de chaque visiteur.
+
+Le logo Proton Mail fourni par Kaidan est utilisé dans le lien e-mail de la rubrique À propos.

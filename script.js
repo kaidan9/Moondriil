@@ -1,3 +1,5 @@
+const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar'];
+const LOCALE_TAGS = {fr:'fr-FR',en:'en-US',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar'};
 let games = {};
 let favorites = new Set(readFavorites());
 let filter = 'all', query = '', sort = 'alpha', list = false;
@@ -11,7 +13,7 @@ function readFavorites() {
   catch (e) { return []; }
 }
 function readLanguage() {
-  try { return localStorage.getItem('moondriil-language') === 'en' ? 'en' : 'fr'; }
+  try { const saved = localStorage.getItem('moondriil-language'); return SUPPORTED_LANGUAGES.includes(saved) ? saved : 'fr'; }
   catch (e) { return 'fr'; }
 }
 const $ = s => document.querySelector(s);
@@ -21,9 +23,10 @@ const isEnglish = () => language === 'en';
 
 const ui = {
   fr: {
-    home:'Accueil', library:'Bibliothèque', projects:'Projets', donate:'Don',
+    home:'Accueil', library:'Bibliothèque', projects:'Projets', donate:'Don', chooseLanguage:'Choisir la langue',
     brand:'ARCHIVES VIDÉOLUDIQUES', special:'DOSSIER SPÉCIAL', available:'DISPONIBLE MAINTENANT',
     heroText:'Vice City vous attend. Plongez dans l’univers de Jason et Lucia, entre néons, soleil brûlant et secrets de Leonida.',
+    pcProject:'PROJET POUR PC',
     exploreGta:'Explorer GTA VI', viewProjects:'Voir les projets', edition:'L’ÉDITION MOONDRIIL', discover:'DÉCOUVRIR LES PROJETS',
     specialLocation:'UNE ÉDITION SPÉCIALE MOONDRIIL', projectsEyebrow:'L’UNIVERS DE GTA VI, AU-DELÀ DU JEU',
     projectsTitle:'Dix projets. <em>Une même passion.</em>',
@@ -49,6 +52,9 @@ const ui = {
     githubRepo:'DÉPÔT GITHUB', openVictory:'Voir VIctory sur GitHub', openXcl:'Voir XCL sur GitHub', openAnyXboxX:'Voir AnyXboxX sur GitHub', openLeonidaLegacy:'Voir Leonida Legacy sur GitHub', openTuxBox:'Voir TuxBox sur GitHub', openFiveStar:'Voir Five Star Recomp sur GitHub',
     linkStatus:'STATUT DU LIEN', projectSelection:'MOONDRIIL ✦ SÉLECTION DE PROJETS INDÉPENDANTS',
     authorResponsibility:'LES INITIATIVES RESTENT SOUS LA RESPONSABILITÉ DE LEURS AUTEURS',
+    legalWarningLabel:'AVERTISSEMENT',
+    legalWarningTitle:'Téléchargements et installations : responsabilité de chacun',
+    legalWarningText:'Moondriil n’héberge ni ne distribue les fichiers proposés par les sites tiers. Le site fournit uniquement des liens ou des indications permettant d’accéder à des projets et à des contenus éventuellement gratuits. Toute consultation, tout téléchargement et toute installation s’effectuent sous votre entière responsabilité. Moondriil ne saurait être tenu responsable des virus, logiciels malveillants, pertes de données ou dommages pouvant résulter de ces contenus.',
     beyondGta:'AU-DELÀ DE GTA VI', homeLibraryTitle:'Les archives <em>Moondriil.</em>',
     homeLibraryText:'Une collection personnelle de jeux vidéo, classés et documentés pour retrouver facilement les univers, les studios et les œuvres qui comptent.',
     completeCollection:'COLLECTION COMPLÈTE', exploreLibrary:'Explorer la bibliothèque', browseUniverse:'PARCOURIR PAR UNIVERS',
@@ -64,7 +70,7 @@ const ui = {
     collection:'COLLECTION', studiosPublishers:'Studios & éditeurs', studioText:'Retrouvez les créateurs et les maisons derrière vos univers favoris.',
     browseStudios:'Parcourir les studios', spirit:'L’ESPRIT MOONDRIIL', aboutTitle:'Un catalogue, mille horizons.',
     aboutText:'Moondriil est une collection personnelle consacrée au patrimoine vidéoludique. Un espace pour classer, documenter et retrouver les jeux qui marquent notre imaginaire.',
-    footerProjects:'GRAND THEFT AUTO VI · PROJETS INDÉPENDANTS', supportSites:'♡ Soutenir les deux sites', backTop:'Retour en haut ↑',
+    projectWord:'Projet', footerProjects:'GRAND THEFT AUTO VI · PROJETS INDÉPENDANTS', supportSites:'♡ Soutenir les deux sites', backTop:'Retour en haut ↑',
     resultSuffix:'dans la sélection', videoGame:'JEU VIDÉO',
     clear:'Effacer la recherche', cover:'Jaquette de', addFavorite:'Ajouter aux favoris', removeFavorite:'Retirer des favoris',
     availableSection:'DISPONIBLE', availabilityNote:'Accès aux sites des plateformes. La présence de chaque jeu doit être vérifiée directement sur leur catalogue.',
@@ -80,9 +86,10 @@ const ui = {
     ariaHome:'Moondriil, accueil', ariaCollection:'Description du jeu', switchToEnglish:'Switch to English'
   },
   en: {
-    home:'Home', library:'Library', projects:'Projects', donate:'Donate',
+    home:'Home', library:'Library', projects:'Projects', donate:'Donate', chooseLanguage:'Choose language',
     brand:'VIDEO GAME ARCHIVES', special:'SPECIAL FEATURE', available:'AVAILABLE NOW',
     heroText:'Vice City is waiting. Step into Jason and Lucia’s world, where neon lights, blazing sunshine and Leonida’s secrets collide.',
+    pcProject:'PC PROJECT',
     exploreGta:'Explore GTA VI', viewProjects:'Explore projects', edition:'THE MOONDRIIL EDITION', discover:'DISCOVER THE PROJECTS',
     specialLocation:'A MOONDRIIL SPECIAL EDITION', projectsEyebrow:'THE WORLD OF GTA VI, BEYOND THE GAME',
     projectsTitle:'Ten projects. <em>One shared passion.</em>',
@@ -108,6 +115,9 @@ const ui = {
     githubRepo:'GITHUB REPOSITORY', openVictory:'View VIctory on GitHub', openXcl:'View XCL on GitHub', openAnyXboxX:'View AnyXboxX on GitHub', openLeonidaLegacy:'View Leonida Legacy on GitHub', openTuxBox:'View TuxBox on GitHub', openFiveStar:'View Five Star Recomp on GitHub',
     linkStatus:'LINK STATUS', projectSelection:'MOONDRIIL ✦ INDEPENDENT PROJECT SELECTION',
     authorResponsibility:'EACH INITIATIVE REMAINS THE RESPONSIBILITY OF ITS AUTHORS',
+    legalWarningLabel:'DISCLAIMER',
+    legalWarningTitle:'Downloads and installations: each visitor is responsible',
+    legalWarningText:'Moondriil does not host or distribute files provided by third-party websites. This site only provides links or pointers to projects and content that may be available for free. Visiting, downloading and installing any linked content is entirely your responsibility. Moondriil cannot be held responsible for viruses, malware, data loss or damage that may result from such content.',
     beyondGta:'BEYOND GTA VI', homeLibraryTitle:'The <em>Moondriil</em> archives.',
     homeLibraryText:'A personal video game collection, carefully catalogued and documented to help you rediscover the worlds, studios and works that matter.',
     completeCollection:'FULL COLLECTION', exploreLibrary:'Explore the library', browseUniverse:'BROWSE BY UNIVERSE',
@@ -123,7 +133,7 @@ const ui = {
     collection:'COLLECTION', studiosPublishers:'Studios & publishers', studioText:'Meet the creators and publishers behind your favourite worlds.',
     browseStudios:'Browse studios', spirit:'THE MOONDRIIL SPIRIT', aboutTitle:'One catalogue, endless horizons.',
     aboutText:'Moondriil is a personal collection dedicated to video game heritage: a place to catalogue, document and revisit the games that shape our imagination.',
-    footerProjects:'GRAND THEFT AUTO VI · INDEPENDENT PROJECTS', supportSites:'♡ Support both websites', backTop:'Back to top ↑',
+    projectWord:'Project', footerProjects:'GRAND THEFT AUTO VI · INDEPENDENT PROJECTS', supportSites:'♡ Support both websites', backTop:'Back to top ↑',
     resultSuffix:'in this selection', videoGame:'VIDEO GAME',
     clear:'Clear search', cover:'Cover art for', addFavorite:'Add to favorites', removeFavorite:'Remove from favorites',
     availableSection:'AVAILABILITY', availabilityNote:'Links to platform websites. Check each platform’s catalogue directly to confirm whether a game is available.',
@@ -139,7 +149,7 @@ const ui = {
     ariaHome:'Moondriil, home', ariaCollection:'Game description', switchToEnglish:'Passer en français'
   }
 };
-const t = key => (ui[language] && ui[language][key]) || key;
+const t = key => (window.MOONDRIIL_I18N && window.MOONDRIIL_I18N[language] && window.MOONDRIIL_I18N[language][key]) || (ui[language] && ui[language][key]) || (ui.en && ui.en[key]) || key;
 
 const genreTranslations = [
   ['AVENTURE NARRATIVE','NARRATIVE ADVENTURE'],['SIMULATION DE VIE','LIFE SIMULATION'],['JAPON MÉDIÉVAL','MEDIEVAL JAPAN'],
@@ -211,9 +221,10 @@ function translateDate(value) {
   for (const [fr,en] of Object.entries(monthTranslations)) out = out.replace(new RegExp(fr,'gi'),en);
   return out;
 }
-function gameTitle(name) { return isEnglish() ? (titleTranslations[name] || name) : name; }
+function gameTitle(name) { return language !== 'fr' ? (titleTranslations[name] || name) : name; }
 function localizedGame(name, source) {
-  if (!isEnglish()) return {...source, displayName:name};
+  if (language === 'fr') return {...source, displayName:name};
+  if (language !== 'en') return localizedStructuredGame(name, source);
   const g = {...source, displayName:gameTitle(name)};
   g.genre = translateGenre(source.genre || '');
   g.date = translateDate(source.date || '');
@@ -257,6 +268,58 @@ function localizedGame(name, source) {
   return g;
 }
 
+const GENRE_TERMS = {
+  ko:{'AVENTURE NARRATIVE':'내러티브 어드벤처','SIMULATION DE VIE':'생활 시뮬레이션','JAPON MÉDIÉVAL':'중세 일본','CHINE ANCIENNE':'고대 중국','ACTION-RPG':'액션 RPG','TOUR PAR TOUR':'턴제','MONDE OUVERT':'오픈 월드','ISOMÉTRIQUE':'아이소메트릭','NAPOLÉONIEN':'나폴레옹 시대','HISTORIQUE':'역사','PIRATERIE':'해적','INFILTRATION':'잠입','POLICIER':'범죄','CONSTRUCTION':'건설','ANTIQUITÉ':'고대','MÉDIÉVALE':'중세','MÉDIÉVAL':'중세','STRATÉGIE':'전략','AVENTURE':'어드벤처','TACTIQUE':'전술','SIMULATION':'시뮬레이션','MYTHOLOGIE':'신화','ACTION':'액션'},
+  ja:{'AVENTURE NARRATIVE':'ナラティブアドベンチャー','SIMULATION DE VIE':'ライフシミュレーション','JAPON MÉDIÉVAL':'中世日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'アクションRPG','TOUR PAR TOUR':'ターン制','MONDE OUVERT':'オープンワールド','ISOMÉTRIQUE':'アイソメトリック','NAPOLÉONIEN':'ナポレオン時代','HISTORIQUE':'歴史','PIRATERIE':'海賊','INFILTRATION':'ステルス','POLICIER':'犯罪','CONSTRUCTION':'建設','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世','MÉDIÉVAL':'中世','STRATÉGIE':'ストラテジー','AVENTURE':'アドベンチャー','TACTIQUE':'タクティカル','SIMULATION':'シミュレーション','MYTHOLOGIE':'神話','ACTION':'アクション'},
+  ru:{'AVENTURE NARRATIVE':'НАРРАТИВНОЕ ПРИКЛЮЧЕНИЕ','SIMULATION DE VIE':'СИМУЛЯТОР ЖИЗНИ','JAPON MÉDIÉVAL':'СРЕДНЕВЕКОВАЯ ЯПОНИЯ','CHINE ANCIENNE':'ДРЕВНИЙ КИТАЙ','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'ПОШАГОВАЯ','MONDE OUVERT':'ОТКРЫТЫЙ МИР','ISOMÉTRIQUE':'ИЗОМЕТРИЯ','NAPOLÉONIEN':'НАПОЛЕОНОВСКАЯ ЭПОХА','HISTORIQUE':'ИСТОРИЧЕСКАЯ','PIRATERIE':'ПИРАТСТВО','INFILTRATION':'СКРЫТНОСТЬ','POLICIER':'КРИМИНАЛ','CONSTRUCTION':'СТРОИТЕЛЬСТВО','ANTIQUITÉ':'АНТИЧНОСТЬ','MÉDIÉVALE':'СРЕДНЕВЕКОВАЯ','MÉDIÉVAL':'СРЕДНЕВЕКОВЫЙ','STRATÉGIE':'СТРАТЕГИЯ','AVENTURE':'ПРИКЛЮЧЕНИЕ','TACTIQUE':'ТАКТИЧЕСКАЯ','SIMULATION':'СИМУЛЯЦИЯ','MYTHOLOGIE':'МИФОЛОГИЯ','ACTION':'ЭКШЕН'},
+  zh:{'AVENTURE NARRATIVE':'叙事冒险','SIMULATION DE VIE':'生活模拟','JAPON MÉDIÉVAL':'中世纪日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'动作角色扮演','TOUR PAR TOUR':'回合制','MONDE OUVERT':'开放世界','ISOMÉTRIQUE':'等距视角','NAPOLÉONIEN':'拿破仑时代','HISTORIQUE':'历史','PIRATERIE':'海盗','INFILTRATION':'潜行','POLICIER':'犯罪','CONSTRUCTION':'建造','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世纪','MÉDIÉVAL':'中世纪','STRATÉGIE':'策略','AVENTURE':'冒险','TACTIQUE':'战术','SIMULATION':'模拟','MYTHOLOGIE':'神话','ACTION':'动作'},
+  no:{'AVENTURE NARRATIVE':'FORTELLENDE EVENTYR','SIMULATION DE VIE':'LIVSSIMULERING','JAPON MÉDIÉVAL':'MIDDELALDERSK JAPAN','CHINE ANCIENNE':'OLDTIDENS KINA','ACTION-RPG':'ACTION-RPG','TOUR PAR TOUR':'TURBASERT','MONDE OUVERT':'ÅPEN VERDEN','ISOMÉTRIQUE':'ISOMETRISK','NAPOLÉONIEN':'NAPOLEONSK','HISTORIQUE':'HISTORISK','PIRATERIE':'PIRATVIRKSOMHET','INFILTRATION':'SNIKE','POLICIER':'KRIMINAL','CONSTRUCTION':'BYGGING','ANTIQUITÉ':'ANTIKKEN','MÉDIÉVALE':'MIDDELALDERSK','MÉDIÉVAL':'MIDDELALDERSK','STRATÉGIE':'STRATEGI','AVENTURE':'EVENTYR','TACTIQUE':'TAKTISK','SIMULATION':'SIMULERING','MYTHOLOGIE':'MYTOLOGI','ACTION':'ACTION'},
+  ar:{'AVENTURE NARRATIVE':'مغامرة قصصية','SIMULATION DE VIE':'محاكاة الحياة','JAPON MÉDIÉVAL':'اليابان في العصور الوسطى','CHINE ANCIENNE':'الصين القديمة','ACTION-RPG':'أكشن وتقمص أدوار','TOUR PAR TOUR':'تناوب الأدوار','MONDE OUVERT':'عالم مفتوح','ISOMÉTRIQUE':'منظور متساوي القياس','NAPOLÉONIEN':'عصر نابليون','HISTORIQUE':'تاريخي','PIRATERIE':'قرصنة','INFILTRATION':'تسلل','POLICIER':'جريمة','CONSTRUCTION':'بناء','ANTIQUITÉ':'العصور القديمة','MÉDIÉVALE':'العصور الوسطى','MÉDIÉVAL':'العصور الوسطى','STRATÉGIE':'استراتيجية','AVENTURE':'مغامرة','TACTIQUE':'تكتيكي','SIMULATION':'محاكاة','MYTHOLOGIE':'أساطير','ACTION':'أكشن'}
+};
+const FRENCH_MONTH_NUMBERS = {janvier:1,février:2,mars:3,avril:4,mai:5,juin:6,juillet:7,août:8,septembre:9,octobre:10,novembre:11,décembre:12};
+function localizedGameDate(value) {
+  if (!value) return '';
+  if (value === 'À déterminer') return t('unknownDate');
+  if (value === 'À confirmer') return language === 'no' ? 'Må bekreftes' : language === 'ru' ? 'Требует подтверждения' : language === 'zh' ? '待确认' : language === 'ja' ? '要確認' : language === 'ko' ? '확인 예정' : 'غير مؤكد';
+  const match = String(value).match(/^(\d{1,2})\s+([\p{L}]+)\s+(\d{4})/u);
+  if (!match) return String(value).replace(/\(accès anticipé\)/i, `(${t('earlyAccess')})`);
+  const month = FRENCH_MONTH_NUMBERS[match[2].toLowerCase()];
+  if (!month) return value;
+  const date = new Date(Number(match[3]), month - 1, Number(match[1]), 12);
+  return new Intl.DateTimeFormat(LOCALE_TAGS[language] || 'en-US', {day:'numeric', month:'long', year:'numeric'}).format(date);
+}
+function localizedStructuredGame(name, source) {
+  const locale = language;
+  let genreText = source.genre || '';
+  const terms = GENRE_TERMS[locale] || {};
+  Object.keys(terms).sort((a,b)=>b.length-a.length).forEach(fr => {
+    genreText = genreText.replace(new RegExp(fr.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'), terms[fr]);
+  });
+  const date = localizedGameDate(source.date || '');
+  const platforms = String(source.support || '').split(';').map(x=>x.trim()).filter(Boolean).map(x=>x.toLowerCase()==='consoles'?t('platformConsoles'):x==='Plateformes à confirmer'?t('platformsToConfirm'):x).join('; ');
+  const remasters = remasterTranslations[source.remasters] || source.remasters || t('noRemaster');
+  const template = t('descriptionTemplate');
+  const description = String(template).replace(/\{(name|license|genre|creator|development|date|platforms)\}/g, (_, key) => ({
+    name:gameTitle(name), license:source.license || name, genre:genreText.toLowerCase(), creator:source.creator || t('unknownCreator'),
+    development:source.development === 'En développement' ? t('inDevelopment') : (source.development || ''), date, platforms
+  })[key]);
+  const gtaDescriptions = {
+    ko:'Grand Theft Auto VI는 가상의 레오니다 주 중심부에 있는 바이스 시티를 배경으로 합니다. 이야기는 강도 사건이 잘못된 뒤 거대한 범죄 음모에 휘말린 제이슨과 루시아를 따라가며, 두 사람은 서로에게 의지해야 합니다. 이 오픈 월드 모험은 대도시와 해안 고속도로부터 레오니다의 자연 풍경까지 현대 플로리다를 확장해 그려냅니다.',
+    ja:'Grand Theft Auto VIの舞台は、架空のレオニダ州の中心にあるバイスシティです。物語は、強盗計画の失敗をきっかけに巨大な犯罪の陰謀へ巻き込まれるジェイソンとルシアを描きます。二人は互いを頼りながら、都市や海岸沿いの道路、レオニダの風景へと広がる現代フロリダ風のオープンワールドを進んでいきます。',
+    ru:'Действие Grand Theft Auto VI происходит в Вайс-Сити, в центре вымышленного штата Леонида. Сюжет рассказывает о Джейсоне и Люсии: после неудачного ограбления они оказываются втянуты в масштабный преступный заговор и вынуждены полагаться друг на друга. Это приключение в открытом мире показывает необычную современную версию Флориды — от крупных городов и прибрежных трасс до природных ландшафтов Леониды.',
+    zh:'《Grand Theft Auto VI》的故事发生在虚构的莱奥尼达州中心地带——罪恶都市。杰森与露西亚在一次抢劫行动失败后卷入一场庞大的犯罪阴谋，两人必须彼此依靠。这款开放世界冒险游戏描绘了一个规模宏大的现代佛罗里达风貌，从繁华城市和海岸公路到莱奥尼达的自然景观。',
+    no:'Grand Theft Auto VI foregår i Vice City, midt i den fiktive delstaten Leonida. Historien følger Jason og Lucia. Etter et ran som går galt, blir de dratt inn i en omfattende kriminell konspirasjon og må stole på hverandre. Dette åpne eventyret utforsker en overdådig, moderne versjon av Florida, fra storbyer og kystveier til landskapene i Leonida.',
+    ar:'تدور أحداث Grand Theft Auto VI في فايس سيتي، في قلب ولاية ليونيدا الخيالية. تتبع القصة جايسون ولوسيا؛ فبعد فشل عملية سطو يجد الاثنان نفسيهما متورطين في مؤامرة إجرامية واسعة، ويصبح عليهما الاعتماد على بعضهما. تقدم مغامرة العالم المفتوح نسخة معاصرة واسعة من فلوريدا، من المدن الكبرى والطرق الساحلية إلى مناظر ليونيدا الطبيعية.'
+  };
+  if (name === 'Grand Theft Auto VI' && gtaDescriptions[locale]) return { ...source, displayName:gameTitle(name), date, genre:genreText, license:source.license || name, development:source.development, support:platforms, remasters, description:gtaDescriptions[locale], price:t('priceVariable'), sales:t('salesUnknown') };
+  return {
+    ...source, displayName:gameTitle(name), date, genre:genreText,
+    license:source.license || name, development:source.development === 'En développement' ? t('inDevelopment') : (source.development || ''),
+    support:platforms, remasters, description,
+    price:t('priceVariable'), sales:t('salesUnknown')
+  };
+}
+
 const genre = g => {
   const x = (g.genre || '').toLowerCase();
   if (/stratégie|strategy|rts|gestion|grand strategy|4x|tactique|construction/.test(x)) return 'strategy';
@@ -267,6 +330,17 @@ const genre = g => {
   return 'other';
 };
 const year = g => +(String(g.date || '').match(/\b(?:19|20)\d{2}\b/) || [0])[0];
+function formatResultCount(count) {
+  if (language==='fr') return `${count} jeu${count>1?'x':''} dans la sélection`;
+  if (language==='en') return `${count} ${count===1?'title':'titles'} in this selection`;
+  if (language==='ko') return `${count}개 작품이 선택되어 있습니다`;
+  if (language==='ja') return `${count}件の作品`;
+  if (language==='ru') { const mod10=count%10, mod100=count%100; const noun=(mod10===1 && mod100!==11)?'игра':(mod10>=2 && mod10<=4 && !(mod100>=12 && mod100<=14))?'игры':'игр'; return `${count} ${noun} в подборке`; }
+  if (language==='zh') return `已选择 ${count} 个作品`;
+  if (language==='no') return `${count} spill i utvalget`;
+  return `${count} لعبة في المجموعة`;
+}
+
 function favSave() {
   try { localStorage.setItem('moondriil-favorites', JSON.stringify([...favorites])); } catch (e) {}
   const count = $('.fav-count');
@@ -283,7 +357,7 @@ function render() {
   if (sort === 'alpha') a.sort((x,y) => gameTitle(x[0]).localeCompare(gameTitle(y[0]), language));
   if (sort === 'date') a.sort((x,y) => year(y[1])-year(x[1]));
   if (sort === 'studio') a.sort((x,y) => (x[1].studio || '').localeCompare(y[1].studio || ''));
-  $('#resultLabel').textContent = isEnglish() ? `${a.length} ${a.length === 1 ? 'title' : 'titles'} ${t('resultSuffix')}` : `${a.length} jeu${a.length>1?'x':''} ${t('resultSuffix')}`;
+  $('#resultLabel').textContent = formatResultCount(a.length);
   $('#allCount').textContent = Object.keys(games).length;
   $('#emptyState').hidden = !!a.length;
   grid.hidden = !a.length;
@@ -383,21 +457,43 @@ function toggle(name) { favorites.has(name) ? favorites.delete(name) : favorites
 
 function setText(selector,value) { const el=$(selector); if(el) el.textContent=value; }
 function setHTML(selector,value) { const el=$(selector); if(el) el.innerHTML=value; }
+function applyAboutLanguage() {
+  const copy = (window.MOONDRIIL_ABOUT_I18N && window.MOONDRIIL_ABOUT_I18N[language]) ||
+    (window.MOONDRIIL_ABOUT_I18N && window.MOONDRIIL_ABOUT_I18N.fr);
+  if (!copy) return;
+  document.querySelectorAll('[data-about-i18n]').forEach(el => {
+    const value = copy[el.dataset.aboutI18n];
+    if (typeof value === 'string') el.textContent = value;
+  });
+  const aboutLink = $('.top-nav a[href="#apropos"]');
+  if (aboutLink) aboutLink.textContent = copy.nav || 'About';
+  const pinterestLink = $('.kaidan-pinterest-link');
+  if (pinterestLink) pinterestLink.setAttribute('aria-label', `${copy.pinterestLabel || 'Pinterest'} ↗`);
+}
 function applyStaticLanguage() {
   document.documentElement.lang = language;
-  document.title = isEnglish() ? 'Moondriil — GTA VI, projects & video game archives' : 'Moondriil — GTA VI, projets & archives vidéoludiques';
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  const seo = {
+    fr:['Moondriil — GTA VI, projets et archives vidéoludiques','Moondriil — Un dossier consacré à Grand Theft Auto VI, aux projets indépendants et à une collection de jeux vidéo.'],
+    en:['Moondriil — GTA VI, projects & video game archives','Moondriil — A feature dedicated to Grand Theft Auto VI, independent projects and a video game collection.'],
+    ko:['Moondriil — GTA VI, 프로젝트 및 비디오 게임 아카이브','Moondriil — Grand Theft Auto VI, 독립 프로젝트 및 비디오 게임 컬렉션 아카이브.'],
+    ja:['Moondriil — GTA VI、プロジェクト、ゲームアーカイブ','Moondriil — Grand Theft Auto VI、独立プロジェクト、ゲームコレクションの特集。'],
+    ru:['Moondriil — GTA VI, проекты и архив видеоигр','Moondriil — материалы о Grand Theft Auto VI, независимых проектах и коллекции видеоигр.'],
+    zh:['Moondriil — GTA VI、项目与电子游戏档案','Moondriil — 关于 Grand Theft Auto VI、独立项目和电子游戏收藏的专题。'],
+    no:['Moondriil — GTA VI, prosjekter og spillarkiv','Moondriil — En samling om Grand Theft Auto VI, uavhengige prosjekter og videospill.'],
+    ar:['Moondriil — GTA VI والمشاريع وأرشيف ألعاب الفيديو','Moondriil — ملف حول Grand Theft Auto VI والمشاريع المستقلة ومجموعة ألعاب الفيديو.']
+  }[language] || ['Moondriil','Moondriil'];
+  document.title = seo[0];
   const meta = document.querySelector('meta[name="description"]');
-  if(meta) meta.content = isEnglish() ? 'Moondriil — A feature dedicated to Grand Theft Auto VI, independent projects and a video game collection.' : 'Moondriil — Un dossier consacré à Grand Theft Auto VI, aux projets indépendants et à une collection de jeux vidéo.';
+  if(meta) meta.content = seo[1];
   const brand = $('.brand'); if(brand) brand.setAttribute('aria-label',t('ariaHome'));
-  const nav = $('.top-nav'); if(nav) nav.setAttribute('aria-label',isEnglish()?'Main navigation':'Navigation principale');
-  const supportLink = $('.support-link'); if(supportLink) supportLink.setAttribute('aria-label',isEnglish()?'Support the two websites':'Faire un don pour soutenir les deux sites');
-  const brandLogo = $('.brand-logo'); if(brandLogo) brandLogo.alt = isEnglish()?'Moondriil dragon logo':'Logo dragon Moondriil';
-  const modalClose = $('#closeModal'); if(modalClose) modalClose.setAttribute('aria-label',isEnglish()?'Close':'Fermer');
-  const scrollLink = $('.gta-scroll'); if(scrollLink) scrollLink.setAttribute('aria-label',isEnglish()?'Discover the projects':'Découvrir les projets');
-  const heroImage = $('.gta-feature-art'); if(heroImage) heroImage.alt = isEnglish()?'Jason and Lucia in front of a car in Vice City':'Jason et Lucia devant une voiture à Vice City';
-  const projectAlt = isEnglish()
-    ? ['CyberLeek project logo','XSEmu logo','PortWatch VI logo','Legacy Leonida logo','VIctory project mark','XCL project mark','AnyXboxX project mark','Leonida Legacy project mark','TuxBox project mark','Five Star Recomp project mark']
-    : ['Logo du projet CyberLeek','Logo XSEmu','Logo PortWatch VI','Logo du projet Leonida','Visuel du projet VIctory','Visuel du projet XCL','Visuel du projet AnyXboxX','Visuel du projet Leonida Legacy','Visuel du projet TuxBox','Visuel du projet Five Star Recomp'];
+  const nav = $('.top-nav'); if(nav) nav.setAttribute('aria-label',t('mainNav'));
+  const supportLink = $('.support-link'); if(supportLink) supportLink.setAttribute('aria-label',t('supportLabel'));
+  const brandLogo = $('.brand-logo'); if(brandLogo) brandLogo.alt = 'Moondriil';
+  const modalClose = $('#closeModal'); if(modalClose) modalClose.setAttribute('aria-label',t('close'));
+  const scrollLink = $('.gta-scroll'); if(scrollLink) scrollLink.setAttribute('aria-label',t('discoverProjects'));
+  const heroImage = $('.gta-feature-art'); if(heroImage) heroImage.alt = language==='fr'?'Jason et Lucia devant une voiture à Vice City':'Jason and Lucia in front of a car in Vice City';
+  const projectAlt = ['CyberLeek','XSEmu','PortWatch VI','Leonida','VIctory','XCL','AnyXboxX','Leonida Legacy','TuxBox','Five Star Recomp'].map(name => `${t('projectWord')} ${name}`);
   document.querySelectorAll('.project-logo').forEach((img,i)=>{if(projectAlt[i])img.alt=projectAlt[i];});
   setText('.brand small',t('brand'));
   setText('.top-nav a[href="#accueil"]',t('home'));
@@ -405,17 +501,20 @@ function applyStaticLanguage() {
   setText('.top-nav a[href="#projets"]',t('projects'));
   setHTML('.support-link','<span aria-hidden="true">♡</span> '+esc(t('donate')));
   const langBtn=$('#languageToggle');
-  if(langBtn){langBtn.textContent=isEnglish()?'FR':'EN';langBtn.setAttribute('aria-label',isEnglish()?'Passer en français':'Switch to English');langBtn.setAttribute('title',isEnglish()?'Switch to French':'Switch to English');langBtn.setAttribute('aria-pressed',String(isEnglish()));}
+  if(langBtn){langBtn.value=language;langBtn.setAttribute('aria-label',language==='fr'?'Choisir la langue':t('chooseLanguage'));langBtn.setAttribute('title',language==='fr'?'Choisir la langue':t('chooseLanguage'));}
   const visitCounter=$('#visitCounter');
   const visitLabel=$('#visitCounterLabel');
-  if(visitLabel)visitLabel.textContent=isEnglish()?'VISITS':'VISITES';
-  if(visitCounter){visitCounter.setAttribute('aria-label',isEnglish()?'Total site visits':'Nombre total de visites');visitCounter.setAttribute('title',isEnglish()?'Moondriil visit counter':'Compteur de visites Moondriil');}
+  if(visitLabel)visitLabel.textContent=t('visits');
+  if(visitCounter){visitCounter.setAttribute('aria-label',t('visits'));visitCounter.setAttribute('title',`Moondriil — ${t('visits')}`);}
   const visitValue=$('#visitCount');
-  if(visitValue && Number.isFinite(visitCounterValue))visitValue.textContent=new Intl.NumberFormat(isEnglish()?'en-US':'fr-FR').format(visitCounterValue);
+  if(visitValue && Number.isFinite(visitCounterValue))visitValue.textContent=new Intl.NumberFormat(LOCALE_TAGS[language] || 'fr-FR').format(visitCounterValue);
   setHTML('.gta-eyebrow','<i></i> '+esc(t('special'))+' <span>·</span> MOONDRIIL');
   setHTML('.gta-live','<i></i> '+esc(t('available')));
   setText('.gta-feature-content > p',t('heroText'));
-  setText('.gta-platforms span:first-child',isEnglish()?'NOVEMBER 19, 2026':'19 NOVEMBRE 2026');
+  setText('.gta-platforms .gta-pc-project-label',t('pcProject'));
+  setText('.gta-disclaimer-label',t('legalWarningLabel'));
+  setText('.gta-disclaimer-title',t('legalWarningTitle'));
+  setText('.gta-disclaimer-copy',t('legalWarningText'));
   setHTML('.gta-primary',esc(t('exploreGta'))+' <b>↗</b>');
   setHTML('.gta-hero-secondary',esc(t('viewProjects'))+' <span>↓</span>');
   setText('.gta-side-stamp > span',t('edition'));
@@ -425,16 +524,16 @@ function applyStaticLanguage() {
   setHTML('.gta-projects-heading h2',t('projectsTitle'));
   setText('.gta-projects-heading p',t('projectsIntro'));
   const projects=[
-    {selector:'.cyberleek-card',index:t('independent'),kicker:t('communityGame'),mini:t('cyberNetwork'),title:'<h3>Project <em>CyberLeek</em></h3>',desc:t('cyberDesc'),noteTitle:t('warning'),note:t('cyberWarning'),linkLabel:t('visitSite'),link:t('visitCyber'),state:'active'},
-    {selector:'.xsemu-card',index:t('experimental'),kicker:t('xboxWindows'),mini:t('xcl'),title:'<h3>Project <em>XSEmu</em></h3>',desc:t('xsemuDesc'),noteTitle:t('know'),note:t('xsemuNote'),linkLabel:t('officialSite'),link:t('visitZortos'),state:'active'},
-    {selector:'.portwatch-card',index:t('communityTracking'),kicker:t('portEmuPc'),mini:t('portwatchMini'),title:'<h3>Project <em>PortWatch VI</em></h3>',desc:t('portDesc'),noteTitle:t('know'),note:t('portNote'),linkLabel:t('followProgress'),link:t('explorePortwatch'),state:'active'},
-    {selector:'.leonida-card',index:t('openSource'),kicker:t('recompilation'),mini:t('leonidaMini'),title:'<h3>Project <em>Leonida</em></h3>',desc:t('leonidaDesc'),noteTitle:t('projectState'),note:t('leonidaNote'),linkLabel:t('linkStatus'),link:'Out',state:'out'},
-    {selector:'.victory-card',index:t('victoryType'),kicker:t('victoryKicker'),mini:t('victoryMini'),title:'<h3>Project <em>VIctory</em></h3>',desc:t('victoryDesc'),noteTitle:t('projectState'),note:t('victoryNote'),linkLabel:t('githubRepo'),link:t('openVictory'),state:'active'},
-    {selector:'.xcl-card',index:t('xclType'),kicker:t('xclKicker'),mini:t('xclMini'),title:'<h3>Project <em>XCL</em></h3>',desc:t('xclDesc'),noteTitle:t('know'),note:t('xclNote'),linkLabel:t('githubRepo'),link:t('openXcl'),state:'active'},
-    {selector:'.anyxboxx-card',index:t('anyxboxxType'),kicker:t('anyxboxxKicker'),mini:t('anyxboxxMini'),title:'<h3>Project <em>AnyXboxX</em></h3>',desc:t('anyxboxxDesc'),noteTitle:t('projectState'),note:t('anyxboxxNote'),linkLabel:t('githubRepo'),link:t('openAnyXboxX'),state:'active'},
-    {selector:'.leonida-legacy-card',index:t('leonidaLegacyType'),kicker:t('leonidaLegacyKicker'),mini:t('leonidaLegacyMini'),title:'<h3>Project <em>Leonida Legacy</em></h3>',desc:t('leonidaLegacyDesc'),noteTitle:t('projectState'),note:t('leonidaLegacyNote'),linkLabel:t('githubRepo'),link:t('openLeonidaLegacy'),state:'active'},
-    {selector:'.tuxbox-card',index:t('tuxboxType'),kicker:t('tuxboxKicker'),mini:t('tuxboxMini'),title:'<h3>Project <em>TuxBox</em></h3>',desc:t('tuxboxDesc'),noteTitle:t('know'),note:t('tuxboxNote'),linkLabel:t('githubRepo'),link:t('openTuxBox'),state:'active'},
-    {selector:'.five-star-card',index:t('fiveStarType'),kicker:t('fiveStarKicker'),mini:t('fiveStarMini'),title:'<h3>Project <em>Five Star Recomp</em></h3>',desc:t('fiveStarDesc'),noteTitle:t('projectState'),note:t('fiveStarNote'),linkLabel:t('githubRepo'),link:t('openFiveStar'),state:'active'}
+    {selector:'.cyberleek-card',index:t('independent'),kicker:t('communityGame'),mini:t('cyberNetwork'),title:`<h3>${esc(t('projectWord'))} <em>CyberLeek</em></h3>`,desc:t('cyberDesc'),noteTitle:t('warning'),note:t('cyberWarning'),linkLabel:t('visitSite'),link:t('visitCyber'),state:'active'},
+    {selector:'.xsemu-card',index:t('experimental'),kicker:t('xboxWindows'),mini:t('xcl'),title:`<h3>${esc(t('projectWord'))} <em>XSEmu</em></h3>`,desc:t('xsemuDesc'),noteTitle:t('know'),note:t('xsemuNote'),linkLabel:t('officialSite'),link:t('visitZortos'),state:'active'},
+    {selector:'.portwatch-card',index:t('communityTracking'),kicker:t('portEmuPc'),mini:t('portwatchMini'),title:`<h3>${esc(t('projectWord'))} <em>PortWatch VI</em></h3>`,desc:t('portDesc'),noteTitle:t('know'),note:t('portNote'),linkLabel:t('followProgress'),link:t('explorePortwatch'),state:'active'},
+    {selector:'.leonida-card',index:t('openSource'),kicker:t('recompilation'),mini:t('leonidaMini'),title:`<h3>${esc(t('projectWord'))} <em>Leonida</em></h3>`,desc:t('leonidaDesc'),noteTitle:t('projectState'),note:t('leonidaNote'),linkLabel:t('linkStatus'),link:'Out',state:'out'},
+    {selector:'.victory-card',index:t('victoryType'),kicker:t('victoryKicker'),mini:t('victoryMini'),title:`<h3>${esc(t('projectWord'))} <em>VIctory</em></h3>`,desc:t('victoryDesc'),noteTitle:t('projectState'),note:t('victoryNote'),linkLabel:t('githubRepo'),link:t('openVictory'),state:'active'},
+    {selector:'.xcl-card',index:t('xclType'),kicker:t('xclKicker'),mini:t('xclMini'),title:`<h3>${esc(t('projectWord'))} <em>XCL</em></h3>`,desc:t('xclDesc'),noteTitle:t('know'),note:t('xclNote'),linkLabel:t('githubRepo'),link:t('openXcl'),state:'active'},
+    {selector:'.anyxboxx-card',index:t('anyxboxxType'),kicker:t('anyxboxxKicker'),mini:t('anyxboxxMini'),title:`<h3>${esc(t('projectWord'))} <em>AnyXboxX</em></h3>`,desc:t('anyxboxxDesc'),noteTitle:t('projectState'),note:t('anyxboxxNote'),linkLabel:t('githubRepo'),link:t('openAnyXboxX'),state:'active'},
+    {selector:'.leonida-legacy-card',index:t('leonidaLegacyType'),kicker:t('leonidaLegacyKicker'),mini:t('leonidaLegacyMini'),title:`<h3>${esc(t('projectWord'))} <em>Leonida Legacy</em></h3>`,desc:t('leonidaLegacyDesc'),noteTitle:t('projectState'),note:t('leonidaLegacyNote'),linkLabel:t('githubRepo'),link:t('openLeonidaLegacy'),state:'active'},
+    {selector:'.tuxbox-card',index:t('tuxboxType'),kicker:t('tuxboxKicker'),mini:t('tuxboxMini'),title:`<h3>${esc(t('projectWord'))} <em>TuxBox</em></h3>`,desc:t('tuxboxDesc'),noteTitle:t('know'),note:t('tuxboxNote'),linkLabel:t('githubRepo'),link:t('openTuxBox'),state:'active'},
+    {selector:'.five-star-card',index:t('fiveStarType'),kicker:t('fiveStarKicker'),mini:t('fiveStarMini'),title:`<h3>${esc(t('projectWord'))} <em>Five Star Recomp</em></h3>`,desc:t('fiveStarDesc'),noteTitle:t('projectState'),note:t('fiveStarNote'),linkLabel:t('githubRepo'),link:t('openFiveStar'),state:'active'}
   ];
   projects.forEach((p,i)=>{
     const card=$(p.selector); if(!card)return;
@@ -446,7 +545,7 @@ function applyStaticLanguage() {
     const noteTitle=card.querySelector('.project-card-copy .project-caution b, .project-card-copy .project-status b'); if(noteTitle)noteTitle.textContent=p.noteTitle;
     const note=card.querySelector('.project-card-copy .project-caution span, .project-card-copy .project-status span'); if(note)note.textContent=p.note;
     const badge=card.querySelector('.project-state-badge span'); if(badge)badge.textContent=p.state==='out'?t('out'):t('active');
-    const badgeEl=card.querySelector('.project-state-badge'); if(badgeEl)badgeEl.setAttribute('aria-label',p.state==='out'?(isEnglish()?'Project unavailable: Out':'Projet indisponible : Out'):(isEnglish()?'Active project':'Projet actif'));
+    const badgeEl=card.querySelector('.project-state-badge'); if(badgeEl)badgeEl.setAttribute('aria-label',p.state==='out'?t('unavailableProject'):t('activeProject'));
     const visit=card.querySelector('.project-visit:not(.project-visit-out)');
     if(visit){const small=visit.querySelector('small'),strong=visit.querySelector('strong');if(small)small.textContent=p.linkLabel;if(strong)strong.textContent=p.link;}
   });
@@ -475,18 +574,20 @@ function applyStaticLanguage() {
     const label=filterLabels[b.dataset.filter]; if(!label)return;
     const count=b.querySelector('span'); b.innerHTML=(b.dataset.filter==='all'?'✦ ':'')+esc(label)+(count?` <span id="allCount">${Object.keys(games).length}</span>`:'');
   });
-  setText('.results-line span:last-child',isEnglish()?'MOONDRIIL COLLECTION ✦':'COLLECTION MOONDRIIL ✦');
+  setText('.results-line span:last-child',t('resultCollection'));
   setText('#emptyState h3',t('noResults'));setText('#emptyState p',t('noResultsHint'));setText('#resetFilters',t('reset'));
   setHTML('.explore-intro .eyebrow','<i></i> '+esc(t('beyondGames')));
   setHTML('.explore-intro h2',t('exploreTitle'));setText('.explore-intro p',t('exploreText'));
   setText('.explore-card span',t('collection'));setText('.explore-card h3',t('studiosPublishers'));setText('.explore-card p',t('studioText'));
   setHTML('#studioExplore',esc(t('browseStudios'))+' <b>↗</b>');
   setText('.about .eyebrow',t('spirit'));setText('.about h2',t('aboutTitle'));setText('.about p',t('aboutText'));
-  setText('.stats-note',isEnglish()?'Every game has a story':'Chaque jeu a son histoire');
-  $('#gridView').setAttribute('aria-label',isEnglish()?'Grid view':'Vue en grille');
-  $('#listView').setAttribute('aria-label',isEnglish()?'List view':'Vue en liste');
+  setText('.stats-note',t('statsNote'));
+  $('#gridView').setAttribute('aria-label',t('gridView'));
+  $('#listView').setAttribute('aria-label',t('listView'));
   setText('.gta-footer > span:nth-child(2)',t('footerProjects'));
   setText('.footer-support',t('supportSites'));setText('.gta-footer > a:last-child',t('backTop'));
+  applyAboutLanguage();
+  if (window.applySpotifyLanguage) window.applySpotifyLanguage();
 }
 function applyLanguage() {
   applyStaticLanguage();
@@ -501,47 +602,120 @@ function setLanguage(next) {
   applyLanguage();
 }
 
+function normalizeAboutGameName(value) {
+  return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[’‘']/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+}
+
+function installAboutGameLinks() {
+  const about = document.querySelector('.kaidan-about');
+  if (!about) return;
+
+  const aliases = {
+    'the witcher iii': 'The Witcher 3: Wild Hunt',
+    'baldur s gate iii': 'Baldur’s Gate 3',
+    'red dead redemption ii': 'Red Dead Redemption 2',
+    'assassin s creed unity': 'Assassin’s Creed Unity',
+    'assassin s creed odyssey': 'Assassin’s Creed Odyssey',
+    'assassin s creed syndicate': 'Assassin’s Creed Syndicate',
+    'assassin s creed valhalla': 'Assassin’s Creed Valhalla',
+    'the sims 3': 'Les Sims 3',
+    'the sims 4': 'Les Sims 4',
+    'the sims medieval': 'Les Sims Médiéval',
+    'gta san andreas': 'Grand Theft Auto: San Andreas'
+  };
+  const catalog = new Map(Object.keys(games).map(name => [normalizeAboutGameName(name), name]));
+  const resolveGame = label => {
+    const normalized = normalizeAboutGameName(label);
+    const alias = aliases[normalized];
+    if (alias && games[alias]) return alias;
+    return catalog.get(normalized) || null;
+  };
+
+  about.querySelectorAll('.kaidan-game-chips span, .kaidan-memory-tags span').forEach(item => {
+    const gameName = resolveGame(item.textContent);
+    if (!gameName) return; // A game absent from the catalogue stays plain text.
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'kaidan-game-chip';
+    button.dataset.aboutGame = gameName;
+    button.textContent = item.textContent;
+    item.replaceWith(button);
+  });
+
+  about.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-about-game]');
+    if (!trigger || !about.contains(trigger)) return;
+    const gameName = trigger.dataset.aboutGame;
+    if (games[gameName]) {
+      event.preventDefault();
+      openGame(gameName);
+    }
+  });
+}
+
 function initVisitCounter() {
   const output = document.getElementById('visitCount');
   if (!output) return;
 
-  // CounterAPI stores this value remotely, independently of the deployed site files.
-  // Keep the namespace and key unchanged across future Moondriil releases.
+  // CounterAPI keeps this total remotely, so it survives site deployments and visitor sessions.
+  // The namespace/key intentionally remain unchanged to preserve the existing public total.
   const namespace = 'moondriil-archives';
   const key = 'site-visits-total';
-  const callbackName = '__moondriilVisitCounterCallback';
   const isLocalPreview = location.protocol === 'file:' ||
     location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  const params = new URLSearchParams({ callback: callbackName });
+  let attempt = 0;
 
-  // Local previews only read the real total; they do not inflate public traffic.
-  if (isLocalPreview) params.set('readOnly', 'true');
-
-  const request = document.createElement('script');
-  let finished = false;
-  const cleanup = () => {
-    if (finished) return;
-    finished = true;
-    request.remove();
-    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+  const renderValue = response => {
+    const value = Number(response && response.value);
+    if (!Number.isFinite(value) || value < 0) return false;
+    visitCounterValue = value;
+    output.textContent = new Intl.NumberFormat(LOCALE_TAGS[language] || 'fr-FR').format(value);
+    output.setAttribute('data-loaded', 'true');
+    output.title = 'Moondriil — total des visites enregistré à distance';
+    return true;
   };
 
-  window[callbackName] = response => {
-    if (response && response.value !== undefined) {
-      const value = Number(response.value);
-      if (Number.isFinite(value) && value >= 0) {
-        visitCounterValue = value;
-        output.textContent = new Intl.NumberFormat(isEnglish() ? 'en-US' : 'fr-FR').format(value);
-        output.setAttribute('data-loaded', 'true');
-      }
-    }
-    cleanup();
+  const requestValue = (readOnly, onSuccess, onFailure) => {
+    const callbackName = `__moondriilCounter_${Date.now()}_${++attempt}`;
+    const request = document.createElement('script');
+    let finished = false;
+    const timeout = window.setTimeout(() => finish(false), 8500);
+    const finish = (success, response) => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(timeout);
+      request.remove();
+      try { delete window[callbackName]; }
+      catch (e) { window[callbackName] = undefined; }
+      if (success) onSuccess(response);
+      else onFailure();
+    };
+
+    window[callbackName] = response => {
+      if (renderValue(response)) finish(true, response);
+      else finish(false);
+    };
+    request.async = true;
+    const params = new URLSearchParams({ callback: callbackName });
+    if (readOnly) params.set('readOnly', 'true');
+    request.src = `https://counterapi.com/api/${encodeURIComponent(namespace)}/view/${encodeURIComponent(key)}?${params.toString()}`;
+    request.onerror = () => finish(false);
+    document.head.appendChild(request);
   };
 
-  request.async = true;
-  request.src = `https://counterapi.com/api/${encodeURIComponent(namespace)}/view/${encodeURIComponent(key)}?${params.toString()}`;
-  request.onerror = () => cleanup();
-  document.head.appendChild(request);
+  // On the deployed website, the first request adds one pageview.
+  // Local ZIP previews never increment the public total.
+  requestValue(isLocalPreview, () => {}, () => {
+    // If the pageview response is blocked or times out, try to retrieve the stored total
+    // without incrementing it a second time.
+    requestValue(true, () => {}, () => {
+      output.textContent = '—';
+      output.removeAttribute('data-loaded');
+      output.title = 'Compteur de visites momentanément indisponible';
+    });
+  });
 }
 
 function init() {
@@ -553,7 +727,7 @@ function init() {
     const homeGameCount=$('#homeGameCount'); if(homeGameCount)homeGameCount.textContent=Object.keys(games).length;
     $('#studioCount').textContent=studios.size;
     $('#genreCount').textContent=new Set(Object.values(games).map(genre)).size;
-    favSave(); applyStaticLanguage(); render();
+    favSave(); applyStaticLanguage(); render(); installAboutGameLinks();
   } catch(e) {
     grid.innerHTML=`<p>${esc(t('unavailableCatalog'))}</p>`;
     console.error(e);
@@ -592,7 +766,7 @@ function init() {
   };
   $('#studioExplore').onclick=openStudioModal;
   const languageToggle=$('#languageToggle');
-  if(languageToggle)languageToggle.onclick=()=>setLanguage(isEnglish()?'fr':'en');
+  if(languageToggle)languageToggle.onchange=()=>setLanguage(languageToggle.value);
   const featuredGameButton=$('#featuredGame');
   if(featuredGameButton)featuredGameButton.onclick=()=>openGame('Grand Theft Auto VI');
 }
