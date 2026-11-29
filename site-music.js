@@ -29,7 +29,7 @@
 
   let statusKey = 'gesture';
   let firstGestureHandled = false;
-  const currentCopy = () => I18N[document.documentElement.lang] || I18N.fr;
+  const currentCopy = () => I18N[document.documentElement.lang] || (window.MOONDRIIL_MUSIC_I18N && window.MOONDRIIL_MUSIC_I18N[document.documentElement.lang]) || I18N.fr;
   const text = (selector, value) => { const el = $(selector); if (el) el.textContent = value; };
 
   function updateStatus(key) {
@@ -68,7 +68,7 @@
 
   function startPlayback() {
     audio.loop = true;
-    audio.volume = volume ? Number(volume.value) : 0.15;
+    audio.volume = volume ? Number(volume.value) : 0.05;
     const attempt = audio.play();
     if (attempt && typeof attempt.then === 'function') {
       attempt.then(() => updatePlaybackUI()).catch((error) => {
@@ -86,9 +86,9 @@
   }
 
   audio.loop = true;
-  audio.volume = 0.15;
+  audio.volume = 0.05;
   if (volume) {
-    volume.value = '0.15';
+    volume.value = '0.05';
     volume.addEventListener('input', () => {
       audio.volume = Number(volume.value);
       if (volumeValue) volumeValue.textContent = `${Math.round(audio.volume * 100)} %`;

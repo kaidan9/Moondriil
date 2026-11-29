@@ -8,8 +8,8 @@
   window.addEventListener('resize', updateViewportGutter, { passive: true });
 })();
 
-const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar'];
-const LOCALE_TAGS = {fr:'fr-FR',en:'en-US',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar'};
+const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar','pl','cs','it','el','tr','gcf','hi','pt','vi','ga','gd','cy'];
+const LOCALE_TAGS = {fr:'fr-FR',en:'en-US',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar',pl:'pl-PL',cs:'cs-CZ',it:'it-IT',el:'el-GR',tr:'tr-TR',gcf:'fr-FR',hi:'hi-IN',pt:'pt-PT',vi:'vi-VN',ga:'ga-IE',gd:'gd-GB',cy:'cy-GB'};
 let games = {};
 let favorites = new Set(readFavorites());
 let filter = 'all', query = '', sort = 'alpha', list = false;
@@ -161,11 +161,77 @@ const ui = {
 };
 const t = key => (window.MOONDRIIL_I18N && window.MOONDRIIL_I18N[language] && window.MOONDRIIL_I18N[language][key]) || (ui[language] && ui[language][key]) || (ui.en && ui.en[key]) || key;
 
+const LANGUAGE_OPTIONS = [
+  {code:'fr',flagSrc:'assets/flags/fr.png',short:'FR',name:'Français'},
+  {code:'en',flagSrc:'assets/flags/en.png',short:'EN',name:'English'},
+  {code:'ko',flagSrc:'assets/flags/ko.png',short:'KO',name:'한국어'},
+  {code:'ja',flagSrc:'assets/flags/ja.png',short:'JA',name:'日本語'},
+  {code:'ru',flagSrc:'assets/flags/ru.png',short:'RU',name:'Русский'},
+  {code:'zh',flagSrc:'assets/flags/zh.png',short:'ZH',name:'中文'},
+  {code:'no',flagSrc:'assets/flags/no.png',short:'NO',name:'Norsk'},
+  {code:'ar',flagSrc:'assets/flags/ar.png',short:'AR',name:'العربية'},
+  {code:'pl',flagSrc:'assets/flags/pl.png',short:'PL',name:'Polski'},
+  {code:'cs',flagSrc:'assets/flags/cs.png',short:'CS',name:'Čeština'},
+  {code:'it',flagSrc:'assets/flags/it.png',short:'IT',name:'Italiano'},
+  {code:'el',flagSrc:'assets/flags/el.png',short:'EL',name:'Ελληνικά'},
+  {code:'tr',flagSrc:'assets/flags/tr.png',short:'TR',name:'Türkçe'},
+  {code:'gcf',flagSrc:'assets/flags/gcf.png',short:'GCF',name:'Kréyòl Gwadloup'},
+  {code:'hi',flagSrc:'assets/flags/hi.png',short:'HI',name:'हिन्दी'},
+  {code:'pt',flagSrc:'assets/flags/pt.png',short:'PT',name:'Português'},
+  {code:'vi',flagSrc:'assets/flags/vi.png',short:'VI',name:'Tiếng Việt'},
+  {code:'ga',flagSrc:'assets/flags/ga.png',short:'GA',name:'Gaeilge'},
+  {code:'gd',flagSrc:'assets/flags/gd.png',short:'GD',name:'Gàidhlig'},
+  {code:'cy',flagSrc:'assets/flags/cy.png',short:'CY',name:'Cymraeg'}
+];
+function syncLanguageButton() {
+  const button = $('#languageToggle');
+  const option = LANGUAGE_OPTIONS.find(item => item.code === language) || LANGUAGE_OPTIONS[0];
+  if (!button) return;
+  button.innerHTML = `<span class="language-current-flag" aria-hidden="true"><img src="${option.flagSrc}" alt=""></span><span class="language-current-label">${option.short}</span><span class="language-current-chevron" aria-hidden="true">⌄</span>`;
+  button.setAttribute('aria-label', `${t('chooseLanguage')}: ${option.name}`);
+  button.setAttribute('title', `${t('chooseLanguage')}: ${option.name}`);
+}
+function openLanguagePicker() {
+  const subtitle = ({
+    fr:'Choisissez la langue d’affichage de Moondriil.', en:'Choose the display language for Moondriil.',
+    ko:'Moondriil에서 사용할 언어를 선택하세요.', ja:'Moondriilの表示言語を選択してください。',
+    ru:'Выберите язык интерфейса Moondriil.', zh:'选择 Moondriil 的显示语言。',
+    no:'Velg visningsspråk for Moondriil.', ar:'اختر لغة عرض موقع Moondriil.',
+    pl:'Wybierz język wyświetlania Moondriil.', cs:'Vyberte jazyk zobrazení Moondriil.',
+    it:'Scegli la lingua di visualizzazione di Moondriil.', el:'Επιλέξτε τη γλώσσα εμφάνισης του Moondriil.',
+    tr:'Moondriil görüntüleme dilini seçin.', gcf:'Chwazi lang pou afiché Moondriil.', hi:'Moondriil की प्रदर्शन भाषा चुनें।'
+  })[language] || (window.MOONDRIIL_LANGUAGE_SUBTITLES && window.MOONDRIIL_LANGUAGE_SUBTITLES[language]) || 'Choose the display language.';
+  modalMode = 'languages';
+  activeGame = null;
+  $('#modalContent').innerHTML = `
+    <section class="language-dialog" dir="${language==='ar'?'rtl':'ltr'}">
+      <div class="language-dialog-kicker">✦ MOONDRIIL · LANGUES</div>
+      <h2>${esc(t('chooseLanguage'))}</h2>
+      <p>${esc(subtitle)}</p>
+      <div class="language-options-grid">
+        ${LANGUAGE_OPTIONS.map(item => `<button type="button" class="language-option ${item.code===language?'is-selected':''}" data-language-choice="${item.code}" aria-pressed="${item.code===language?'true':'false'}"><span class="language-option-flag" aria-hidden="true"><img src="${item.flagSrc}" alt="" loading="lazy"></span><span class="language-option-copy"><strong>${esc(item.name)}</strong><small>${item.short}</small></span>${item.code===language?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}
+      </div>
+      <div class="language-dialog-foot"><span>${({fr:'20 LANGUES',en:'20 LANGUAGES',ko:'20개 언어',ja:'20言語',ru:'20 ЯЗЫКОВ',zh:'20 种语言',no:'20 SPRÅK',ar:'20 لغة',pl:'20 JĘZYKÓW',cs:'20 JAZYKŮ',it:'20 LINGUE',el:'20 ΓΛΩΣΣΕΣ',tr:'20 DİL',gcf:'20 LANG',hi:'20 भाषाएँ',pt:'20 IDIOMAS',vi:'20 NGÔN NGỮ',ga:'20 TEANGA',gd:'20 CÀNAN',cy:'20 IAITH'})[language] || '20 LANGUAGES'}</span><span>MOONDRIIL ✦ KAIDAN</span></div>
+    </section>`;
+  $('#modal').hidden = false;
+  $('#languageToggle').setAttribute('aria-expanded','true');
+  document.body.style.overflow = 'hidden';
+  document.querySelectorAll('[data-language-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const next = button.dataset.languageChoice;
+      close();
+      setLanguage(next);
+    });
+  });
+  const selected = document.querySelector('[data-language-choice="'+language+'"]');
+  if (selected) selected.focus({preventScroll:true});
+}
+
 const genreTranslations = [
   ['AVENTURE NARRATIVE','NARRATIVE ADVENTURE'],['SIMULATION DE VIE','LIFE SIMULATION'],['JAPON MÉDIÉVAL','MEDIEVAL JAPAN'],
   ['CHINE ANCIENNE','ANCIENT CHINA'],['ACTION-RPG','ACTION RPG'],['TOUR PAR TOUR','TURN-BASED'],['MONDE OUVERT','OPEN WORLD'],
   ['ISOMÉTRIQUE','ISOMETRIC'],['NAPOLÉONIEN','NAPOLEONIC'],['HISTORIQUE','HISTORICAL'],['PIRATERIE','PIRACY'],
-  ['INFILTRATION','STEALTH'],['POLICIER','CRIME'],['CONSTRUCTION','BUILDING'],['ANTIQUITÉ','ANTIQUITY'],
+  ['MULTIJOUEUR ASYMÉTRIQUE','ASYMMETRIC MULTIPLAYER'],['CONSTRUCTION DE VILLES','CITY BUILDING'],['HORREUR','HORROR'],['SURVIE','SURVIVAL'],['GESTION','MANAGEMENT'],['INFILTRATION','STEALTH'],['POLICIER','CRIME'],['CONSTRUCTION','BUILDING'],['ANTIQUITÉ','ANTIQUITY'],
   ['MÉDIÉVALE','MEDIEVAL'],['MÉDIÉVAL','MEDIEVAL'],['STRATÉGIE','STRATEGY'],['AVENTURE','ADVENTURE'],['TACTIQUE','TACTICAL'],
   ['SIMULATION','SIMULATION'],['MYTHOLOGIE','MYTHOLOGY'],['FANTASY','FANTASY'],['WESTERN','WESTERN'],['ACTION','ACTION'],['RPG','RPG'],['RTS','RTS'],['SANDBOX','SANDBOX']
 ];
@@ -216,7 +282,7 @@ const remasterTranslations = {
   'Baldur’s Gate II: Enhanced Edition (2013).':'Baldur’s Gate II: Enhanced Edition (2013).'
 };
 const monthTranslations = {janvier:'January',février:'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July',août:'August',septembre:'September',octobre:'October',novembre:'November',décembre:'December'};
-const titleTranslations = {'Les Sims':'The Sims','Les Sims 2':'The Sims 2','Les Sims 3':'The Sims 3','Les Sims 4':'The Sims 4','Les Sims Médiéval':'The Sims Medieval'};
+const titleTranslations = {'Les Sims':'The Sims','Les Sims 2':'The Sims 2','Les Sims 3':'The Sims 3','Les Sims 4':'The Sims 4','Les Sims Médiéval':'The Sims Medieval','Pokémon Lune':'Pokémon Moon','Pokémon Diamant':'Pokémon Diamond','Pokémon Bouclier':'Pokémon Shield','Pokémon Émeraude':'Pokémon Emerald','Pokémon Rouge et Bleu':'Pokémon Red and Blue','Pokémon Jaune':'Pokémon Yellow','Pokémon Or et Argent':'Pokémon Gold and Silver','Pokémon Cristal':'Pokémon Crystal','Pokémon Rubis et Saphir':'Pokémon Ruby and Sapphire','Pokémon Rouge Feu et Vert Feuille':'Pokémon FireRed and LeafGreen','Pokémon Perle':'Pokémon Pearl','Pokémon Platine':'Pokémon Platinum','Pokémon Or HeartGold et Argent SoulSilver':'Pokémon HeartGold and SoulSilver','Pokémon Noir et Blanc':'Pokémon Black and White','Pokémon Noir 2 et Blanc 2':'Pokémon Black 2 and White 2','Pokémon X et Y':'Pokémon X and Y','Pokémon Rubis Oméga et Saphir Alpha':'Pokémon Omega Ruby and Alpha Sapphire','Pokémon Soleil':'Pokémon Sun','Pokémon Ultra-Soleil et Ultra-Lune':'Pokémon Ultra Sun and Ultra Moon','Pokémon Let’s Go, Pikachu! et Let’s Go, Évoli!':"Pokémon Let's Go, Pikachu! and Let's Go, Eevee!",'Pokémon Épée':'Pokémon Sword','Pokémon Diamant Étincelant et Perle Scintillante':'Pokémon Brilliant Diamond and Shining Pearl','Pokémon Légendes : Arceus':'Pokémon Legends: Arceus','Pokémon Écarlate et Violet':'Pokémon Scarlet and Violet','Pokémon Légendes : Z-A':'Pokémon Legends: Z-A'};
 
 function translateGenre(value) {
   let out = value || '';
@@ -279,18 +345,30 @@ function localizedGame(name, source) {
 }
 
 const GENRE_TERMS = {
-  ko:{'AVENTURE NARRATIVE':'내러티브 어드벤처','SIMULATION DE VIE':'생활 시뮬레이션','JAPON MÉDIÉVAL':'중세 일본','CHINE ANCIENNE':'고대 중국','ACTION-RPG':'액션 RPG','TOUR PAR TOUR':'턴제','MONDE OUVERT':'오픈 월드','ISOMÉTRIQUE':'아이소메트릭','NAPOLÉONIEN':'나폴레옹 시대','HISTORIQUE':'역사','PIRATERIE':'해적','INFILTRATION':'잠입','POLICIER':'범죄','CONSTRUCTION':'건설','ANTIQUITÉ':'고대','MÉDIÉVALE':'중세','MÉDIÉVAL':'중세','STRATÉGIE':'전략','AVENTURE':'어드벤처','TACTIQUE':'전술','SIMULATION':'시뮬레이션','MYTHOLOGIE':'신화','ACTION':'액션'},
-  ja:{'AVENTURE NARRATIVE':'ナラティブアドベンチャー','SIMULATION DE VIE':'ライフシミュレーション','JAPON MÉDIÉVAL':'中世日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'アクションRPG','TOUR PAR TOUR':'ターン制','MONDE OUVERT':'オープンワールド','ISOMÉTRIQUE':'アイソメトリック','NAPOLÉONIEN':'ナポレオン時代','HISTORIQUE':'歴史','PIRATERIE':'海賊','INFILTRATION':'ステルス','POLICIER':'犯罪','CONSTRUCTION':'建設','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世','MÉDIÉVAL':'中世','STRATÉGIE':'ストラテジー','AVENTURE':'アドベンチャー','TACTIQUE':'タクティカル','SIMULATION':'シミュレーション','MYTHOLOGIE':'神話','ACTION':'アクション'},
-  ru:{'AVENTURE NARRATIVE':'НАРРАТИВНОЕ ПРИКЛЮЧЕНИЕ','SIMULATION DE VIE':'СИМУЛЯТОР ЖИЗНИ','JAPON MÉDIÉVAL':'СРЕДНЕВЕКОВАЯ ЯПОНИЯ','CHINE ANCIENNE':'ДРЕВНИЙ КИТАЙ','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'ПОШАГОВАЯ','MONDE OUVERT':'ОТКРЫТЫЙ МИР','ISOMÉTRIQUE':'ИЗОМЕТРИЯ','NAPOLÉONIEN':'НАПОЛЕОНОВСКАЯ ЭПОХА','HISTORIQUE':'ИСТОРИЧЕСКАЯ','PIRATERIE':'ПИРАТСТВО','INFILTRATION':'СКРЫТНОСТЬ','POLICIER':'КРИМИНАЛ','CONSTRUCTION':'СТРОИТЕЛЬСТВО','ANTIQUITÉ':'АНТИЧНОСТЬ','MÉDIÉVALE':'СРЕДНЕВЕКОВАЯ','MÉDIÉVAL':'СРЕДНЕВЕКОВЫЙ','STRATÉGIE':'СТРАТЕГИЯ','AVENTURE':'ПРИКЛЮЧЕНИЕ','TACTIQUE':'ТАКТИЧЕСКАЯ','SIMULATION':'СИМУЛЯЦИЯ','MYTHOLOGIE':'МИФОЛОГИЯ','ACTION':'ЭКШЕН'},
-  zh:{'AVENTURE NARRATIVE':'叙事冒险','SIMULATION DE VIE':'生活模拟','JAPON MÉDIÉVAL':'中世纪日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'动作角色扮演','TOUR PAR TOUR':'回合制','MONDE OUVERT':'开放世界','ISOMÉTRIQUE':'等距视角','NAPOLÉONIEN':'拿破仑时代','HISTORIQUE':'历史','PIRATERIE':'海盗','INFILTRATION':'潜行','POLICIER':'犯罪','CONSTRUCTION':'建造','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世纪','MÉDIÉVAL':'中世纪','STRATÉGIE':'策略','AVENTURE':'冒险','TACTIQUE':'战术','SIMULATION':'模拟','MYTHOLOGIE':'神话','ACTION':'动作'},
-  no:{'AVENTURE NARRATIVE':'FORTELLENDE EVENTYR','SIMULATION DE VIE':'LIVSSIMULERING','JAPON MÉDIÉVAL':'MIDDELALDERSK JAPAN','CHINE ANCIENNE':'OLDTIDENS KINA','ACTION-RPG':'ACTION-RPG','TOUR PAR TOUR':'TURBASERT','MONDE OUVERT':'ÅPEN VERDEN','ISOMÉTRIQUE':'ISOMETRISK','NAPOLÉONIEN':'NAPOLEONSK','HISTORIQUE':'HISTORISK','PIRATERIE':'PIRATVIRKSOMHET','INFILTRATION':'SNIKE','POLICIER':'KRIMINAL','CONSTRUCTION':'BYGGING','ANTIQUITÉ':'ANTIKKEN','MÉDIÉVALE':'MIDDELALDERSK','MÉDIÉVAL':'MIDDELALDERSK','STRATÉGIE':'STRATEGI','AVENTURE':'EVENTYR','TACTIQUE':'TAKTISK','SIMULATION':'SIMULERING','MYTHOLOGIE':'MYTOLOGI','ACTION':'ACTION'},
-  ar:{'AVENTURE NARRATIVE':'مغامرة قصصية','SIMULATION DE VIE':'محاكاة الحياة','JAPON MÉDIÉVAL':'اليابان في العصور الوسطى','CHINE ANCIENNE':'الصين القديمة','ACTION-RPG':'أكشن وتقمص أدوار','TOUR PAR TOUR':'تناوب الأدوار','MONDE OUVERT':'عالم مفتوح','ISOMÉTRIQUE':'منظور متساوي القياس','NAPOLÉONIEN':'عصر نابليون','HISTORIQUE':'تاريخي','PIRATERIE':'قرصنة','INFILTRATION':'تسلل','POLICIER':'جريمة','CONSTRUCTION':'بناء','ANTIQUITÉ':'العصور القديمة','MÉDIÉVALE':'العصور الوسطى','MÉDIÉVAL':'العصور الوسطى','STRATÉGIE':'استراتيجية','AVENTURE':'مغامرة','TACTIQUE':'تكتيكي','SIMULATION':'محاكاة','MYTHOLOGIE':'أساطير','ACTION':'أكشن'}
+  ko:{'MULTIJOUEUR ASYMÉTRIQUE':'비대칭 멀티플레이어','CONSTRUCTION DE VILLES':'도시 건설','HORREUR':'공포','SURVIE':'생존','GESTION':'관리','AVENTURE NARRATIVE':'내러티브 어드벤처','SIMULATION DE VIE':'생활 시뮬레이션','JAPON MÉDIÉVAL':'중세 일본','CHINE ANCIENNE':'고대 중국','ACTION-RPG':'액션 RPG','TOUR PAR TOUR':'턴제','MONDE OUVERT':'오픈 월드','ISOMÉTRIQUE':'아이소메트릭','NAPOLÉONIEN':'나폴레옹 시대','HISTORIQUE':'역사','PIRATERIE':'해적','INFILTRATION':'잠입','POLICIER':'범죄','CONSTRUCTION':'건설','ANTIQUITÉ':'고대','MÉDIÉVALE':'중세','MÉDIÉVAL':'중세','STRATÉGIE':'전략','AVENTURE':'어드벤처','TACTIQUE':'전술','SIMULATION':'시뮬레이션','MYTHOLOGIE':'신화','ACTION':'액션'},
+  ja:{'MULTIJOUEUR ASYMÉTRIQUE':'非対称マルチプレイヤー','CONSTRUCTION DE VILLES':'都市建設','HORREUR':'ホラー','SURVIE':'サバイバル','GESTION':'運営','AVENTURE NARRATIVE':'ナラティブアドベンチャー','SIMULATION DE VIE':'ライフシミュレーション','JAPON MÉDIÉVAL':'中世日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'アクションRPG','TOUR PAR TOUR':'ターン制','MONDE OUVERT':'オープンワールド','ISOMÉTRIQUE':'アイソメトリック','NAPOLÉONIEN':'ナポレオン時代','HISTORIQUE':'歴史','PIRATERIE':'海賊','INFILTRATION':'ステルス','POLICIER':'犯罪','CONSTRUCTION':'建設','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世','MÉDIÉVAL':'中世','STRATÉGIE':'ストラテジー','AVENTURE':'アドベンチャー','TACTIQUE':'タクティカル','SIMULATION':'シミュレーション','MYTHOLOGIE':'神話','ACTION':'アクション'},
+  ru:{'MULTIJOUEUR ASYMÉTRIQUE':'АСИММЕТРИЧНЫЙ МУЛЬТИПЛЕЕР','CONSTRUCTION DE VILLES':'ГРАДОСТРОИТЕЛЬСТВО','HORREUR':'УЖАСЫ','SURVIE':'ВЫЖИВАНИЕ','GESTION':'УПРАВЛЕНИЕ','AVENTURE NARRATIVE':'НАРРАТИВНОЕ ПРИКЛЮЧЕНИЕ','SIMULATION DE VIE':'СИМУЛЯТОР ЖИЗНИ','JAPON MÉDIÉVAL':'СРЕДНЕВЕКОВАЯ ЯПОНИЯ','CHINE ANCIENNE':'ДРЕВНИЙ КИТАЙ','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'ПОШАГОВАЯ','MONDE OUVERT':'ОТКРЫТЫЙ МИР','ISOMÉTRIQUE':'ИЗОМЕТРИЯ','NAPOLÉONIEN':'НАПОЛЕОНОВСКАЯ ЭПОХА','HISTORIQUE':'ИСТОРИЧЕСКАЯ','PIRATERIE':'ПИРАТСТВО','INFILTRATION':'СКРЫТНОСТЬ','POLICIER':'КРИМИНАЛ','CONSTRUCTION':'СТРОИТЕЛЬСТВО','ANTIQUITÉ':'АНТИЧНОСТЬ','MÉDIÉVALE':'СРЕДНЕВЕКОВАЯ','MÉDIÉVAL':'СРЕДНЕВЕКОВЫЙ','STRATÉGIE':'СТРАТЕГИЯ','AVENTURE':'ПРИКЛЮЧЕНИЕ','TACTIQUE':'ТАКТИЧЕСКАЯ','SIMULATION':'СИМУЛЯЦИЯ','MYTHOLOGIE':'МИФОЛОГИЯ','ACTION':'ЭКШЕН'},
+  zh:{'MULTIJOUEUR ASYMÉTRIQUE':'非对称多人游戏','CONSTRUCTION DE VILLES':'城市建设','HORREUR':'恐怖','SURVIE':'生存','GESTION':'管理','AVENTURE NARRATIVE':'叙事冒险','SIMULATION DE VIE':'生活模拟','JAPON MÉDIÉVAL':'中世纪日本','CHINE ANCIENNE':'古代中国','ACTION-RPG':'动作角色扮演','TOUR PAR TOUR':'回合制','MONDE OUVERT':'开放世界','ISOMÉTRIQUE':'等距视角','NAPOLÉONIEN':'拿破仑时代','HISTORIQUE':'历史','PIRATERIE':'海盗','INFILTRATION':'潜行','POLICIER':'犯罪','CONSTRUCTION':'建造','ANTIQUITÉ':'古代','MÉDIÉVALE':'中世纪','MÉDIÉVAL':'中世纪','STRATÉGIE':'策略','AVENTURE':'冒险','TACTIQUE':'战术','SIMULATION':'模拟','MYTHOLOGIE':'神话','ACTION':'动作'},
+  no:{'MULTIJOUEUR ASYMÉTRIQUE':'ASYMMETRISK FLERSPILLER','CONSTRUCTION DE VILLES':'BYBYGGING','HORREUR':'SKREKK','SURVIE':'OVERLEVELSE','GESTION':'FORVALTNING','AVENTURE NARRATIVE':'FORTELLENDE EVENTYR','SIMULATION DE VIE':'LIVSSIMULERING','JAPON MÉDIÉVAL':'MIDDELALDERSK JAPAN','CHINE ANCIENNE':'OLDTIDENS KINA','ACTION-RPG':'ACTION-RPG','TOUR PAR TOUR':'TURBASERT','MONDE OUVERT':'ÅPEN VERDEN','ISOMÉTRIQUE':'ISOMETRISK','NAPOLÉONIEN':'NAPOLEONSK','HISTORIQUE':'HISTORISK','PIRATERIE':'PIRATVIRKSOMHET','INFILTRATION':'SNIKE','POLICIER':'KRIMINAL','CONSTRUCTION':'BYGGING','ANTIQUITÉ':'ANTIKKEN','MÉDIÉVALE':'MIDDELALDERSK','MÉDIÉVAL':'MIDDELALDERSK','STRATÉGIE':'STRATEGI','AVENTURE':'EVENTYR','TACTIQUE':'TAKTISK','SIMULATION':'SIMULERING','MYTHOLOGIE':'MYTOLOGI','ACTION':'ACTION'},
+  ar:{'MULTIJOUEUR ASYMÉTRIQUE':'لعب جماعي غير متكافئ','CONSTRUCTION DE VILLES':'بناء المدن','HORREUR':'رعب','SURVIE':'بقاء','GESTION':'إدارة','AVENTURE NARRATIVE':'مغامرة قصصية','SIMULATION DE VIE':'محاكاة الحياة','JAPON MÉDIÉVAL':'اليابان في العصور الوسطى','CHINE ANCIENNE':'الصين القديمة','ACTION-RPG':'أكشن وتقمص أدوار','TOUR PAR TOUR':'تناوب الأدوار','MONDE OUVERT':'عالم مفتوح','ISOMÉTRIQUE':'منظور متساوي القياس','NAPOLÉONIEN':'عصر نابليون','HISTORIQUE':'تاريخي','PIRATERIE':'قرصنة','INFILTRATION':'تسلل','POLICIER':'جريمة','CONSTRUCTION':'بناء','ANTIQUITÉ':'العصور القديمة','MÉDIÉVALE':'العصور الوسطى','MÉDIÉVAL':'العصور الوسطى','STRATÉGIE':'استراتيجية','AVENTURE':'مغامرة','TACTIQUE':'تكتيكي','SIMULATION':'محاكاة','MYTHOLOGIE':'أساطير','ACTION':'أكشن'},
+  pl:{'MULTIJOUEUR ASYMÉTRIQUE':'ASYMETRYCZNY MULTIPLAYER','CONSTRUCTION DE VILLES':'BUDOWANIE MIAST','HORREUR':'HORROR','SURVIE':'PRZETRWANIE','GESTION':'ZARZĄDZANIE','AVENTURE NARRATIVE':'PRZYGODA NARRACYJNA','SIMULATION DE VIE':'SYMULACJA ŻYCIA','JAPON MÉDIÉVAL':'ŚREDNIOWIECZNA JAPONIA','CHINE ANCIENNE':'STAROŻYTNE CHINY','ACTION-RPG':'AKCJA RPG','TOUR PAR TOUR':'TUROWA','MONDE OUVERT':'OTWARTY ŚWIAT','ISOMÉTRIQUE':'IZOMETRYCZNA','NAPOLÉONIEN':'EPOKA NAPOLEOŃSKA','HISTORIQUE':'HISTORYCZNA','PIRATERIE':'PIRACTWO','INFILTRATION':'SKRADANKA','POLICIER':'KRYMINALNA','CONSTRUCTION':'BUDOWANIE','ANTIQUITÉ':'STAROŻYTNOŚĆ','MÉDIÉVALE':'ŚREDNIOWIECZNA','MÉDIÉVAL':'ŚREDNIOWIECZNY','STRATÉGIE':'STRATEGIA','AVENTURE':'PRZYGODA','TACTIQUE':'TAKTYCZNA','SIMULATION':'SYMULACJA','MYTHOLOGIE':'MITOLOGIA','ACTION':'AKCJA'},
+  cs:{'MULTIJOUEUR ASYMÉTRIQUE':'ASYMETRICKÝ MULTIPLAYER','CONSTRUCTION DE VILLES':'BUDOVÁNÍ MĚST','HORREUR':'HOROR','SURVIE':'PŘEŽITÍ','GESTION':'SPRÁVA','AVENTURE NARRATIVE':'NARATIVNÍ DOBRODRUŽSTVÍ','SIMULATION DE VIE':'SIMULACE ŽIVOTA','JAPON MÉDIÉVAL':'STŘEDOVĚKÉ JAPONSKO','CHINE ANCIENNE':'STAROVĚKÁ ČÍNA','ACTION-RPG':'AKČNÍ RPG','TOUR PAR TOUR':'TAHOVÁ','MONDE OUVERT':'OTEVŘENÝ SVĚT','ISOMÉTRIQUE':'IZOMETRICKÁ','NAPOLÉONIEN':'NAPOLEONSKÁ','HISTORIQUE':'HISTORICKÁ','PIRATERIE':'PIRÁTSTVÍ','INFILTRATION':'PLÍŽENÍ','POLICIER':'KRIMI','CONSTRUCTION':'BUDOVÁNÍ','ANTIQUITÉ':'STAROVĚK','MÉDIÉVALE':'STŘEDOVĚKÁ','MÉDIÉVAL':'STŘEDOVĚKÝ','STRATÉGIE':'STRATEGIE','AVENTURE':'DOBRODRUŽSTVÍ','TACTIQUE':'TAKTICKÁ','SIMULATION':'SIMULACE','MYTHOLOGIE':'MYTOLOGIE','ACTION':'AKCE'},
+  it:{'MULTIJOUEUR ASYMÉTRIQUE':'MULTIGIOCATORE ASIMMETRICO','CONSTRUCTION DE VILLES':'COSTRUZIONE DI CITTÀ','HORREUR':'HORROR','SURVIE':'SOPRAVVIVENZA','GESTION':'GESTIONE','AVENTURE NARRATIVE':'AVVENTURA NARRATIVA','SIMULATION DE VIE':'SIMULAZIONE DI VITA','JAPON MÉDIÉVAL':'GIAPPONE MEDIEVALE','CHINE ANCIENNE':'CINA ANTICA','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'A TURNI','MONDE OUVERT':'MONDO APERTO','ISOMÉTRIQUE':'ISOMETRICO','NAPOLÉONIEN':'NAPOLEONICO','HISTORIQUE':'STORICO','PIRATERIE':'PIRATERIA','INFILTRATION':'INFILTRAZIONE','POLICIER':'POLIZIESCO','CONSTRUCTION':'COSTRUZIONE','ANTIQUITÉ':'ANTICHITÀ','MÉDIÉVALE':'MEDIEVALE','MÉDIÉVAL':'MEDIEVALE','STRATÉGIE':'STRATEGIA','AVENTURE':'AVVENTURA','TACTIQUE':'TATTICA','SIMULATION':'SIMULAZIONE','MYTHOLOGIE':'MITOLOGIA','ACTION':'AZIONE'},
+  el:{'MULTIJOUEUR ASYMÉTRIQUE':'ΑΣΥΜΜΕΤΡΟ ΠΟΛΛΑΠΛΩΝ ΠΑΙΚΤΩΝ','CONSTRUCTION DE VILLES':'ΟΙΚΟΔΟΜΗΣΗ ΠΟΛΕΩΝ','HORREUR':'ΤΡΟΜΟΥ','SURVIE':'ΕΠΙΒΙΩΣΗ','GESTION':'ΔΙΑΧΕΙΡΙΣΗ','AVENTURE NARRATIVE':'ΑΦΗΓΗΜΑΤΙΚΗ ΠΕΡΙΠΕΤΕΙΑ','SIMULATION DE VIE':'ΠΡΟΣΟΜΟΙΩΣΗ ΖΩΗΣ','JAPON MÉDIÉVAL':'ΜΕΣΑΙΩΝΙΚΗ ΙΑΠΩΝΙΑ','CHINE ANCIENNE':'ΑΡΧΑΙΑ ΚΙΝΑ','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'ΒΑΣΕΙ ΣΕΙΡΑΣ','MONDE OUVERT':'ΑΝΟΙΧΤΟΣ ΚΟΣΜΟΣ','ISOMÉTRIQUE':'ΙΣΟΜΕΤΡΙΚΟ','NAPOLÉONIEN':'ΝΑΠΟΛΕΟΝΤΕΙΑ ΕΠΟΧΗ','HISTORIQUE':'ΙΣΤΟΡΙΚΟ','PIRATERIE':'ΠΕΙΡΑΤΕΙΑ','INFILTRATION':'ΜΥΣΤΙΚΗ ΔΡΑΣΗ','POLICIER':'ΑΣΤΥΝΟΜΙΚΟ','CONSTRUCTION':'ΟΙΚΟΔΟΜΗΣΗ','ANTIQUITÉ':'ΑΡΧΑΙΟΤΗΤΑ','MÉDIÉVALE':'ΜΕΣΑΙΩΝΙΚΗ','MÉDIÉVAL':'ΜΕΣΑΙΩΝΙΚΟ','STRATÉGIE':'ΣΤΡΑΤΗΓΙΚΗ','AVENTURE':'ΠΕΡΙΠΕΤΕΙΑ','TACTIQUE':'ΤΑΚΤΙΚΗ','SIMULATION':'ΠΡΟΣΟΜΟΙΩΣΗ','MYTHOLOGIE':'ΜΥΘΟΛΟΓΙΑ','ACTION':'ΔΡΑΣΗ'},
+  tr:{'MULTIJOUEUR ASYMÉTRIQUE':'ASİMETRİK ÇOK OYUNCULU','CONSTRUCTION DE VILLES':'ŞEHİR KURMA','HORREUR':'KORKU','SURVIE':'HAYATTA KALMA','GESTION':'YÖNETİM','AVENTURE NARRATIVE':'ANLATIMLI MACERA','SIMULATION DE VIE':'YAŞAM SİMÜLASYONU','JAPON MÉDIÉVAL':'ORTA ÇAĞ JAPONYA','CHINE ANCIENNE':'ANTİK ÇİN','ACTION-RPG':'AKSİYON RPG','TOUR PAR TOUR':'SIRA TABANLI','MONDE OUVERT':'AÇIK DÜNYA','ISOMÉTRIQUE':'İZOMETRİK','NAPOLÉONIEN':'NAPOLYON DÖNEMİ','HISTORIQUE':'TARİHÎ','PIRATERIE':'KORSANLIK','INFILTRATION':'GİZLİLİK','POLICIER':'SUÇ','CONSTRUCTION':'İNŞA','ANTIQUITÉ':'ANTİK ÇAĞ','MÉDIÉVALE':'ORTA ÇAĞ','MÉDIÉVAL':'ORTA ÇAĞ','STRATÉGIE':'STRATEJİ','AVENTURE':'MACERA','TACTIQUE':'TAKTİK','SIMULATION':'SİMÜLASYON','MYTHOLOGIE':'MİTOLOJİ','ACTION':'AKSİYON'},
+  gcf:{'MULTIJOUEUR ASYMÉTRIQUE':'JWÉ ANPILÉ ASIMÉTRIK','CONSTRUCTION DE VILLES':'KONSTRIKSYON VIL','HORREUR':'LÉPÈ','SURVIE':'SIVIV','GESTION':'JESYON','AVENTURE NARRATIVE':'AVANTI NARATIF','SIMULATION DE VIE':'SIMILASYON LAVI','JAPON MÉDIÉVAL':'JAPON AN MOUVWAN LÉPÒK','CHINE ANCIENNE':'LACHIN ANSYEN','ACTION-RPG':'AKSYON RPG','TOUR PAR TOUR':'TOU PA TOU','MONDE OUVERT':'MOND OUVÈ','ISOMÉTRIQUE':'IZOMÉTRIK','NAPOLÉONIEN':'LÉPOK NAPOLÉON','HISTORIQUE':'ISTORIK','PIRATERIE':'PIRATRI','INFILTRATION':'AN KACHÈT','POLICIER':'POLISYÉ','CONSTRUCTION':'KONSTRIKSYON','ANTIQUITÉ':'LANTIKITÉ','MÉDIÉVALE':'MOUVWAN LÉPÒK','MÉDIÉVAL':'MOUVWAN LÉPÒK','STRATÉGIE':'STRATEJI','AVENTURE':'AVANTI','TACTIQUE':'TAKTIK','SIMULATION':'SIMILASYON','MYTHOLOGIE':'MITOLOJI','ACTION':'AKSYON'},
+  hi:{'MULTIJOUEUR ASYMÉTRIQUE':'असममित मल्टीप्लेयर','CONSTRUCTION DE VILLES':'शहर निर्माण','HORREUR':'हॉरर','SURVIE':'सर्वाइवल','GESTION':'प्रबंधन','AVENTURE NARRATIVE':'कथात्मक रोमांच','SIMULATION DE VIE':'जीवन सिमुलेशन','JAPON MÉDIÉVAL':'मध्यकालीन जापान','CHINE ANCIENNE':'प्राचीन चीन','ACTION-RPG':'एक्शन RPG','TOUR PAR TOUR':'बारी-आधारित','MONDE OUVERT':'खुली दुनिया','ISOMÉTRIQUE':'आइसोमेट्रिक','NAPOLÉONIEN':'नेपोलियन युग','HISTORIQUE':'ऐतिहासिक','PIRATERIE':'समुद्री डकैती','INFILTRATION':'चुपके से आगे बढ़ना','POLICIER':'अपराध','CONSTRUCTION':'निर्माण','ANTIQUITÉ':'प्राचीन काल','MÉDIÉVALE':'मध्यकालीन','MÉDIÉVAL':'मध्यकालीन','STRATÉGIE':'रणनीति','AVENTURE':'रोमांच','TACTIQUE':'रणनीतिक','SIMULATION':'सिमुलेशन','MYTHOLOGIE':'पौराणिक कथा','ACTION':'एक्शन'},
+  pt:{'MULTIJOUEUR ASYMÉTRIQUE':'MULTIJOGADOR ASSIMÉTRICO','CONSTRUCTION DE VILLES':'CONSTRUÇÃO DE CIDADES','HORREUR':'TERROR','SURVIE':'SOBREVIVÊNCIA','GESTION':'GESTÃO','AVENTURE NARRATIVE':'AVENTURA NARRATIVA','SIMULATION DE VIE':'SIMULAÇÃO DE VIDA','JAPON MÉDIÉVAL':'JAPÃO MEDIEVAL','CHINE ANCIENNE':'CHINA ANTIGA','ACTION-RPG':'ACTION RPG','TOUR PAR TOUR':'POR TURNOS','MONDE OUVERT':'MUNDO ABERTO','ISOMÉTRIQUE':'ISOMÉTRICO','NAPOLÉONIEN':'NAPOLEÓNICO','HISTORIQUE':'HISTÓRICO','PIRATERIE':'PIRATARIA','INFILTRATION':'FURTIVIDADE','POLICIER':'CRIME','CONSTRUCTION':'CONSTRUÇÃO','ANTIQUITÉ':'ANTIGUIDADE','MÉDIÉVALE':'MEDIEVAL','MÉDIÉVAL':'MEDIEVAL','STRATÉGIE':'ESTRATÉGIA','AVENTURE':'AVENTURA','TACTIQUE':'TÁTICO','SIMULATION':'SIMULAÇÃO','MYTHOLOGIE':'MITOLOGIA','ACTION':'AÇÃO'},
+  vi:{'MULTIJOUEUR ASYMÉTRIQUE':'NHIỀU NGƯỜI CHƠI BẤT ĐỐI XỨNG','CONSTRUCTION DE VILLES':'XÂY DỰNG THÀNH PHỐ','HORREUR':'KINH DỊ','SURVIE':'SINH TỒN','GESTION':'QUẢN LÝ','AVENTURE NARRATIVE':'PHIÊU LƯU THEO CỐT TRUYỆN','SIMULATION DE VIE':'MÔ PHỎNG CUỘC SỐNG','JAPON MÉDIÉVAL':'NHẬT BẢN THỜI TRUNG CỔ','CHINE ANCIENNE':'TRUNG HOA CỔ ĐẠI','ACTION-RPG':'NHẬP VAI HÀNH ĐỘNG','TOUR PAR TOUR':'THEO LƯỢT','MONDE OUVERT':'THẾ GIỚI MỞ','ISOMÉTRIQUE':'GÓC NHÌN ĐẲNG PHỐI','NAPOLÉONIEN':'THỜI KỲ NAPOLÉON','HISTORIQUE':'LỊCH SỬ','PIRATERIE':'CƯỚP BIỂN','INFILTRATION':'LÉN LÚT','POLICIER':'HÌNH SỰ','CONSTRUCTION':'XÂY DỰNG','ANTIQUITÉ':'CỔ ĐẠI','MÉDIÉVALE':'TRUNG CỔ','MÉDIÉVAL':'TRUNG CỔ','STRATÉGIE':'CHIẾN LƯỢC','AVENTURE':'PHIÊU LƯU','TACTIQUE':'CHIẾN THUẬT','SIMULATION':'MÔ PHỎNG','MYTHOLOGIE':'THẦN THOẠI','ACTION':'HÀNH ĐỘNG'},
+  ga:{'MULTIJOUEUR ASYMÉTRIQUE':'IL-IMREOIR NEAMHSHIMÉADRACH','CONSTRUCTION DE VILLES':'TÓGÁIL CATHRACHA','HORREUR':'UAFÁS','SURVIE':'MARTHANAS','GESTION':'BAINISTÍOCHT','AVENTURE NARRATIVE':'EACHTRA INSINTE','SIMULATION DE VIE':'INSAMHLADH SAOIL','JAPON MÉDIÉVAL':'AN tSEAPÁIN MHEÁNAOISEACH','CHINE ANCIENNE':'AN tSÍN ÁRSA','ACTION-RPG':'RPG GNÍOMHAÍOCHTA','TOUR PAR TOUR':'BUNAITHE AR SHEALANNA','MONDE OUVERT':'DOMHAN OSCAILTE','ISOMÉTRIQUE':'ISEAMÉADRACH','NAPOLÉONIEN':'RÉ NAPOLÉON','HISTORIQUE':'STAIRIÚIL','PIRATERIE':'PÍORÁIDEACHT','INFILTRATION':'INSÍOTHLÚ','POLICIER':'COIRIÚIL','CONSTRUCTION':'TÓGÁIL','ANTIQUITÉ':'SEANIARSMAÍ','MÉDIÉVALE':'MEÁNAOISEACH','MÉDIÉVAL':'MEÁNAOISEACH','STRATÉGIE':'STRAITÉIS','AVENTURE':'EACHTRA','TACTIQUE':'OIRBHEARTAÍOCHT','SIMULATION':'INSAMHLÁDH','MYTHOLOGIE':'MIOTASEOLAÍOCHT','ACTION':'GNÍOMH'},
+  gd:{'MULTIJOUEUR ASYMÉTRIQUE':'IOMA-CHLUICHE NEO-CHOTHROMACH','CONSTRUCTION DE VILLES':'TOGAIL BHAILTE','HORREUR':'UABHAS','SURVIE':'MAIRSINN','GESTION':'STIÙIREADH','AVENTURE NARRATIVE':'DÀN-THURAS AITHRISEACH','SIMULATION DE VIE':'SAMHLACHADH BEATHA','JAPON MÉDIÉVAL':'IAPAN NAM MEADHAN-AOISEAN','CHINE ANCIENNE':'SÌONA ÀRSAIDH','ACTION-RPG':'RPG GNÌOMH','TOUR PAR TOUR':'STÈIDHICHTE AIR CUAIRTEAN','MONDE OUVERT':'SAOGHAL FOSGAILTE','ISOMÉTRIQUE':'ISOIMEATRACH','NAPOLÉONIEN':'LINN NAPOLEON','HISTORIQUE':'EACHDRAIDHEIL','PIRATERIE':'SPÙINNEADAIREACHD','INFILTRATION':'SÀTHADH','POLICIER':'EUCOIR','CONSTRUCTION':'TOGAIL','ANTIQUITÉ':'ÀRSAIDHEACHD','MÉDIÉVALE':'MEADHAN-AOISEIL','MÉDIÉVAL':'MEADHAN-AOISEIL','STRATÉGIE':'RO-INNLEACHD','AVENTURE':'DÀN-THURAS','TACTIQUE':'INNLEACHDACH','SIMULATION':'SAMHLACHADH','MYTHOLOGIE':'MIOTAS-EÒLAS','ACTION':'GNÌOMH'},
+  cy:{'MULTIJOUEUR ASYMÉTRIQUE':'AML-CHWARAEWR ANGHYMESUR','CONSTRUCTION DE VILLES':'ADEILADU DINASOEDD','HORREUR':'ARSWYD','SURVIE':'GOROESI','GESTION':'RHEOLI','AVENTURE NARRATIVE':'ANTUR NARATIF','SIMULATION DE VIE':'EFELYCHU BYWYD','JAPON MÉDIÉVAL':'JAPAN YR OESOEDD CANOL','CHINE ANCIENNE':'CHINA HYNAFOL','ACTION-RPG':'RPG GWEITHREDU','TOUR PAR TOUR':'SEILIEDIG AR DROEON','MONDE OUVERT':'BYD AGORED','ISOMÉTRIQUE':'ISOMETRIG','NAPOLÉONIEN':'CYFNOD NAPOLEON','HISTORIQUE':'HANESYDDOL','PIRATERIE':'MÔR-LADRAD','INFILTRATION':'LLECHWRAIDD','POLICIER':'TROSEDD','CONSTRUCTION':'ADEILADU','ANTIQUITÉ':'HYNAFIAETH','MÉDIÉVALE':'CANOL OESOL','MÉDIÉVAL':'CANOL OESOL','STRATÉGIE':'STRATEGAETH','AVENTURE':'ANTUR','TACTIQUE':'TACTEGOL','SIMULATION':'EFELYCHU','MYTHOLOGIE':'MYTHOLEG','ACTION':'GWEITHREDU'}
 };
 const FRENCH_MONTH_NUMBERS = {janvier:1,février:2,mars:3,avril:4,mai:5,juin:6,juillet:7,août:8,septembre:9,octobre:10,novembre:11,décembre:12};
 function localizedGameDate(value) {
   if (!value) return '';
   if (value === 'À déterminer') return t('unknownDate');
-  if (value === 'À confirmer') return language === 'no' ? 'Må bekreftes' : language === 'ru' ? 'Требует подтверждения' : language === 'zh' ? '待确认' : language === 'ja' ? '要確認' : language === 'ko' ? '확인 예정' : 'غير مؤكد';
+  if (value === 'À confirmer') return ({no:'Må bekreftes',ru:'Требует подтверждения',zh:'待确认',ja:'要確認',ko:'확인 예정',pl:'Do potwierdzenia',cs:'Bude potvrzeno',it:'Da confermare',el:'Προς επιβεβαίωση',tr:'Doğrulanacak',gcf:'Poko konfirmé',hi:'पुष्टि होना बाकी है',pt:'A confirmar',vi:'Chưa xác nhận',ga:'Le deimhniú',gd:'Ri dhearbhadh',cy:'I’w gadarnhau'})[language] || 'غير مؤكد';
   const match = String(value).match(/^(\d{1,2})\s+([\p{L}]+)\s+(\d{4})/u);
   if (!match) return String(value).replace(/\(accès anticipé\)/i, `(${t('earlyAccess')})`);
   const month = FRENCH_MONTH_NUMBERS[match[2].toLowerCase()];
@@ -307,7 +385,7 @@ function localizedStructuredGame(name, source) {
   });
   const date = localizedGameDate(source.date || '');
   const platforms = String(source.support || '').split(';').map(x=>x.trim()).filter(Boolean).map(x=>x.toLowerCase()==='consoles'?t('platformConsoles'):x==='Plateformes à confirmer'?t('platformsToConfirm'):x).join('; ');
-  const remasters = remasterTranslations[source.remasters] || source.remasters || t('noRemaster');
+  const remasters = remasterTranslations[source.remasters] || (language === 'fr' ? source.remasters : t('noRemaster')) || t('noRemaster');
   const template = t('descriptionTemplate');
   const description = String(template).replace(/\{(name|license|genre|creator|development|date|platforms)\}/g, (_, key) => ({
     name:gameTitle(name), license:source.license || name, genre:genreText.toLowerCase(), creator:source.creator || t('unknownCreator'),
@@ -348,6 +426,7 @@ function formatResultCount(count) {
   if (language==='ru') { const mod10=count%10, mod100=count%100; const noun=(mod10===1 && mod100!==11)?'игра':(mod10>=2 && mod10<=4 && !(mod100>=12 && mod100<=14))?'игры':'игр'; return `${count} ${noun} в подборке`; }
   if (language==='zh') return `已选择 ${count} 个作品`;
   if (language==='no') return `${count} spill i utvalget`;
+  if (language !== 'ar') return `${count} ${t('selectedWorks')}`;
   return `${count} لعبة في المجموعة`;
 }
 
@@ -411,9 +490,6 @@ function openGame(name) {
   modalMode = 'game';
   const g = localizedGame(name,source);
   const displayName = g.displayName;
-  const googleLink = g.wallpaperSearch || ('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(displayName + ' game scenery wallpaper 4K'));
-  const sourceLink = g.wallpaperSource || googleLink;
-  const sourceText = g.wallpaperSource ? t('visualSource') : t('findWallpaper');
   const details = [
     [t('releaseDate'),g.date,'◷'],[t('studio'),g.studio,'✧'],[t('creation'),g.creator,'✦'],[t('development'),g.development,'⌁'],
     [t('platforms'),g.support,'▣'],[t('editions'),g.remasters,'◇'],[t('sales'),g.sales,'↗'],[t('price'),g.price,'¤']
@@ -426,8 +502,6 @@ function openGame(name) {
     <div class="detail-hero-main"><img class="detail-cover" src="${esc(g.image)}" alt="${esc(t('cover'))} ${esc(displayName)}"><div class="detail-titleblock">
      <div class="detail-kicker">${esc(g.license||t('videoGame'))}</div><h2>${esc(displayName)}</h2>
      <div class="detail-subline"><span>${esc(g.genre||'')}</span><i></i><span>${esc(g.date||t('unknownDate'))}</span></div>
-     <div class="detail-image-links"><a class="detail-source" href="${esc(sourceLink)}" target="_blank" rel="noopener noreferrer">${esc(sourceText)} <b>↗</b></a><a class="detail-google" href="${esc(googleLink)}" target="_blank" rel="noopener noreferrer">${esc(t('otherImages'))} <b>↗</b></a></div>
-     <small class="detail-credit">${esc(g.wallpaperCredit||t('collectionVisual'))}</small>
     </div></div><div class="detail-hero-bottom"><span>${esc(t('oneWork'))}</span><span>✧</span></div>
    </section>
    <section class="detail-content">
@@ -496,7 +570,7 @@ function openSupportModal() {
   $('#modal').hidden = false;
   document.body.style.overflow = 'hidden';
 }
-function close() { $('#modal').hidden=true; document.body.style.overflow=''; modalMode=null; activeGame=null; }
+function close() { $('#modal').hidden=true; document.body.style.overflow=''; modalMode=null; activeGame=null; const languageButton=$('#languageToggle'); if(languageButton)languageButton.setAttribute('aria-expanded','false'); }
 function toggle(name) { favorites.has(name) ? favorites.delete(name) : favorites.add(name); favSave(); render(); }
 
 function setText(selector,value) { const el=$(selector); if(el) el.textContent=value; }
@@ -525,7 +599,19 @@ function applyStaticLanguage() {
     ru:['Moondriil — GTA VI, проекты и архив видеоигр','Moondriil — материалы о Grand Theft Auto VI, независимых проектах и коллекции видеоигр.'],
     zh:['Moondriil — GTA VI、项目与电子游戏档案','Moondriil — 关于 Grand Theft Auto VI、独立项目和电子游戏收藏的专题。'],
     no:['Moondriil — GTA VI, prosjekter og spillarkiv','Moondriil — En samling om Grand Theft Auto VI, uavhengige prosjekter og videospill.'],
-    ar:['Moondriil — GTA VI والمشاريع وأرشيف ألعاب الفيديو','Moondriil — ملف حول Grand Theft Auto VI والمشاريع المستقلة ومجموعة ألعاب الفيديو.']
+    ar:['Moondriil — GTA VI والمشاريع وأرشيف ألعاب الفيديو','Moondriil — ملف حول Grand Theft Auto VI والمشاريع المستقلة ومجموعة ألعاب الفيديو.'],
+    pl:['Moondriil — GTA VI, projekty i archiwum gier wideo','Moondriil — specjalny dział o Grand Theft Auto VI, niezależnych projektach i kolekcji gier wideo.'],
+    cs:['Moondriil — GTA VI, projekty a videoherní archiv','Moondriil — přehled Grand Theft Auto VI, nezávislých projektů a sbírky videoher.'],
+    it:['Moondriil — GTA VI, progetti e archivio videoludico','Moondriil — uno speciale su Grand Theft Auto VI, progetti indipendenti e una collezione di videogiochi.'],
+    el:['Moondriil — GTA VI, έργα και αρχείο βιντεοπαιχνιδιών','Moondriil — αφιέρωμα στο Grand Theft Auto VI, σε ανεξάρτητα έργα και σε μια συλλογή βιντεοπαιχνιδιών.'],
+    tr:['Moondriil — GTA VI, projeler ve video oyunu arşivi','Moondriil — Grand Theft Auto VI, bağımsız projeler ve video oyunu koleksiyonu üzerine özel içerik.'],
+    gcf:['Moondriil — GTA VI, pwojé é achiv jé vidéo','Moondriil — on dosyé asi Grand Theft Auto VI, pwojé endépandan é on koleksyon jé vidéo.'],
+    hi:['Moondriil — GTA VI, प्रोजेक्ट और वीडियो गेम संग्रह','Moondriil — Grand Theft Auto VI, स्वतंत्र प्रोजेक्ट और वीडियो गेम संग्रह पर एक विशेष प्रस्तुति।'],
+    pt:['Moondriil — GTA VI, projetos e arquivo de videojogos','Moondriil — Um espaço dedicado a Grand Theft Auto VI, projetos independentes e uma coleção de videojogos.'],
+    vi:['Moondriil — GTA VI, dự án và kho trò chơi điện tử','Moondriil — Chuyên trang về Grand Theft Auto VI, các dự án độc lập và bộ sưu tập trò chơi điện tử.'],
+    ga:['Moondriil — GTA VI, tionscadail agus cartlann cluichí','Moondriil — Ábhar faoi Grand Theft Auto VI, tionscadail neamhspleácha agus bailiúchán cluichí.'],
+    gd:['Moondriil — GTA VI, pròiseactan agus tasglann gheamannan','Moondriil — Duilleag mu Grand Theft Auto VI, pròiseactan neo-eisimeileach agus cruinneachadh gheamannan.'],
+    cy:['Moondriil — GTA VI, prosiectau ac archif gemau fideo','Moondriil — Tudalen am Grand Theft Auto VI, prosiectau annibynnol a chasgliad gemau fideo.']
   }[language] || ['Moondriil','Moondriil'];
   document.title = seo[0];
   const meta = document.querySelector('meta[name="description"]');
@@ -544,8 +630,7 @@ function applyStaticLanguage() {
   setText('.top-nav a[data-open-library]',t('library'));
   setText('.top-nav a[href="#projets"]',t('projects'));
   setHTML('.support-link','<span aria-hidden="true">♡</span> '+esc(t('donate')));
-  const langBtn=$('#languageToggle');
-  if(langBtn){langBtn.value=language;langBtn.setAttribute('aria-label',language==='fr'?'Choisir la langue':t('chooseLanguage'));langBtn.setAttribute('title',language==='fr'?'Choisir la langue':t('chooseLanguage'));}
+  syncLanguageButton();
   const visitCounter=$('#visitCounter');
   const visitLabel=$('#visitCounterLabel');
   if(visitLabel)visitLabel.textContent=t('visits');
@@ -663,6 +748,7 @@ function installAboutGameLinks() {
     'red dead redemption ii': 'Red Dead Redemption 2',
     'assassin s creed unity': 'Assassin’s Creed Unity',
     'assassin s creed odyssey': 'Assassin’s Creed Odyssey',
+    'anno 117': 'Anno 117: Pax Romana',
     'assassin s creed syndicate': 'Assassin’s Creed Syndicate',
     'assassin s creed valhalla': 'Assassin’s Creed Valhalla',
     'the sims 3': 'Les Sims 3',
@@ -814,7 +900,7 @@ function init() {
   };
   $('#studioExplore').onclick=openStudioModal;
   const languageToggle=$('#languageToggle');
-  if(languageToggle)languageToggle.onchange=()=>setLanguage(languageToggle.value);
+  if(languageToggle)languageToggle.addEventListener('click',openLanguagePicker);
   const featuredGameButton=$('#featuredGame');
   if(featuredGameButton)featuredGameButton.onclick=()=>openGame('Grand Theft Auto VI');
 }

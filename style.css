@@ -2718,3 +2718,44 @@ body{position:relative;}
 @media(prefers-reduced-motion:reduce){.support-option,.gta-footer button.footer-support,.topbar nav.top-nav button.support-link{transition:none;}}
 
 :root{--scrollbar-gutter-half:0px;}
+
+/* Prise en charge typographique des nouvelles langues */
+.language-switch{width:156px}
+html:lang(hi),html:lang(hi) body{font-family:'DM Sans','Noto Sans Devanagari',sans-serif}
+html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3{font-family:'Noto Sans Devanagari',sans-serif}
+html:lang(el),html:lang(el) body{font-family:'DM Sans','Noto Sans Greek',sans-serif}
+html:lang(el) h1,html:lang(el) h2,html:lang(el) h3{font-family:'Noto Sans Greek','Cormorant Garamond',serif}
+
+/* Sélecteur élargi pour les libellés natifs, avec adaptation compacte sur mobile */
+@media(min-width:761px){.topbar>.language-switch{flex:0 0 148px;width:148px}}
+@media(max-width:760px){.topbar>.language-switch{flex:0 0 100px;width:100px}}
+
+/* Sélecteur de langues compact avec fenêtre dédiée */
+.topbar>.language-switch{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;flex:0 0 94px!important;width:94px!important;min-width:94px;height:36px;margin:0;padding:0 10px;border:1px solid rgba(221,174,233,.42);border-radius:7px;background:linear-gradient(135deg,#251634,#171126);color:#f3d9ff;font:700 10px 'DM Sans',sans-serif;letter-spacing:.35px;cursor:pointer;box-shadow:0 0 13px rgba(181,105,227,.13),inset 0 0 12px rgba(211,128,255,.07);transition:border-color .2s,box-shadow .2s,transform .2s}
+.topbar>.language-switch:hover,.topbar>.language-switch[aria-expanded="true"]{border-color:#e3a9ff;box-shadow:0 0 12px rgba(211,128,255,.34),0 0 24px rgba(115,170,255,.14);transform:translateY(-1px)}
+.language-current-flag{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;line-height:1}.language-current-flag img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}.language-current-label{font-size:10px;font-weight:800}.language-current-chevron{font-size:13px;color:#dfbaff;margin-left:auto}
+#modal:has(.language-dialog) .modal{width:min(600px,94vw);max-height:88vh;border-radius:15px;background:radial-gradient(circle at 85% 0%,rgba(145,91,191,.2),transparent 40%),linear-gradient(155deg,#1a1027,#100b1b);border:1px solid rgba(199,151,231,.42);box-shadow:0 28px 90px #000b,0 0 44px rgba(131,76,176,.2)}
+#modal:has(.language-dialog) .modal-close{background:#21132f;border-color:#a47cc4;color:#f3ddff}
+.language-dialog{padding:36px 34px 25px}.language-dialog-kicker{font-size:9px;font-weight:800;letter-spacing:2.2px;color:#c69be7}.language-dialog h2{margin:11px 45px 5px 0;font:600 34px 'Cormorant Garamond',serif;color:#f6edf9}.language-dialog p{margin:0 0 22px;color:#b9a9c7;font-size:12px;line-height:1.6}
+.language-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.language-option{min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 10px;border:1px solid rgba(194,164,226,.17);border-radius:8px;background:rgba(34,22,49,.78);color:#eadff2;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}.language-option:hover{background:#342044;border-color:#b98cda;transform:translateY(-1px)}.language-option.is-selected{border-color:#ca9bea;background:linear-gradient(135deg,rgba(142,91,181,.28),rgba(67,47,105,.26));box-shadow:0 0 16px rgba(184,123,225,.13)}.language-option-flag{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px}.language-option-flag img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.42))}.language-option-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.language-option-copy strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.language-option-copy small{font-size:8px;letter-spacing:1px;color:#a998b8}.language-option>i{margin-left:auto;color:#d4a9f1;font-style:normal;font-size:12px}.language-dialog-foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:13px;border-top:1px solid rgba(194,164,226,.15);font-size:8px;font-weight:700;letter-spacing:1.5px;color:#8f7c9f}
+html[dir="rtl"] .language-dialog h2{margin:11px 0 5px 45px}html[dir="rtl"] .language-option{text-align:right}html[dir="rtl"] .language-option>i{margin-left:0;margin-right:auto}
+@media(max-width:650px){.topbar>.language-switch{width:83px!important;min-width:83px;flex-basis:83px!important;height:33px;padding:0 7px}.language-dialog{padding:31px 16px 18px}.language-dialog h2{font-size:29px}.language-options-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.language-option{padding:9px 8px;gap:7px}.language-option-flag{width:26px;height:26px;flex-basis:26px}.language-option-copy strong{font-size:10px}.language-dialog-foot{font-size:7px}}
+
+
+/* Fond fourni par Kaidan : image réservée au cadre « Les archives Moondriil ». */
+.home-library-promo{
+  background:
+    linear-gradient(90deg,rgba(7,10,20,.91) 0%,rgba(7,10,20,.82) 42%,rgba(7,10,20,.60) 100%),
+    linear-gradient(0deg,rgba(6,7,15,.55),rgba(6,7,15,.20)),
+    url("assets/brand/moondriil-archives-cybercity.webp") center 48% / cover no-repeat !important;
+  border-color:rgba(143,135,255,.42);
+  box-shadow:0 22px 65px rgba(0,0,0,.38),0 0 28px rgba(65,145,255,.11),inset 0 1px rgba(255,255,255,.08);
+}
+.home-library-promo:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,rgba(22,34,72,.12),transparent 44%,rgba(255,52,115,.10));
+}
+.home-library-promo .home-library-copy,.home-library-promo .home-library-explore{z-index:1}
+@media(max-width:760px){
+  .home-library-promo{background-position:54% center!important;background-image:linear-gradient(90deg,rgba(7,10,20,.92),rgba(7,10,20,.76)),linear-gradient(0deg,rgba(6,7,15,.52),rgba(6,7,15,.25)),url("assets/brand/moondriil-archives-cybercity.webp")!important}
+}

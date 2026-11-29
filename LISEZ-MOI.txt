@@ -43,7 +43,7 @@ Le service est public et sans compte requis. Le total dépend de la disponibilit
 
 MISE À JOUR — INTERFACE MULTILINGUE
 ----------------------------------
-Le sélecteur de langue situé dans la barre supérieure propose désormais :
+Le sélecteur de langue situé dans la barre supérieure propose désormais 15 langues :
 - Français (langue par défaut)
 - English
 - 한국어 (coréen)
@@ -52,23 +52,58 @@ Le sélecteur de langue situé dans la barre supérieure propose désormais :
 - 中文 (chinois simplifié)
 - Norsk (norvégien bokmål)
 - العربية (arabe, affichage de droite à gauche)
+- Polski (polonais)
+- Čeština (tchèque)
+- Italiano (italien)
+- Ελληνικά (grec)
+- Türkçe (turc)
+- Kréyòl Gwadloup (créole guadeloupéen)
+- हिन्दी (hindi, interprétation de la demande « indien »)
 
-Le français est utilisé par défaut lors de la première visite. Le choix effectué dans le sélecteur est mémorisé localement dans le navigateur. Les textes de l'interface, les projets, les catégories et les fiches de jeux sont adaptés à la langue choisie. Les noms officiels des jeux, studios, plateformes et technologies restent inchangés lorsqu'ils constituent des noms propres.
+Le français est utilisé par défaut lors de la première visite. Le choix effectué dans le sélecteur est mémorisé localement dans le navigateur. Les textes de l'interface, les projets, les catégories, les fenêtres À propos et Don, le lecteur musical et les fiches de jeux sont adaptés à la langue choisie. Les noms officiels des jeux, studios, plateformes et technologies restent inchangés lorsqu'ils constituent des noms propres.
 
-Le fichier locales.js contient les traductions de l'interface. Il doit rester dans le même dossier que index.html et script.js.
+Les traductions principales sont réparties entre locales.js, additional-languages-i18n.js, about-i18n.js, support-modal-i18n.js et site-music.js. Tous ces fichiers doivent rester dans le même dossier que index.html et script.js.
 
 
 
 Le logo Proton Mail fourni par Kaidan est utilisé dans le lien e-mail de la rubrique À propos.
 
-Musique du site : le fichier assets/audio/mine-suite.mp3 est lu en boucle. Le volume initial est réglé à 15 %. Certains navigateurs exigent une première interaction avant d’autoriser le son.
+Musique du site : le fichier assets/audio/mine-suite.mp3 est lu en boucle. Le volume initial est réglé à 5 %. Certains navigateurs exigent une première interaction avant d’autoriser le son.
 
 
-MISE À JOUR — LYS ET DESIGN COSMIQUE
------------------------------------
-- LYS est présenté comme le sixième projet, avec un lien direct vers https://kaidan9.github.io/Lys/#accueil.
-- Le bouton Tipeee renvoie vers https://fr.tipeee.com/soutenir-lys pour soutenir LYS et Moondriil.
-- La rubrique projets compte onze fiches ; la dernière carte est centrée sur grand écran.
-- Le panneau d’avertissement partage la largeur de la grille des projets et reste placé au-dessus des fiches.
-- L’accueil et la rubrique projets utilisent des halos dégradés animés lentement et des étoiles discrètes. Les animations respectent la préférence système de réduction des mouvements.
-- Les textes du nouveau projet et les liens de soutien sont intégrés aux huit langues du site.
+MISE À JOUR — ESPACE DE SOUTIEN ET DESIGN COSMIQUE
+---------------------------------------------------
+- LYS n'est pas une fiche de projet GTA VI et n'apparaît pas dans la grille des dix projets.
+- Le bouton « Don » ouvre une fenêtre indépendante présentant le site LYS : https://kaidan9.github.io/Lys/#accueil.
+- Le lien Tipeee de la fenêtre permet de soutenir les deux projets : https://fr.tipeee.com/soutenir-lys.
+- Le panneau d’avertissement partage la largeur de la grille des dix projets et reste placé au-dessus des fiches.
+- Le fond étoilé et le dégradé animé sont réservés à la section Projets ; l'accueil GTA VI conserve son ambiance cinématique.
+- La rubrique À propos est présentée dans un cadre extérieur dédié.
+- La barre de défilement horizontale est évitée grâce à la correction des sections pleine largeur.
+- Les textes de soutien et les nouvelles langues sont intégrés aux 15 langues du site.
+
+
+CATALOGUE ÉTENDU — 28 NOVEMBRE 2026
+Nombre de jeux dans le catalogue : 181
+
+Nouveaux ensembles : Fortnite, Overwatch 2, VALORANT, Fall Guys, Call of Duty: Black Ops II, The Last of Us Part I et II, Detroit: Become Human ; série God of War ; Final Fantasy I à XVI et épisodes associés ; épisodes principaux de The Legend of Zelda et remakes majeurs ; jeux principaux Pokémon, remakes et épisodes Légendes.
+
+Les séries Zelda et Pokémon sont présentées ici selon leurs épisodes principaux et remakes importants ; les nombreux spin-offs ne sont pas exhaustifs. Les images des jeux Pokémon utilisent des illustrations individuelles officielles en PNG, pas des photographies de jaquettes/boîtes de vente.
+
+
+CORRECTION DES VISUELS — 28 NOVEMBRE 2026
+---------------------------------------
+- Les fiches Zelda (hors Breath of the Wild, déjà illustré) ont reçu de nouvelles adresses d’illustrations directes.
+- Les fiches Final Fantasy XIII-2 et Lightning Returns ont reçu des visuels promotionnels Square Enix.
+- Les deux champs `image` et `wallpaper` sont mis à jour pour chaque titre concerné.
+- Les sources d’images sont consignées dans CREDITS-VISUELS.md et ne sont pas exposées comme liens d’action dans l’interface.
+
+MISE À JOUR — FOND DES ARCHIVES ET MUSIQUE
+-----------------------------------------
+- L’image cyberpunk fournie par Kaidan est utilisée comme fond du seul cadre « Les archives Moondriil » (`assets/brand/moondriil-archives-cybercity.webp`).
+- Le volume initial du lecteur musical est réglé à 5 %. Il peut ensuite être modifié depuis le panneau MUSIQUE.
+- The Legend of Zelda: Spirit Tracks et The Legend of Zelda: Tri Force Heroes possèdent désormais des images distinctes pour leur jaquette et leur fond de fiche.
+
+
+LANGUES ET DRAPEAUX (MISE À JOUR)
+Le sélecteur propose désormais 20 langues. Les drapeaux affichés sont des fichiers PNG fournis par Kaidan et intégrés localement dans assets/flags/ ; ils ne dépendent pas des emojis du système. Langues ajoutées : portugais (pt), vietnamien (vi), irlandais (ga), gaélique écossais (gd) et gallois (cy). Le français reste la langue par défaut.

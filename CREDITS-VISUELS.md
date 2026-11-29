@@ -37,3 +37,68 @@ Les droits et conditions de réutilisation varient selon les images et leurs aut
 - **PortWatch VI** — fichier `assets/project-logos/portwatch-vi.png`, logo fourni par l’utilisateur (recadrage technique du fichier reçu).
 
 - **VIctory, XCL, AnyXboxX, Leonida Legacy, TuxBox et Five Star Recomp** — marques graphiques vectorielles créées pour la présentation Moondriil (`assets/project-logos/*.svg`). Elles sont stylisées et non officielles ; les dépôts liés restent les sources des projets.
+
+## Jaquettes ajoutées à la bibliothèque (28 novembre 2026)
+
+Les visuels de jaquettes et fonds des douze fiches ajoutées sont chargés directement depuis leurs ressources image. Aucun lien de recherche ou bouton de source n'est exposé dans les fiches du site. Sources d'illustrations :
+
+- inZOI : BDJogos (jaquette) et GamesRadar (visuel de fond).
+- Stardew Valley : IGDB (jaquette) et Medium (fond de ferme).
+- The Legend of Zelda: Breath of the Wild : VividGold (jaquette) et Le Palais de Zelda (fond).
+- Hogwarts Legacy : Ceneo (jaquette) et 3DJuegos (fond).
+- Dead by Daylight : PlayStation Blog (jaquette) et site officiel Dead by Daylight (fond).
+- Anno 1404 : Old-Games Wiki (jaquette) et Steam Community (fond).
+- Anno 117: Pax Romana : Tweakers / Ubisoft (jaquette) et PC Games (capture de ville).
+- Anno 1800 : StopGame (jaquette) et GameStar (fond).
+- Pokémon Lune : PriceCharting (jaquette) et GameReactor (fond d’Alola).
+- Pokémon Diamant : Play-Asia (jaquette) et GamesRadar (fond de Sinnoh).
+- Pokémon Bouclier : Power.no (jaquette) et GamePro (fond de Galar).
+- Pokémon Émeraude : Infipoke (jaquette) et Eurogamer (fond de Hoenn).
+
+
+## Visuels ajoutés au catalogue étendu (28 novembre 2026)
+
+- **Nintendo / Zelda** : illustrations de l’historique officiel des jeux Zelda, hébergées sur les CDN Nintendo Assets.
+- **Pokémon** : illustrations officielles des Pokémon (dossier `official-artwork` du dépôt PokeAPI), utilisées seules en jaquette carrée afin d’éviter les photos de boîtes commerciales.
+- **Final Fantasy** : illustrations de bibliothèque Steam pour les jeux disponibles sur Steam, complétées par des illustrations promotionnelles Square Enix pour certains épisodes.
+- **God of War** : visuels promotionnels PlayStation et illustrations Steam selon l’épisode.
+- **Fortnite, Overwatch 2, VALORANT, Fall Guys, Call of Duty: Black Ops II, The Last of Us et Detroit: Become Human** : visuels promotionnels des éditeurs ou des plateformes.
+
+Les images distantes sont affichées directement comme illustrations dans les fiches ; aucun bouton de recherche d’image ni lien de source n’est ajouté dans l’interface. Leur disponibilité dépend des hébergeurs tiers et d’une connexion Internet.
+
+
+## Images corrigées — Zelda et Final Fantasy XIII
+
+Les fiches Zelda ci-dessous utilisent désormais des liens directs vers des illustrations de jeu (pas des pages de recherche ni des photos de boîtes). Les champs `image` et `wallpaper` sont renseignés pour chaque fiche afin d’alimenter à la fois la vignette carrée et le fond de détail. Les sources de ces images ne sont pas affichées sous forme de liens dans l’interface publique.
+
+- **The Legend of Zelda** — https://zelda-temple.net/images/igallery/resized/501-600/TLoZ_Link_Holding_Sword_and_Shield_Artwork-544-800-600-100.png
+- **Zelda II: The Adventure of Link** — https://www.puissance-zelda.com/img/jeux/aol/artworks/hd/011.png
+- **A Link to the Past** — https://zelda-temple.net/wp-content/uploads/2017/07/1_link_resting-71.webp
+- **A Link to the Past & Four Swords** — https://zelda-temple.net/images/igallery/resized/1-100/FS_Link-68-800-600-100.png
+- **A Link Between Worlds** — https://www.ferra.ru/thumb/750x0/filters%3Aquality%2875%29/imgs/2018/11/26/17/2626517/9e6e877499fab507982d10d4d977cf2499e41424.jpg
+- **Echoes of Wisdom** — https://assets.nintendo.eu/image/upload/f_auto/q_auto/v1718727591/NAL/Software%20Nintendo%20Switch/The%20Legend%20of%20Zelda%3A%20Echoes%20of%20Wisdom/16x9_NSwitch_TheLegendofZeldaEchoesOfWisdom.jpg
+- **Four Swords Adventures** — https://www.gamegrin.com/assets/game/the-legend-of-zelda-four-swords-adventures/character-art/_resampled/SetWidth1920-the-legend-of-zelda-four-swords-adventures-character-art-3.jpg
+- **Link's Awakening (Game Boy)** — https://i.blogs.es/7e17a2/ba42d4a8ad661dae26d78d3d00ce7cd8/1366_2000.jpeg
+- **Link's Awakening (2019)** — https://cdn.gamekult.com/images/gallery/34/342893/the-legend-of-zelda-link-s-awakening-switch-7c9d2d8e.jpg
+- **Majora’s Mask** — https://zelda-temple.net/images/igallery/resized/501-600/MM_Art-581-800-600-100.jpg
+- **Ocarina of Time** — https://zelda-temple.net/images/igallery/resized/601-700/Ocarina_of_Time_poster-661-800-600-100.jpg
+- **Oracle of Ages** — https://images.igdb.com/igdb/image/upload/t_original/ar31ph.jpg
+- **Oracle of Seasons** — https://images.igdb.com/igdb/image/upload/t_original/ar31pj.jpg
+- **Phantom Hourglass** — https://fs-prod-cdn.nintendo-europe.com/media/images/10_share_images/games_15/nintendo_ds_22/SI_NDS_TheLegendOfZeldaPhantomHourglass_image1600w.jpg
+- **Skyward Sword** — https://zelda-temple.net/images/igallery/resized/901-1000/zss_link_and_phi_poster-950-800-600-100.jpg
+- **Spirit Tracks — jaquette carrée** — https://origin.giantbomb.com/a/uploads/original/8/82063/2917199-sq_nds_thelegendofzeldaspirittracks.jpg
+- **Spirit Tracks — fond de fiche** — https://images5.alphacoders.com/659/659658.jpg
+- **Tears of the Kingdom** — https://img.opencritic.com/game/14343/5f92uzHj.jpg
+- **The Minish Cap** — https://zelda-temple.net/images/igallery/resized/1101-1200/TMC_Link-1127-800-600-100.png
+- **The Wind Waker** — https://zelda-temple.net/images/igallery/resized/1301-1400/The_Wind_Waker_Scene-1342-800-600-100.jpg
+- **Tri Force Heroes — jaquette** — https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_3ds_25/SI_3DS_TheLegendOfZeldaTriforceHeroes_image1600w.jpg
+- **Tri Force Heroes — fond de fiche** — https://cdn.mos.cms.futurecdn.net/cdyY9VPVPBXHg8tkDUU9Gh.jpg
+- **Twilight Princess** — https://zelda-temple.net/images/igallery/resized/1301-1400/Twilight_Princess_Artwork-1326-800-600-100.jpg
+- **Final Fantasy XIII-2** — https://gh.cdn.sewest.net/assets/ident/GHAssets/FFXIII-2/GamesIndex_GameListing_Artwork.jpg?quality=65
+- **Lightning Returns: Final Fantasy XIII** — https://gh.cdn.sewest.net/assets/ident/games/lightning-returns-final-fantasy-xiii/pt_BR/GamePage_Header_Portrait.jpg?height=66%25&quality=65&width=66%25
+
+Les adresses des illustrations sont distantes : leur affichage dépend de la disponibilité des hébergeurs et d’une connexion Internet. Les images restent la propriété de leurs ayants droit respectifs.
+
+## Visuels complémentaires — 29 novembre 2026
+
+- Fond du cadre « Les archives Moondriil » : image fournie directement par Kaidan (`assets/brand/moondriil-archives-cybercity.webp`).
