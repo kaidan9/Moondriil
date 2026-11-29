@@ -472,16 +472,100 @@ function openLibrary(category='all') {
   section.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function renderAvailability() {
-  const providers = [
-    {name:'AnkerGames',url:'https://ankergames.net?utm_source=chatgpt.com',logo:'assets/site-logos/ankergames.png'},
-    {name:'SteamUnlocked',url:'https://steamunlocked.org?utm_source=chatgpt.com',logo:'assets/site-logos/steamunlocked.png'},
-    {name:'FileCR',url:'https://filecr.com/home/?utm_source=chatgpt.com',logo:'assets/site-logos/filecr.png'}
-  ];
-  const cards = providers.map(({name,url,logo}) =>
-    `<a class="availability-card is-linked" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('openSite'))}: ${name}"><img class="availability-logo" src="${logo}" alt="" loading="lazy"><span class="availability-copy"><span class="availability-provider">${name}</span><span class="availability-status">${esc(t('openSite'))} <b>↗</b></span></span></a>`
-  ).join('');
-  return `<section class="detail-availability"><div class="detail-section-label"><span>03</span><b>${esc(t('availableSection'))}</b><i></i></div><p class="availability-note">${esc(t('availabilityNote'))}</p><div class="availability-grid">${cards}</div></section>`;
+const MOONDRIIL_EMULATORS = {
+  mesen: {name:'Mesen CE', systems:'NES · SNES · Game Boy', url:'https://github.com/nesdev-org/MesenCE', mark:'MESEN'},
+  mgba: {name:'mGBA', systems:'Game Boy Advance', url:'https://mgba.io/', mark:'GBA'},
+  project64: {name:'Project64', systems:'Nintendo 64', url:'https://www.pj64-emu.com/', mark:'N64'},
+  dolphin: {name:'Dolphin', systems:'GameCube · Wii', url:'https://dolphin-emu.org/', mark:'DOLPHIN'},
+  melonds: {name:'melonDS', systems:'Nintendo DS', url:'https://melonds.kuribo64.net/', mark:'DS'},
+  azahar: {name:'Azahar', systems:'Nintendo 3DS', url:'https://www.azahar-emu.org/', mark:'3DS'},
+  cemu: {name:'Cemu', systems:'Wii U', url:'https://cemu.info/', mark:'WII U'},
+  eden: {name:'Eden', systems:'Nintendo Switch', url:'https://eden-emu.dev/', mark:'SWITCH'},
+  eglantine: {name:'Eglantine', systems:'Nintendo Switch 2 · expérimental', url:'https://eglantine-emu.org/', mark:'SWITCH 2'}
+};
+
+/* Correspondance fondée sur la plateforme Nintendo d'origine ou sur l'édition console identifiée. */
+const MOONDRIIL_GAME_EMULATORS = {
+  'Pokémon Bouclier':['eden'],
+  'Pokémon Cristal':['mesen'],
+  'Pokémon Diamant':['melonds'],
+  'Pokémon Diamant Étincelant et Perle Scintillante':['eden'],
+  'Pokémon Jaune':['mesen'],
+  'Pokémon Let’s Go, Pikachu! et Let’s Go, Évoli!':['eden'],
+  'Pokémon Lune':['azahar'],
+  'Pokémon Légendes : Arceus':['eden'],
+  'Pokémon Légendes : Z-A':['eden','eglantine'],
+  'Pokémon Noir 2 et Blanc 2':['melonds'],
+  'Pokémon Noir et Blanc':['melonds'],
+  'Pokémon Or et Argent':['mesen'],
+  'Pokémon Or HeartGold et Argent SoulSilver':['melonds'],
+  'Pokémon Perle':['melonds'],
+  'Pokémon Platine':['melonds'],
+  'Pokémon Rouge et Bleu':['mesen'],
+  'Pokémon Rouge Feu et Vert Feuille':['mgba'],
+  'Pokémon Rubis et Saphir':['mgba'],
+  'Pokémon Rubis Oméga et Saphir Alpha':['azahar'],
+  'Pokémon Soleil':['azahar'],
+  'Pokémon Ultra-Soleil et Ultra-Lune':['azahar'],
+  'Pokémon X et Y':['azahar'],
+  'Pokémon Écarlate et Violet':['eden'],
+  'Pokémon Émeraude':['mgba'],
+  'Pokémon Épée':['eden'],
+  'The Legend of Zelda':['mesen'],
+  'The Legend of Zelda: A Link Between Worlds':['azahar'],
+  'The Legend of Zelda: A Link to the Past':['mesen'],
+  'The Legend of Zelda: A Link to the Past & Four Swords':['mgba'],
+  'The Legend of Zelda: Breath of the Wild':['cemu','eden','eglantine'],
+  'The Legend of Zelda: Echoes of Wisdom':['eden'],
+  'The Legend of Zelda: Four Swords Adventures':['dolphin'],
+  "The Legend of Zelda: Link's Awakening":['mesen'],
+  "The Legend of Zelda: Link's Awakening (2019)":['eden'],
+  'The Legend of Zelda: Majora’s Mask':['project64'],
+  'The Legend of Zelda: Majora’s Mask 3D':['azahar'],
+  'The Legend of Zelda: Ocarina of Time':['project64'],
+  'The Legend of Zelda: Ocarina of Time 3D':['azahar'],
+  'The Legend of Zelda: Oracle of Ages':['mesen'],
+  'The Legend of Zelda: Oracle of Seasons':['mesen'],
+  'The Legend of Zelda: Phantom Hourglass':['melonds'],
+  'The Legend of Zelda: Skyward Sword':['dolphin'],
+  'The Legend of Zelda: Skyward Sword HD':['eden'],
+  'The Legend of Zelda: Spirit Tracks':['melonds'],
+  'The Legend of Zelda: Tears of the Kingdom':['eden','eglantine'],
+  'The Legend of Zelda: The Minish Cap':['mgba'],
+  'The Legend of Zelda: The Wind Waker':['dolphin','cemu'],
+  'The Legend of Zelda: Tri Force Heroes':['azahar'],
+  'The Legend of Zelda: Twilight Princess':['dolphin','cemu'],
+  'Zelda II: The Adventure of Link':['mesen']
+};
+
+function renderAvailability(gameName, gameSource) {
+  const support = String(gameSource?.support || '');
+  const isComputerRelease = /\bPC\b|macOS|Linux/i.test(support);
+  let cards = '';
+  let isEmulatorSection = false;
+
+  if (isComputerRelease) {
+    // Liens déjà présents dans cette version : conservés sans changement pour les jeux PC.
+    const providers = [
+      {name:'AnkerGames',url:'https://ankergames.net?utm_source=chatgpt.com',logo:'assets/site-logos/ankergames.png'},
+      {name:'SteamUnlocked',url:'https://steamunlocked.org?utm_source=chatgpt.com',logo:'assets/site-logos/steamunlocked.png'},
+      {name:'FileCR',url:'https://filecr.com/home/?utm_source=chatgpt.com',logo:'assets/site-logos/filecr.png'}
+    ];
+    cards = providers.map(({name,url,logo}) =>
+      `<a class="availability-card is-linked" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('openSite'))}: ${name}"><img class="availability-logo" src="${logo}" alt="" loading="lazy"><span class="availability-copy"><span class="availability-provider">${name}</span><span class="availability-status">${esc(t('openSite'))} <b>↗</b></span></span></a>`
+    ).join('');
+  } else {
+    const emulatorIds = MOONDRIIL_GAME_EMULATORS[gameName] || [];
+    if (!emulatorIds.length) return '';
+    isEmulatorSection = true;
+    cards = emulatorIds.map(id => {
+      const emulator = MOONDRIIL_EMULATORS[id];
+      if (!emulator) return '';
+      return `<a class="availability-card is-linked emulator-availability-card" href="${emulator.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('openSite'))}: ${esc(emulator.name)} (${esc(emulator.systems)})"><span class="availability-emulator-mark" aria-hidden="true">🎮</span><span class="availability-copy"><span class="availability-provider">${esc(emulator.name)}</span><span class="availability-platform">${esc(emulator.systems)}</span><span class="availability-status">${esc(t('openSite'))} <b>↗</b></span></span></a>`;
+    }).join('');
+  }
+  if (!cards) return '';
+  return `<section class="detail-availability"><div class="detail-section-label"><span>03</span><b>${esc(t('availableSection'))}</b><i></i></div>${isEmulatorSection ? '' : `<p class="availability-note">${esc(t('availabilityNote'))}</p>`}<div class="availability-grid${isEmulatorSection?' is-emulator-grid':''}">${cards}</div></section>`;
 }
 
 function openGame(name) {
@@ -515,7 +599,7 @@ function openGame(name) {
     <div class="detail-data"><div class="detail-section-label"><span>02</span><b>${esc(t('technicalSheet'))}</b><i></i></div>
      <div class="detail-grid">${details.map(([label,value,icon])=>`<div class="detail-tile"><span class="tile-icon">${icon}</span><div><small>${esc(label)}</small><strong>${esc(value||t('notProvided'))}</strong></div></div>`).join('')}</div>
     </div>
-    ${renderAvailability()}
+    ${renderAvailability(name,source)}
     <div class="detail-bottom-actions"><div><span class="detail-bottom-mark">✦</span><span>${esc(t('preserved'))}</span></div><button class="modal-fav" id="modalFav">${favorites.has(name)?'♥  '+esc(t('removeFavorite')):'♡  '+esc(t('addFavorite'))}</button></div>
    </section>
   </div>`;
