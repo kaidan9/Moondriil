@@ -8,8 +8,8 @@
   window.addEventListener('resize', updateViewportGutter, { passive: true });
 })();
 
-const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar','pl','cs','it','el','tr','gcf','hi','pt','vi','ga','gd','cy'];
-const LOCALE_TAGS = {fr:'fr-FR',en:'en-US',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar',pl:'pl-PL',cs:'cs-CZ',it:'it-IT',el:'el-GR',tr:'tr-TR',gcf:'fr-FR',hi:'hi-IN',pt:'pt-PT',vi:'vi-VN',ga:'ga-IE',gd:'gd-GB',cy:'cy-GB'};
+const SUPPORTED_LANGUAGES = ['fr','en','ko','ja','ru','zh','no','ar','pl','cs','it','el','tr','gcf','hi','pt','vi','ga','gd','cy','bm'];
+const LOCALE_TAGS = {fr:'fr-FR',en:'en-GB',ko:'ko-KR',ja:'ja-JP',ru:'ru-RU',zh:'zh-CN',no:'nb-NO',ar:'ar',pl:'pl-PL',cs:'cs-CZ',it:'it-IT',el:'el-GR',tr:'tr-TR',gcf:'fr-FR',hi:'hi-IN',pt:'pt-PT',vi:'vi-VN',ga:'ga-IE',gd:'gd-GB',cy:'cy-GB',bm:'bm-ML'};
 let games = {};
 let favorites = new Set(readFavorites());
 let filter = 'all', query = '', sort = 'alpha', list = false;
@@ -181,7 +181,8 @@ const LANGUAGE_OPTIONS = [
   {code:'vi',flagSrc:'assets/flags/vi.png',short:'VI',name:'Tiếng Việt'},
   {code:'ga',flagSrc:'assets/flags/ga.png',short:'GA',name:'Gaeilge'},
   {code:'gd',flagSrc:'assets/flags/gd.png',short:'GD',name:'Gàidhlig'},
-  {code:'cy',flagSrc:'assets/flags/cy.png',short:'CY',name:'Cymraeg'}
+  {code:'cy',flagSrc:'assets/flags/cy.png',short:'CY',name:'Cymraeg'},
+  {code:'bm',flagSrc:'assets/flags/bm.png',short:'BM',name:'Bamanankan'}
 ];
 function syncLanguageButton() {
   const button = $('#languageToggle');
@@ -211,7 +212,7 @@ function openLanguagePicker() {
       <div class="language-options-grid">
         ${LANGUAGE_OPTIONS.map(item => `<button type="button" class="language-option ${item.code===language?'is-selected':''}" data-language-choice="${item.code}" aria-pressed="${item.code===language?'true':'false'}"><span class="language-option-flag" aria-hidden="true"><img src="${item.flagSrc}" alt="" loading="lazy"></span><span class="language-option-copy"><strong>${esc(item.name)}</strong><small>${item.short}</small></span>${item.code===language?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}
       </div>
-      <div class="language-dialog-foot"><span>${({fr:'20 LANGUES',en:'20 LANGUAGES',ko:'20개 언어',ja:'20言語',ru:'20 ЯЗЫКОВ',zh:'20 种语言',no:'20 SPRÅK',ar:'20 لغة',pl:'20 JĘZYKÓW',cs:'20 JAZYKŮ',it:'20 LINGUE',el:'20 ΓΛΩΣΣΕΣ',tr:'20 DİL',gcf:'20 LANG',hi:'20 भाषाएँ',pt:'20 IDIOMAS',vi:'20 NGÔN NGỮ',ga:'20 TEANGA',gd:'20 CÀNAN',cy:'20 IAITH'})[language] || '20 LANGUAGES'}</span><span>MOONDRIIL ✦ KAIDAN</span></div>
+      <div class="language-dialog-foot"><span>${({fr:'21 LANGUES',en:'21 LANGUAGES',ko:'21개 언어',ja:'21言語',ru:'21 ЯЗЫКОВ',zh:'21 种语言',no:'21 SPRÅK',ar:'21 لغة',pl:'21 JĘZYKÓW',cs:'21 JAZYKŮ',it:'21 LINGUE',el:'21 ΓΛΩΣΣΕΣ',tr:'21 DİL',gcf:'21 LANG',hi:'21 भाषाएँ',pt:'21 IDIOMAS',vi:'21 NGÔN NGỮ',ga:'21 TEANGA',gd:'21 CÀNAN',cy:'21 IAITH',bm:'KANW 21'})[language] || '21 LANGUAGES'}</span><span>MOONDRIIL ✦ KAIDAN</span></div>
     </section>`;
   $('#modal').hidden = false;
   $('#languageToggle').setAttribute('aria-expanded','true');
@@ -611,7 +612,8 @@ function applyStaticLanguage() {
     vi:['Moondriil — GTA VI, dự án và kho trò chơi điện tử','Moondriil — Chuyên trang về Grand Theft Auto VI, các dự án độc lập và bộ sưu tập trò chơi điện tử.'],
     ga:['Moondriil — GTA VI, tionscadail agus cartlann cluichí','Moondriil — Ábhar faoi Grand Theft Auto VI, tionscadail neamhspleácha agus bailiúchán cluichí.'],
     gd:['Moondriil — GTA VI, pròiseactan agus tasglann gheamannan','Moondriil — Duilleag mu Grand Theft Auto VI, pròiseactan neo-eisimeileach agus cruinneachadh gheamannan.'],
-    cy:['Moondriil — GTA VI, prosiectau ac archif gemau fideo','Moondriil — Tudalen am Grand Theft Auto VI, prosiectau annibynnol a chasgliad gemau fideo.']
+    cy:['Moondriil — GTA VI, prosiectau ac archif gemau fideo','Moondriil — Tudalen am Grand Theft Auto VI, prosiectau annibynnol a chasgliad gemau fideo.'],
+    bm:['Moondriil — GTA VI, pɔrɔzɛw ni jɛw ka archive','Moondriil — GTA VI, pɔrɔzɛw minnu bɛ kɛ kelen-kelen, ani jɛw ka lajɛli.']
   }[language] || ['Moondriil','Moondriil'];
   document.title = seo[0];
   const meta = document.querySelector('meta[name="description"]');

@@ -43,7 +43,7 @@ Le service est public et sans compte requis. Le total dépend de la disponibilit
 
 MISE À JOUR — INTERFACE MULTILINGUE
 ----------------------------------
-Le sélecteur de langue situé dans la barre supérieure propose désormais 15 langues :
+Le sélecteur de langue situé dans la barre supérieure propose désormais 21 langues :
 - Français (langue par défaut)
 - English
 - 한국어 (coréen)
@@ -58,11 +58,17 @@ Le sélecteur de langue situé dans la barre supérieure propose désormais 15 l
 - Ελληνικά (grec)
 - Türkçe (turc)
 - Kréyòl Gwadloup (créole guadeloupéen)
-- हिन्दी (hindi, interprétation de la demande « indien »)
+- हिन्दी (hindi)
+- Português (portugais)
+- Tiếng Việt (vietnamien)
+- Gaeilge (irlandais)
+- Gàidhlig (gaélique écossais)
+- Cymraeg (gallois)
+- Bamanankan (bambara, drapeau du Mali)
 
 Le français est utilisé par défaut lors de la première visite. Le choix effectué dans le sélecteur est mémorisé localement dans le navigateur. Les textes de l'interface, les projets, les catégories, les fenêtres À propos et Don, le lecteur musical et les fiches de jeux sont adaptés à la langue choisie. Les noms officiels des jeux, studios, plateformes et technologies restent inchangés lorsqu'ils constituent des noms propres.
 
-Les traductions principales sont réparties entre locales.js, additional-languages-i18n.js, about-i18n.js, support-modal-i18n.js et site-music.js. Tous ces fichiers doivent rester dans le même dossier que index.html et script.js.
+Les traductions principales sont réparties entre locales.js, additional-languages-i18n.js, extended-languages-i18n.js, bambara-i18n.js, about-i18n.js, support-modal-i18n.js et site-music.js. Tous ces fichiers doivent rester dans le même dossier que index.html et script.js.
 
 
 
@@ -80,7 +86,7 @@ MISE À JOUR — ESPACE DE SOUTIEN ET DESIGN COSMIQUE
 - Le fond étoilé et le dégradé animé sont réservés à la section Projets ; l'accueil GTA VI conserve son ambiance cinématique.
 - La rubrique À propos est présentée dans un cadre extérieur dédié.
 - La barre de défilement horizontale est évitée grâce à la correction des sections pleine largeur.
-- Les textes de soutien et les nouvelles langues sont intégrés aux 15 langues du site.
+- Les textes de soutien et les nouvelles langues sont intégrés aux 21 langues du site.
 
 
 CATALOGUE ÉTENDU — 28 NOVEMBRE 2026
@@ -106,4 +112,4 @@ MISE À JOUR — FOND DES ARCHIVES ET MUSIQUE
 
 
 LANGUES ET DRAPEAUX (MISE À JOUR)
-Le sélecteur propose désormais 20 langues. Les drapeaux affichés sont des fichiers PNG fournis par Kaidan et intégrés localement dans assets/flags/ ; ils ne dépendent pas des emojis du système. Langues ajoutées : portugais (pt), vietnamien (vi), irlandais (ga), gaélique écossais (gd) et gallois (cy). Le français reste la langue par défaut.
+Le sélecteur propose désormais 21 langues. Les drapeaux affichés sont des fichiers PNG fournis par Kaidan et intégrés localement dans assets/flags/ ; ils ne dépendent pas des emojis du système. Langues ajoutées : portugais (pt), vietnamien (vi), irlandais (ga), gaélique écossais (gd), gallois (cy) et bambara (bm). Le drapeau anglais utilise le drapeau de l’Angleterre fourni par Kaidan ; le drapeau du Mali représente le bambara. Le français reste la langue par défaut.

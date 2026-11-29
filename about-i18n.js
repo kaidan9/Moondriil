@@ -1,4 +1,4 @@
-/* Textes de la page profil Kaidan — huit langues Moondriil. */
+/* Textes de la page profil Kaidan — traductions multilingues Moondriil. */
 window.MOONDRIIL_ABOUT_I18N = {
   fr: {
     nav: 'À propos', eyebrow: 'MON PROFIL DE JOUEUR', profileKicker: 'PROFIL GAMER', profileCaption: 'Joueur passionné depuis l’enfance', aboutStamp: 'À PROPOS', genreStrategy: '◈ STRATÉGIE', genreManagement: '⌂ GESTION', genreAdventure: '✧ AVENTURE', genreRpg: '◇ RPG', title: 'Le jeu vidéo, une passion depuis l’enfance.',
